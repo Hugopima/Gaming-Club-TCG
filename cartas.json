@@ -535,7 +535,7 @@
       {
         "tag": "Doble Golpe",
         "css": "tag-doble",
-        "desc": "Esta carta puede atacar dos veces por turno."
+        "desc": "Si esta carta inflige daño, inflige 2 puntos de daño en lugar de 1."
       }
     ],
     "expansion": "Mundos Cruzados"
