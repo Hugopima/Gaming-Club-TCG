@@ -265,7 +265,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "[Una vez por turno] Al final de una batalla en la que una de tus unidades verdes haya derrotado a una unidad del rival en combate, inflige 1 punto de daño al Líder de tu oponente."
+        "desc": "[Una vez por turno] Al final de una batalla en la que una de tus unidades verdes haya derrotado a una unidad del rival en combate, obliga al oponente a descartar una carta de su mano."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -289,7 +289,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando este Líder ataca, roba 1 carta. Si juegas una carta con [Desafío], elige una unidad propia o a tu Líder y gana +5000 de poder durante este turno."
+        "desc": "Cuando este Líder ataca, roba 1 carta. Si juegas una carta con [Desafío], elige una unidad propia o a tu Líder y gana +5000 de poder durante este turno. Si juegas esa carta durante el turno del rival, el bono permanece hasta el final de tu próximo turno."
       },
       {
         "tag": "Transformación",
@@ -335,7 +335,7 @@
       {
         "tag": "Activar: Principal",
         "css": "tag-active",
-        "desc": "[Una vez por turno] Cuando una de tus unidades de origen \"OMORI\" haya sido atacada en el turno del rival, puedes mirar la carta superior de tu mazo y decidir si la dejas ahí o la mandas a la pila de descartes."
+        "desc": "[Una vez por turno] Elige hasta 1 unidad de origen \"OMORI\" en tu área de batalla en modo descanso y cámbiala a modo activo (no puede volver a atacar este turno); luego, roba 1 carta."
       },
       {
         "tag": "Transformación",
@@ -475,9 +475,9 @@
     "lore": "Carismático personaje del Gaming Club, algunos lo percibían como un duende del bosque mientras que otros como una torre gemela.",
     "habilidades": [
       {
-        "tag": "Automático",
-        "css": "tag-auto",
-        "desc": "Mira las siete primeras cartas. Si es alguien de origen \"Grupo\", súbela a tu mano. Baraja el mazo."
+        "tag": "Activar: Principal",
+        "css": "tag-active",
+        "desc": "Toma una carta de origen \"Grupo\" de tu mano o de tu pila de descartes y llévala al fondo de tu baraja. Si lo haces, endereza 1 maná azul y roba 1 carta."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -531,6 +531,11 @@
         "tag": "Permanente",
         "css": "tag-perm",
         "desc": "Si tienes 4 cartas o menos en tu mano, todas tus fichas de Deku obtienen doble golpe."
+      },
+      {
+        "tag": "Doble Golpe",
+        "css": "tag-doble",
+        "desc": "Esta carta puede atacar dos veces por turno."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -636,7 +641,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "i esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -676,8 +681,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Afideo.png",
     "costeTotal": 2,
-    "costeColor": 2,
-    "poder": 12000,
+    "costeColor": 1,
+    "poder": 12500,
     "combo": "0+0",
     "lore": "Los fideos duros de Manuel León, hay que tener un buen estómago para comerlos.",
     "habilidades": [
@@ -775,7 +780,12 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando juegas esta carta, si tienes 4 o más de maná, elige hasta 2 de tus manás azules en modo descanso y cámbialos a modo activo."
+        "desc": "Cuando juegas esta carta, si tienes 3 o más de maná, elige hasta 1 de tus manás azules en modo descanso y cámbialos a modo activo."
+      },
+      {
+        "tag": "Bloqueador",
+        "css": "tag-bloqueo",
+        "desc": "Cuando el rival ataca, puedes cambiar esta carta a modo descanso para convertirla en el nuevo objetivo del ataque."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -799,7 +809,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando juegas esta carta, si tu líder es Azul, ambos jugadores eligen 1 carta de su mano y la mandan a la pila de descartes. Luego, tú robas 1 carta."
+        "desc": "Cuando juegas esta carta, si tu líder es Azul, ambos jugadores eligen 1 carta de su mano y la mandan a la pila de descartes. Luego, tú robas 2 cartas."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -828,7 +838,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando esta carta es atacada por una unidad con más poder que ella, puedes devolver este vagabundo a tu mano en lugar de ir a la pila de descartes."
+        "desc": "Al final de tu turno, si esta carta está en modo descanso, cámbiala a modo activo y roba 1 carta."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -857,7 +867,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival"
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -881,7 +891,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Al entrar al campo, si tu líder es Azul, copia el poder y habilidades de cualquier unidad que el rival tenga en juego hasta el final del turno."
+        "desc": "Al entrar al campo, si tu Carta de Líder es Azul, elige cualquier unidad que el rival tenga en juego: copia permanentemente sus habilidades, y copia también su poder hasta el final del turno, pero solo si el poder de esa unidad es mayor de 20000."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -951,9 +961,9 @@
     "lore": "Siempre echar a Ana es el primer paso hacia la victoria.",
     "habilidades": [
       {
-        "tag": "Activar",
+        "tag": "Activar: Principal",
         "css": "tag-active",
-        "desc": "Principal. Ambos jugadores deben elegir una unidad de su propio campo (que no sea el Líder) y mandarla directamente a la pila de descartes. La unidad del rival es elegida por el rival. Si no controlas unidades, tu oponente debe descartar la carta superior de su mazo."
+        "desc": "Principal: Elige una unidad rival en juego y devuélvela al fondo del mazo de su dueño. Si esa unidad tenía coste 3 o menos, roba 1 carta."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1071,9 +1081,14 @@
     "lore": "¡Vigila tu puerta! O no… Porque con tener las luces encendidas te sirve para que no te ataque.",
     "habilidades": [
       {
-        "tag": "Automático",
-        "css": "tag-auto",
-        "desc": "¡Vigila tu puerta! O no… Porque con tener las luces encendidas te sirve para que no te ataque."
+        "tag": "Activar: Principal",
+        "css": "tag-active",
+        "desc": "[Una vez por turno] El rival debe elegir hasta una carta de su mano y mandarla a la pila de descartes."
+      },
+      {
+        "tag": "Permanente",
+        "css": "tag-perm",
+        "desc": "Esta carta puede ser atacada por otras cartas en modo activo."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1129,11 +1144,6 @@
         "desc": "Si esta carta inflige daño, inflige 3 puntos de daño en lugar de 1."
       },
       {
-        "tag": "Permanente",
-        "css": "tag-perm",
-        "desc": "Todas las unidades de tu oponente obtienen blocker durante la batalla de esta carta."
-      },
-      {
         "tag": "Evolución",
         "css": "tag-evolucion",
         "desc": "Pon esta carta sobre una carta de personaje \"Bonnie\" pagando solo 5 de maná (3 de ellos deben de ser rojos) ."
@@ -1153,24 +1163,24 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rpurple.png",
     "costeTotal": 4,
     "costeColor": 3,
-    "poder": 20000,
+    "poder": 15000,
     "combo": "1+10000",
     "lore": "Matar a cinco niños en una pizzería siempre te lleva a acabar convertido en carta…",
     "habilidades": [
       {
         "tag": "Permanente",
         "css": "tag-perm",
-        "desc": "Para jugar esta carta necesitas en juego al menos 3 \"Animatrónicos"
-      },
-      {
-        "tag": "Automático",
-        "css": "tag-auto",
-        "desc": "Destruye una carta de la mesa de tu rival o elimina una vida al líder, las cartas de animatrónicos empleadas vuelven a tu mazo. Después baraja tu mazo"
+        "desc": "Para jugar esta carta necesitas en juego al menos 3 animatrónicos. Al jugar esta carta, esos 3 animatrónicos no se destruyen."
       },
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+      },
+      {
+        "tag": "Activar: Principal",
+        "css": "tag-active",
+        "desc": "[Una vez por turno] Todos los animatrónicos en tu campo pierden 2500 de poder. Por cada animatrónico afectado, Purple Guy gana +2500 de poder durante este turno."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1253,8 +1263,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rgolden.png",
     "costeTotal": 2,
-    "costeColor": 2,
-    "poder": 12000,
+    "costeColor": 1,
+    "poder": 12500,
     "combo": "0+0",
     "lore": "It’s me.",
     "habilidades": [
@@ -1346,7 +1356,7 @@
     "costeTotal": 4,
     "costeColor": 2,
     "poder": 20000,
-    "combo": "0+5000",
+    "combo": "1+10000",
     "lore": "Cuidado con su aceite de bebé. Es muy resbaladizo…",
     "habilidades": [
       {
@@ -1381,7 +1391,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       },
       {
         "tag": "Permanente",
@@ -1461,14 +1471,19 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rcoolboy.png",
     "costeTotal": 2,
     "costeColor": 1,
-    "poder": 12500,
+    "poder": 10000,
     "combo": "0+5000",
     "lore": "Es demasiado cool para que le golpeen. ¡Coolboy!",
     "habilidades": [
       {
         "tag": "Permanente",
         "css": "tag-perm",
-        "desc": "Esta carta no puede ser atacada por unidades rivales que tengan un poder base de 20000 o más."
+        "desc": "Esta carta no puede ser atacada por Líderes rivales (sin importar el poder) ni por unidades rivales que tengan un poder base de 20000 o más."
+      },
+      {
+        "tag": "Automático",
+        "css": "tag-auto",
+        "desc": "Al atacar, gana +5000 de poder durante ese turno."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1492,7 +1507,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando juegas esta carta, si tu Carta de Líder es azul, puedes elegir hasta 2 unidades de tu oponente con un coste de maná de 2 o menos y regresarlas a la mano de su dueño."
+        "desc": "Cuando juegas esta carta, si tu Carta de Líder es azul, puedes elegir hasta 2 unidades de tu oponente con un coste de maná de 3 o menos y regresarlas a la mano de su dueño."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1507,8 +1522,8 @@
     "origen": "Meme",
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rrandom.png",
-    "costeTotal": 2,
-    "costeColor": 1,
+    "costeTotal": 0,
+    "costeColor": 0,
     "poder": 5000,
     "combo": "0+5000",
     "lore": "Te trollea la partida y luego te da like, pues reportada que se lleva.",
@@ -1559,7 +1574,7 @@
       {
         "tag": "Activar",
         "css": "tag-active",
-        "desc": "Principal :Elige una unidad del rival en juego. Esa unidad pierde sus habilidades hasta el próximo turno del rival"
+        "desc": "Principal: Elige una unidad del rival en juego. Esa unidad pierde sus habilidades hasta el próximo turno del rival. Además, robas 1 carta."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1583,12 +1598,12 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       },
       {
         "tag": "Permanente",
         "css": "tag-perm",
-        "desc": "Esta carta no puede ser objetivo de las habilidades de las cartas de batalla de tu oponente."
+        "desc": "Si hay un personaje \"Jeffrey Epstein\" en tu campo, esta carta gana +5000 de poder."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1626,7 +1641,7 @@
       {
         "tag": "Activar",
         "css": "tag-active",
-        "desc": "Principal: Tira un dado, si este saca una puntuación entre 16 y 20 (inclusive) suma 10000 de poder a una unidad. Luego, endereza 1 maná verde."
+        "desc": "Principal: Tira un dado, si este saca una puntuación entre 16 y 20 (inclusive) suma 20000 de poder a una unidad. Luego, endereza 1 maná verde."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1708,7 +1723,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -1894,7 +1909,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Vjuanfalso.png",
     "costeTotal": 2,
     "costeColor": 1,
-    "poder": 12000,
+    "poder": 12500,
     "combo": "0+0",
     "lore": "Un caballo que intentó hacerse pasar por Juan… El Juan original lo sentenció a estar del revés para siempre.",
     "habilidades": [
@@ -2026,7 +2041,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2104,6 +2119,11 @@
         "tag": "Automático",
         "css": "tag-auto",
         "desc": "Cuando esta carta ataca al Líder rival, si tu oponente tiene al menos 2 unidades en modo descanso en su campo, este ataque no puede ser countereado."
+      },
+      {
+        "tag": "Doble Ataque",
+        "css": "tag-doble",
+        "desc": "Después de que esta carta ataque, puedes cambiarla de modo descanso a activo una vez por turno."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2234,6 +2254,11 @@
         "tag": "Activar",
         "css": "tag-active",
         "desc": "Principal: Si te van a infligir un punto de daño que vacíe tu última vida y te haga perder la partida, puedes destruir a Leopima en su lugar para mantenerte a 1 vida."
+      },
+      {
+        "tag": "Activar: Principal",
+        "css": "tag-active",
+        "desc": "[Una vez por turno] Puedes elegir cualquier carta que esté en modo descanso y cambiarla a modo activo. (Igual que la habilidad de Hero, pero sin necesidad de atacar y sin límite de coste de la carta afectada.)"
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2271,7 +2296,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Mira las 3 cartas superiores del mazo de tu oponente. Puedes elegir una de ellas y mandarla directamente al fondo de su baraja. Luego, roba 1 carta."
+        "desc": "Mira las 5 cartas superiores del mazo de tu oponente. Puedes elegir una de ellas y mandarla directamente a la pila de descartes. Luego, roba 1 carta."
       },
       {
         "tag": "Desafío",
@@ -2455,7 +2480,7 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Nnexus.png",
     "costeTotal": 4,
-    "costeColor": 3,
+    "costeColor": 2,
     "poder": 20000,
     "combo": "1+10000",
     "lore": "Es el bot de Gaming Club… Ya sabes… El de los logros.. El de la economía… Sabes quién es, ¿verdad?...",
@@ -2468,7 +2493,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño a un Líder, la carta de vida se coloca en la pila de descartes en lugar de ir a la mano del rival"
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2682,7 +2707,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Nbasil.png",
     "costeTotal": 2,
     "costeColor": 1,
-    "poder": 12000,
+    "poder": 12500,
     "combo": "0+0",
     "lore": "No le gusta mucho el agua, ¡Pero le encantan las plantas!... Ah… No recuerdas a Basil, ¿verdad?... ¿Quién es Basil?",
     "habilidades": [
@@ -3034,7 +3059,7 @@
     "tipo": "Humano",
     "origen": "España",
     "rareza": "Infrecuente",
-    "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rporro.png",
+    "img": "https://hugopima.github.io/gctcg-assets/imagenes/RPorro.png",
     "costeTotal": 3,
     "costeColor": 3,
     "poder": 10000,
@@ -3071,14 +3096,14 @@
     "lore": "Cucu Cucurella, se come una paella. Cucu Cucurella, se bebe una estrella. Haaland tiembla, que viene Cucurella. Haaland tiembla, toma una galleta.",
     "habilidades": [
       {
-        "tag": "Bloqueador",
-        "css": "tag-bloqueo",
-        "desc": "Cuando el rival ataca, puedes cambiar esta carta a modo descanso."
+        "tag": "Activar: Batalla",
+        "css": "tag-active",
+        "desc": "[Una vez por turno] Al final de la batalla en la que esta carta atacó, puedes descartar 1 carta de tu mano o pagar 1 maná rojo para cambiar esta carta a modo activo."
       },
       {
-        "tag": "Permanente",
-        "css": "tag-perm",
-        "desc": "Esta carta no puede ser atacada mientras esté en modo activo."
+        "tag": "Automático",
+        "css": "tag-auto",
+        "desc": "Al atacar, gana +2500 de poder hasta el final de esa batalla. Si esta carta vuelve a modo activo y ataca de nuevo durante el mismo turno, no vuelve a recibir este bono por ese nuevo ataque."
       }
     ],
     "expansion": "Promo"
@@ -3107,7 +3132,7 @@
       {
         "tag": "Crítico",
         "css": "tag-critico",
-        "desc": "Si esta carta inflige daño, inflige 2 puntos de daño en lugar de 1."
+        "desc": "Si esta carta inflige daño a un Líder, la carta robada de la vida se coloca en la pila de descartes en lugar de ir a la mano del rival."
       }
     ],
     "expansion": "Promo"
@@ -3201,7 +3226,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/RYamal.png",
     "costeTotal": 4,
     "costeColor": 2,
-    "poder": 15000,
+    "poder": 12500,
     "combo": "1+10000",
     "lore": "No le cae bien a todo el mundo, pero hace magia con el balón y es indudable.",
     "habilidades": [
