@@ -1169,7 +1169,46 @@
         }
         .phase-ribbon.show { animation: phaseSplash 1.1s ease; }
         @keyframes phaseSplash { 0%{opacity:0;transform:translate(-50%,-20px) scale(.9)} 20%,75%{opacity:1;transform:translate(-50%,0) scale(1)} 100%{opacity:0;transform:translate(-50%,20px) scale(1.05)} }
-        .table-message { position: absolute; left: 50%; top: 72px; transform: translateX(-50%); z-index: 18; color: white; font-size: 17px; text-shadow: 0 2px 6px #000; pointer-events: none; }
+        .table-message {
+            position: absolute; left: 50%; top: 72px; transform: translateX(-50%); z-index: 18;
+            color: #fff; font-size: 16px; font-weight: 700; text-shadow: 0 2px 6px #000;
+            pointer-events: none;
+            background: linear-gradient(145deg, rgba(20,10,40,0.92), rgba(10,5,25,0.88));
+            border: 2px solid rgba(255,215,0,0.6); border-radius: 12px;
+            padding: 8px 22px; max-width: 80vw; text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 12px rgba(255,215,0,0.2);
+            animation: tableMsgPulse 2s ease-in-out infinite;
+        }
+        @keyframes tableMsgPulse {
+            0%, 100% { box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 12px rgba(255,215,0,0.2); }
+            50% { box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 22px rgba(255,215,0,0.45); }
+        }
+        /* Indicador de fase de defensa: banner prominente cuando te toca combar en defensa */
+        .defense-phase-banner {
+            position: fixed; top: 130px; left: 50%; transform: translateX(-50%); z-index: 3200;
+            background: linear-gradient(145deg, #1a4a8a, #0d2a5a);
+            border: 3px solid #5ee7ff; border-radius: 16px;
+            padding: 14px 36px; color: #fff; font-size: 20px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 2px; text-align: center;
+            box-shadow: 0 0 30px rgba(94,231,255,0.6), 0 6px 24px rgba(0,0,0,0.7);
+            animation: defensePulse 1.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .defense-phase-banner .dpb-sub { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; margin-top: 4px; color: #b0e8ff; }
+        @keyframes defensePulse {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 30px rgba(94,231,255,0.6), 0 6px 24px rgba(0,0,0,0.7); }
+            50% { transform: translateX(-50%) scale(1.04); box-shadow: 0 0 45px rgba(94,231,255,0.85), 0 6px 24px rgba(0,0,0,0.7); }
+        }
+        /* Resaltar el área de combo del jugador cuando le toca defender */
+        .player-combo-zone.defense-active {
+            border-color: #5ee7ff !important;
+            box-shadow: inset 0 0 30px rgba(94,231,255,0.3), 0 0 25px rgba(94,231,255,0.5) !important;
+            animation: comboZoneGlow 1.2s ease-in-out infinite;
+        }
+        @keyframes comboZoneGlow {
+            0%, 100% { box-shadow: inset 0 0 30px rgba(94,231,255,0.3), 0 0 25px rgba(94,231,255,0.5); }
+            50% { box-shadow: inset 0 0 40px rgba(94,231,255,0.5), 0 0 40px rgba(94,231,255,0.8); }
+        }
         .energy-hud {
             position: absolute; z-index: 12; width: 255px; height: 86px; display: flex; align-items: center; justify-content: center; gap: 12px;
             color: #dfffff; font-weight: 900; font-size: 54px; text-shadow: 0 0 12px rgba(91,255,255,0.9), 0 3px 7px #000;
@@ -1213,13 +1252,48 @@
             overflow: visible;
         }
         .mat-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(190,245,255,0.72); font-size: 34px; font-weight: 900; font-style: italic; pointer-events: none; text-shadow: 0 3px 7px #05233a; }
-        .mat-cards { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 24px; overflow: visible; }
+        /* Layout de cartas en batalla: permite wrap cuando hay muchas cartas.
+           Cuando hay ≤5 cartas, se muestran en una sola fila centrada.
+           Cuando hay 6+ cartas, las cartas se hacen ligeramente más pequeñas,
+           reducen el gap, y las extra se colocan en una fila debajo.
+           Los botones de combo y activables se posicionan relativos a cada carta. */
+        .mat-cards { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 24px; overflow: visible; flex-wrap: wrap; align-content: center; }
+        /* Cuando hay 6+ cartas: reducir tamaño y gap para que quepan mejor */
+        .mat-cards:has(> :nth-child(6)) { gap: 10px; padding: 8px 16px; }
+        .mat-cards:has(> :nth-child(6)) .game-card-mini { width: 80px; height: 112px; }
+        .mat-cards:has(> :nth-child(6)) .game-card-mini.rested { margin: 0 22px; }
+        /* Cuando hay 8+ cartas: aún más compacto */
+        .mat-cards:has(> :nth-child(8)) { gap: 6px; padding: 6px 12px; }
+        .mat-cards:has(> :nth-child(8)) .game-card-mini { width: 70px; height: 98px; }
+        .mat-cards:has(> :nth-child(8)) .game-card-mini.rested { margin: 0 18px; }
         .op-combo-zone { left: 430px; top: 102px; width: 730px; height: 112px; transform: rotate(180deg); }
         .op-battle-zone { left: 520px; top: 238px; width: 720px; height: 150px; transform: rotate(180deg); }
         .player-battle-zone { left: 520px; top: 420px; width: 720px; height: 160px; }
         .player-combo-zone { left: 430px; top: 600px; width: 730px; height: 126px; }
         .leader-lane { position: absolute; left: -142px; top: 14px; width: 118px; height: 132px; z-index: 5; display: flex; align-items: center; justify-content: center; overflow: visible; }
+        /* ÁREA DEDICADA PARA LA CARTA DE CAMPO — separada del área de batalla.
+           Posicionada a la derecha del playmat-zone, con su propio borde y etiqueta.
+           z-index alto para que no la tapen las unidades. */
         .field-lane { position: absolute; right: 18px; top: 12px; width: 92px; height: 128px; z-index: 4; display: flex; align-items: center; justify-content: center; }
+        /* Campo dedicado: área separada para la carta de Campo, fuera del battle zone */
+        .campo-area {
+            position: absolute; z-index: 8; width: 100px; height: 140px;
+            border: 2px dashed rgba(255,215,0,0.5); border-radius: 12px;
+            background: linear-gradient(180deg, rgba(120,80,20,0.25), rgba(80,50,10,0.15));
+            display: flex; align-items: center; justify-content: center;
+            overflow: visible;
+        }
+        .campo-area .campo-label {
+            position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+            font-size: 9px; color: rgba(255,215,0,0.7); font-weight: 900; text-transform: uppercase;
+            letter-spacing: 1px; pointer-events: none; white-space: nowrap;
+        }
+        .campo-area .campo-empty {
+            color: rgba(255,215,0,0.3); font-size: 11px; text-align: center; pointer-events: none;
+        }
+        /* Posiciones de las áreas de campo dedicadas */
+        .op-campo-area { left: 1250px; top: 245px; }
+        .player-campo-area { left: 1250px; top: 430px; }
         .stack-zone, .drop-stack { position: absolute; z-index: 11; width: 86px; height: 122px; display: flex; align-items: center; justify-content: center; color: #ffd700; font-weight: 900; text-shadow: 0 2px 5px #000; }
         .op-deck-stack { left: 330px; top: 248px; transform: rotate(-8deg); }
         .player-deck-stack { right: 282px; bottom: 232px; transform: rotate(9deg); }
@@ -1640,6 +1714,10 @@
             .player-drop-stack { right: 180px; bottom: 90px; }
             .leader-lane { left: -110px; top: 10px; width: 90px; height: 100px; }
             .field-lane { right: 14px; top: 10px; width: 76px; height: 104px; }
+            /* Área dedicada de Campo en tablet */
+            .campo-area { width: 82px; height: 116px; }
+            .op-campo-area { left: 980px; top: 195px; }
+            .player-campo-area { left: 980px; top: 345px; }
             .hand-fan { min-width: 500px; max-width: 620px; height: 140px; bottom: -16px; }
             .game-card-mini { width: 76px; height: 108px; }
             #player-hand-zone .game-card-mini { width: 66px; height: 94px; margin-right: -12px; }
@@ -1797,6 +1875,8 @@
             .zone-title { font-size: 10px; padding: 4px 6px; }
             .leader-lane { left: 0 !important; top: 0 !important; position: relative !important; width: 58px !important; height: 84px !important; margin: 4px; }
             .field-lane { right: 0 !important; top: 0 !important; position: relative !important; width: 50px !important; height: 70px !important; margin: 4px; }
+            /* Área dedicada de Campo en móvil: integrada en el flujo flex */
+            .campo-area { position: relative !important; width: 56px !important; height: 80px !important; left: auto !important; top: auto !important; margin: 4px; order: 5; }
 
             /* Modal selectors en móvil */
             .selector-panel { width: 95vw !important; padding: 16px !important; }
@@ -3850,6 +3930,11 @@
         <main class="db-board">
             <div class="phase-ribbon" id="phase-ribbon">Carga</div>
             <div class="table-message" id="table-message"></div>
+            <!-- Banner de fase de defensa: visible cuando te toca combar en defensa -->
+            <div class="defense-phase-banner" id="defense-phase-banner" style="display:none;">
+                <div>🛡️ TE TOCA DEFENDER</div>
+                <div class="dpb-sub">Arrastra cartas al área de combo para defender</div>
+            </div>
             <svg class="attack-arrow" id="attack-arrow" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <defs><marker id="arrow-head" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fff07c"/></marker></defs>
                 <line id="attack-line" x1="0" y1="0" x2="100" y1="100" marker-end="url(#arrow-head)"/>
@@ -3894,8 +3979,12 @@
             <section class="drop-stack player-drop-stack"><div id="player-drop-zone"></div><span>DESCARTE</span></section>
 
             <section class="playmat-zone op-combo-zone"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="op-combo-zone"></div></section>
-            <section class="playmat-zone op-battle-zone"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="op-leader-zone"></div><div class="field-lane op-field-lane" id="op-field-zone"></div><div class="mat-cards" id="op-battle-zone"></div></section>
-            <section class="playmat-zone player-battle-zone" ondragover="permitirDrop(event)" ondrop="soltarEnBatalla(event)"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="player-leader-zone"></div><div class="field-lane" id="player-field-zone" ondragover="permitirDrop(event)" ondrop="soltarEnCampo(event)" title="Arrastra aquí Omori/Kel/Aubrey/Hero si tienes RELEASE ENERGY en juego"></div><div class="mat-cards" id="player-battle-zone"></div></section>
+            <section class="playmat-zone op-battle-zone"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="op-leader-zone"></div><div class="field-lane op-field-lane" id="op-field-zone" style="display:none"></div><div class="mat-cards" id="op-battle-zone"></div></section>
+            <section class="playmat-zone player-battle-zone" ondragover="permitirDrop(event)" ondrop="soltarEnBatalla(event)"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="player-leader-zone"></div><div class="field-lane" id="player-field-zone" style="display:none"></div><div class="mat-cards" id="player-battle-zone"></div></section>
+
+            <!-- Áreas dedicadas para la carta de Campo (separadas del área de batalla) -->
+            <section class="campo-area op-campo-area" id="op-campo-area"><span class="campo-label">CAMPO</span><div class="campo-empty" id="op-campo-empty">Sin campo</div></section>
+            <section class="campo-area player-campo-area" id="player-campo-area" ondragover="permitirDrop(event)" ondrop="soltarEnCampo(event)" title="Arrastra aquí Omori/Kel/Aubrey/Hero si tienes RELEASE ENERGY en juego"><span class="campo-label">CAMPO</span><div class="campo-empty" id="player-campo-empty">Sin campo</div></section>
             <section class="playmat-zone player-combo-zone" ondragover="permitirDrop(event)" ondrop="soltarEnCombo(event)"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="player-combo-zone"></div></section>
 
             <section class="hand-fan" id="player-hand-zone"></section>
@@ -4677,6 +4766,25 @@
     return Math.max(0, coste);
   }
 
+  // Helper: ¿el jugador puede pagar el coste de la carta con su maná activo?
+  // Verifica tanto el coste total como el coste de color (mana del color de la carta).
+  // FIX: antes solo se comprobaba el coste total, lo que permitía pagar counters verdes
+  // con maná azul, etc. Ahora se requiere maná del color correcto.
+  function puedePagarCosteMana(quien, carta) {
+    if (!carta) return false;
+    const z = zonaJugador(quien);
+    const coste = window.MotorEfectos ? MotorEfectos.costeEfectivo(carta, quien) : Number(carta.costeTotal || 0);
+    const manaActivo = z.mana.filter(m => !m.rested).length;
+    if (manaActivo < coste) return false;
+    const costeColor = Number(carta.costeColor || 0);
+    if (costeColor > 0) {
+      const colorNecesario = colorNormalizadoCarta(carta);
+      const manaColor = z.mana.filter(m => !m.rested && colorNormalizadoCarta(getCardById(m.id)) === colorNecesario).length;
+      if (manaColor < costeColor) return false;
+    }
+    return true;
+  }
+
   function campoActivo(quien) {
     const z = zonaJugador(quien);
     return z.campo?.[0] || null;
@@ -5082,14 +5190,20 @@
         return;
       }
       // Bug fix: los Counter Ataque cuestan 1 de maná. Filtrar los pagables.
+      // FIX: antes solo se comprobaba manaActivo >= coste. Ahora usa puedePagarCosteMana
+      // para verificar también que el maná sea del color correcto.
       const countersPagables = counters.filter(id => {
         const c = getCardById(id);
-        const coste = window.MotorEfectos ? MotorEfectos.costeEfectivo(c, 'jugador') : Number(c?.costeTotal || 0);
-        const manaActivo = z.mana.filter(m => !m.rested).length;
-        return manaActivo >= coste;
+        return window.MotorEfectos && MotorEfectos.puedePagarCosteMana
+          ? MotorEfectos.puedePagarCosteMana('jugador', c)
+          : (() => {
+              const coste = Number(c?.costeTotal || 0);
+              const manaActivo = z.mana.filter(m => !m.rested).length;
+              return manaActivo >= coste;
+            })();
       });
       if (!countersPagables.length) {
-        log('No tienes maná suficiente para usar un Counter Ataque.');
+        log('No tienes maná suficiente (del color correcto) para usar un Counter Ataque.');
         window._socketOnline.emit('respuesta-peticion', { token, respuesta: { counter: false } });
         return;
       }
@@ -5197,8 +5311,9 @@
     // Petición de Rostros Pixelados: revelar las 3 cartas superiores del mazo
     if (tipo === 'rostros-reveal') {
       const z = zonaJugador('jugador');
-      const top3 = (z.mazo || []).slice(-3);
-      window._socketOnline.emit('respuesta-peticion', { token, respuesta: { top3 } });
+      // Rework: ahora revela 5 cartas (antes 3)
+      const top5 = (z.mazo || []).slice(-5);
+      window._socketOnline.emit('respuesta-peticion', { token, respuesta: { top3: top5, top5 } });
       return;
     }
     // Petición de INFINITYCRAFT evo: destruir una unidad propia del Área de Batalla
@@ -5456,7 +5571,8 @@
     // BUG FIX: Lucas ya NO se buffa aquí. Antes se aplicaba +5000 por animal
     // AQUÍ y OTRA VEZ en R('lucas').modificarPoder (línea ~5378), sumando +10000
     // por animal en total. Ahora el bonus solo se aplica en R('lucas').modificarPoder.
-    if (id === 'peppa' && c.atacanteId === id) {
+    // Peppa: +2500 por carta de combo. Solo aplica si Peppa NO está silenciada.
+    if (id === 'peppa' && c.atacanteId === id && !estaSilenciada(zona)) {
       mod += (zonaJugador(c.atacanteQuien).combo?.length || 0) * 2500;
     }
     // Energía de Patroclo: +5000 solo a UNIDADES (no al líder, no a extras, no a la propia carta de Campo)
@@ -5824,12 +5940,9 @@
       if (typeof renderizarPartida === 'function') renderizarPartida();
     },
     alGanarCombateVerde(c) {
+      // Rework: ahora manejado centralizadamente en alResolverCombate (línea ~8739).
+      // La lógica de descarte está allí para asegurar sincronización online.
       if (!liderCarta(c.atacanteQuien).esEvo) return;
-      if (habilidadUsada(claveTurno(c.atacanteQuien, 'gl2_dmg'))) return;
-      const cAt = getCardById(c.atacanteId);
-      if (colorNormalizadoCarta(cAt) !== 'verde') return;
-      infligirDanoLider(rivalDe(c.atacanteQuien), 1, c.atacanteId);
-      marcarHabilidadUsada(claveTurno(c.atacanteQuien, 'gl2_dmg'));
     }
   });
 
@@ -5838,19 +5951,25 @@
       robar(quien, 1);
       // Base y evo: si se jugó un Desafío, +5000 a unidad o líder.
       // Evo (Iniciador, el headmaster): además gana [Crítico] durante este turno.
+      // Rework: si el Desafío se juega en turno del rival, el bono permanece hasta el final
+      // del PRÓXIMO turno del jugador (persiste).
       if (ctx.desafioJugado === quien) {
         const esEvo = !!zonaJugador(quien).liderDespierto;
+        // Determinar si el desafío fue jugado en turno rival (no en el turno actual del atacante)
+        const enTurnoRival = estadoPartida && estadoPartida.turnoDelJugadorLocal === false;
+        // El tipo de buff: 'batalla' (solo este turno) o 'poder' (persiste hasta fin del próximo turno)
+        const tipoBuff = enTurnoRival ? 'poder' : 'batalla';
         const opts = opcionesUnidades(quien).concat([{ label: 'Tu Líder', value: 'lider', cardId: zonaJugador(quien).liderId }]);
-        elegirConModal(`Iniciador: +5000${esEvo ? ' y [Crítico]' : ''} a unidad o líder`, opts).then(v => {
+        elegirConModal(`Iniciador: +5000${esEvo ? ' y [Crítico]' : ''} a unidad o líder${enTurnoRival ? ' (persiste hasta tu próximo fin de turno)' : ''}`, opts).then(v => {
           if (v === 'lider') {
-            addBuff(zonaJugador(quien).liderZona, 'batalla', 5000);
+            addBuff(zonaJugador(quien).liderZona, tipoBuff, 5000);
             if (esEvo) {
               if (!zonaJugador(quien).liderZona.flags) zonaJugador(quien).liderZona.flags = {};
               zonaJugador(quien).liderZona.flags.critico = true;
               ctx.liderCritico = true;
             }
           } else if (v != null) {
-            addBuff(zonaJugador(quien).batalla[v], 'batalla', 5000);
+            addBuff(zonaJugador(quien).batalla[v], tipoBuff, 5000);
             if (esEvo) {
               if (!zonaJugador(quien).batalla[v].flags) zonaJugador(quien).batalla[v].flags = {};
               zonaJugador(quien).batalla[v].flags.critico = true;
@@ -5938,37 +6057,50 @@
       if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('something');
     },
     // Mari (no evo): Activar: Principal con botón.
-    // Se activa cuando Mari ataca Y una unidad OMORI fue atacada/derrotada
-    // en el turno del rival anterior.
+    // Elige hasta 1 unidad de origen "OMORI" en descanso y cámbiala a activo (no puede volver a atacar este turno). Roba 1.
     activablesLider(quien) {
       const z = zonaJugador(quien);
       if (z.liderDespierto) return []; // Solo Mari base, no SOMETHING
-      if (habilidadUsada(claveTurno(quien, 'bl2_top'))) return [];
-      // Disponible en fase Principal o Combate si el flag está activo
-      if (!estadoPartida?._omoriAtacadaTurnoRival) return [];
-      return [{ key: 'mariTop', label: 'Activar: Mirar top del mazo (OMORI atacada)' }];
+      if (habilidadUsada(claveTurno(quien, 'bl2_untap'))) return [];
+      const fase = fasesPartida?.[estadoPartida?.faseIndex];
+      if (fase !== 'Principal') return [];
+      // Solo mostrar si hay alguna unidad OMORI en descanso
+      const omoriDescanso = (z.batalla || []).some(u => {
+        if (!u || !u.rested) return false;
+        const c = getCardById(u.id);
+        return c && String(c.origen || '').toLowerCase().includes('omori');
+      });
+      if (!omoriDescanso) return [];
+      return [{ key: 'mariUntap', label: 'Mari: endereza 1 OMORI en descanso y roba 1' }];
     },
     async ejecutarActivar(key, quien) {
-      if (key !== 'mariTop') return;
+      if (key !== 'mariUntap') return;
       const z = zonaJugador(quien);
-      const top = mirarTop(quien, 1)[0];
-      if (!top) { log('Mari: no hay cartas en el mazo.'); return; }
-      const c = getCardById(top);
-      const ok = await elegirConModal(`Mari: la carta superior es "${c?.nombre || 'desconocida'}". ¿Dejarla o mandarla al descarte?`, [
-        { label: 'Dejar', value: false, cardId: top },
-        { label: 'Descartar top', value: true, cardId: top }
-      ]);
-      if (ok) {
-        z.descarte.push(z.mazo.pop());
-        log('Mari: top mandado al descarte.');
-      } else {
-        log('Mari: top dejado en el mazo.');
-      }
-      marcarHabilidadUsada(claveTurno(quien, 'bl2_top'));
-      estadoPartida._omoriAtacadaTurnoRival = false; // Consumir
+      const opts = (z.batalla || [])
+        .map((u, i) => ({ u, i }))
+        .filter(({ u }) => {
+          if (!u || !u.rested) return false;
+          const c = getCardById(u.id);
+          return c && String(c.origen || '').toLowerCase().includes('omori');
+        })
+        .map(({ u, i }) => ({ label: getCardById(u.id)?.nombre || u.id, value: i, cardId: u.id }));
+      if (!opts.length) { log('Mari: no tienes unidades OMORI en descanso.'); return; }
+      const idx = await elegirConModal('Mari: elige una unidad OMORI en descanso para enderezar', opts);
+      if (idx == null) return;
+      const u = z.batalla[idx];
+      if (!u) return;
+      u.rested = false;
+      // No puede volver a atacar este turno
+      if (!u.flags) u.flags = {};
+      u.flags._noAtacarEsteTurno = true;
+      u.ataquesRestantes = 0;
+      robar(quien, 1);
+      log('Mari endereza a ' + (getCardById(u.id)?.nombre || u.id) + ' (no vuelve a atacar este turno) y robas 1 carta.');
+      marcarHabilidadUsada(claveTurno(quien, 'bl2_untap'));
       if (typeof renderizarPartida === 'function') renderizarPartida();
       if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('mari');
-    }
+    },
+    // Mari puede atacar a Líderes rivales (restricción eliminada).
   });
 
   // —— UNIDADES AZULES ——
@@ -6042,25 +6174,53 @@
   });
 
   R('hugopima', {
+    // Rework: Toma una carta de origen "Grupo" de la mano o de la pila de descartes
+    // y llévala al fondo de tu baraja. Si lo haces, endereza 1 maná azul y roba 1 carta.
     async alJugar(quien) {
       const z = zonaJugador(quien);
-      const tops = z.mazo.splice(-7, 7).reverse(); // top 7, orden visible
-      const grupoIds = tops.filter(id => String(getCardById(id)?.origen || '').toLowerCase().includes('grupo'));
-      if (grupoIds.length) {
-        const opciones = grupoIds.map(id => ({ label: getCardById(id)?.nombre || id, value: id, cardId: id }))
-          .concat([{ label: 'No coger ninguno', value: null }]);
-        const pick = await elegirConModal('Hugopima: ves las 7 primeras — elige carta de Origen Grupo', opciones);
-        if (pick) {
-          z.mano.push(pick);
-          const restantes = tops.filter(id => id !== pick);
-          restantes.reverse().forEach(id => z.mazo.push(id));
-        } else {
-          tops.reverse().forEach(id => z.mazo.push(id));
+      // Construir opciones: cartas de origen Grupo en mano y en descarte
+      const opts = [];
+      z.mano.forEach((id, i) => {
+        const c = getCardById(id);
+        if (c && String(c.origen || '').toLowerCase().includes('grupo')) {
+          opts.push({ label: 'Mano: ' + (c.nombre || id), value: 'mano_' + i, cardId: id });
         }
-      } else {
-        log('Hugopima: no hay cartas de Origen Grupo entre las 7 primeras.');
-        tops.reverse().forEach(id => z.mazo.push(id));
+      });
+      z.descarte.forEach((id, i) => {
+        const c = getCardById(id);
+        if (c && String(c.origen || '').toLowerCase().includes('grupo')) {
+          opts.push({ label: 'Descarte: ' + (c.nombre || id), value: 'descarte_' + i, cardId: id });
+        }
+      });
+      opts.push({ label: 'No hacer nada', value: null });
+      if (opts.length === 1) {
+        log('Hugopima: no tienes cartas de origen Grupo en mano ni descarte.');
+        return;
       }
+      const pick = await elegirConModal('Hugopima: elige una carta de origen Grupo (mano o descarte) para mandarla al fondo de tu baraja', opts);
+      if (pick == null) {
+        log('Hugopima: no se realiza el efecto.');
+        return;
+      }
+      let cardId = null;
+      if (pick.startsWith('mano_')) {
+        const idx = Number(pick.split('_')[1]);
+        cardId = z.mano[idx];
+        z.mano.splice(idx, 1);
+      } else if (pick.startsWith('descarte_')) {
+        const idx = Number(pick.split('_')[1]);
+        cardId = z.descarte[idx];
+        z.descarte.splice(idx, 1);
+      }
+      if (cardId) {
+        z.mazo.unshift(cardId); // fondo de la baraja
+        // Endereza 1 maná azul
+        const enderezadas = enderezarMana(quien, 'azul', 1);
+        // Roba 1 carta
+        robar(quien, 1);
+        log(`Hugopima manda "${getCardById(cardId)?.nombre || cardId}" al fondo del mazo, endereza ${enderezadas} maná azul y roba 1 carta.`);
+      }
+      if (typeof renderizarPartida === 'function') renderizarPartida();
     }
   });
 
@@ -6224,27 +6384,42 @@
   });
 
   R('hog', {
-    alJugar(quien) {
-      if (zonaJugador(quien).mana.length >= 4) enderezarMana(quien, 'azul', 2);
+    // Bloqueador: aplicado automáticamente por tenerTag('bloqueador') desde cartas.json
+    // Rework: solo endereza 1 maná azul (antes 2), con umbral de 3+ maná.
+    // El jugador elige qué maná azul enderezar (si hay varios descansados).
+    async alJugar(quien) {
+      if (zonaJugador(quien).mana.length >= 3) {
+        await enderezarManaInteractivo(quien, 'azul', 1);
+      }
     }
   });
 
   R('nyx', {
     async alJugar(quien) {
       await ambosDescartan('Nyx: ambos jugadores descartan 1 carta');
-      robar(quien, 1);
-      log('Nyx: ambos descartan y tú robas 1.');
+      robar(quien, 2);
+      log('Nyx: ambos descartan y tú robas 2.');
       if (typeof renderizarPartida === 'function') renderizarPartida();
       syncOnline('nyx');
     }
   });
 
   R('vagabundo', {
+    // Rework: pierde el Automático de "al ser atacada devolver a mano".
+    // Nueva Automático: al final de tu turno, si está en modo descanso, cámbiala a activo y roba 1 carta.
     noDestruible: true,
-    async alSerAtacada(c, zona) {
-      if (c.pa > poderEnBatalla(zona.id, zona, c)) {
-        const ok = await elegirConModal('¿Devolver Vagabundo a mano?', [{ label: 'Sí', value: true }, { label: 'No', value: false }]);
-        if (ok) { devolverAMano(c.atacanteQuien === 'jugador' ? 'rival' : 'jugador', c.objetivo.index); c.cancelarCombate = true; }
+    alFinTurno(quien) {
+      const z = zonaJugador(quien);
+      const idx = z.batalla.findIndex(u => u && u.id === 'vagabundo');
+      if (idx < 0) return;
+      const u = z.batalla[idx];
+      if (!u) return;
+      if (u.rested) {
+        u.rested = false;
+        robar(quien, 1);
+        log('Vagabundo: al final del turno, se endereza y robas 1 carta.');
+        if (typeof renderizarPartida === 'function') renderizarPartida();
+        if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('vagabundo');
       }
     }
   });
@@ -6257,18 +6432,31 @@
   });
 
   R('impostor', {
+    // Rework: copia permanentemente las habilidades de la unidad rival elegida.
+    // Solo copia el poder si el de la unidad rival es mayor de 20000 (y solo hasta fin de turno).
     async alJugar(quien) {
       const riv = rivalDe(quien);
       const opts = opcionesUnidades(riv).map(o => ({ ...o, cardId: zonaJugador(riv).batalla[o.value]?.id }));
       if (!opts.length) { log('Impostor: el rival no tiene unidades para copiar.'); return; }
-      const idx = await elegirConModal('Megalberto Impostor: elige una unidad rival para copiar', opts);
+      const idx = await elegirConModal('Megalberto Impostor: elige una unidad rival para copiar permanentemente sus habilidades', opts);
       if (idx != null) {
         const orig = zonaJugador(riv).batalla[idx];
         const u = zonaJugador(quien).batalla[zonaJugador(quien).batalla.length - 1];
+        // Marcar como copia permanente de las habilidades
         u.copiaDe = orig.id;
+        u.copiaPermanente = true;
         // Despachar alJugar de la carta copiada para que sus efectos de entrada se activen
-        dispatch(orig.id, 'alJugar', [quien, orig.id, u]);
-        log('Megalberto Impostor copia a ' + (getCardById(orig.id)?.nombre || orig.id) + ' — tiene sus habilidades hasta el fin del turno.');
+        try { dispatch(orig.id, 'alJugar', [quien, orig.id, u]); } catch(e) { console.error('Impostor alJugar dispatch:', e); }
+        // Copia poder solo si la carta original tiene poder > 20000 (y solo hasta fin del turno)
+        const poderOrig = Number(getCardById(orig.id)?.poder || 0);
+        if (poderOrig > 20000) {
+          // Diferencia entre el poder base del impostor (20000) y el del original
+          const bonus = poderOrig - 20000;
+          addBuff(u, 'batalla', bonus);
+          log(`Megalberto Impostor copia permanentemente las habilidades de ${getCardById(orig.id)?.nombre || orig.id} y gana +${bonus} de poder este turno (poder >20000).`);
+        } else {
+          log(`Megalberto Impostor copia permanentemente las habilidades de ${getCardById(orig.id)?.nombre || orig.id} (poder ≤20000, sin bono de poder).`);
+        }
         if (typeof renderizarPartida === 'function') renderizarPartida();
       }
     }
@@ -6321,46 +6509,43 @@
   });
 
   R('echen', {
+    // Rework simple: Elige una unidad rival en juego y devuélvela al fondo del mazo de su dueño.
+    // Si esa unidad tenía coste 3 o menos, roba 1 carta.
     async alJugar(quien) {
       const riv = rivalDe(quien);
-      const propUnits = unidadesEnCampo(quien);
-      const rivUnits = unidadesEnCampo(riv);
-      if (propUnits.length) {
-        const opts = opcionesUnidades(quien).map(o => ({ ...o, cardId: zonaJugador(quien).batalla[o.value]?.id }));
-        const i = await elegirConModal('Echen a Ana: destruye una de tus unidades', opts);
-        if (i != null) { const nom = getCardById(zonaJugador(quien).batalla[i]?.id)?.nombre; destruirUnidad(quien, i); log(`Echen a Ana destruye tu "${nom}".`); }
+      const zR = zonaJugador(riv);
+      const rivUnits = opcionesUnidades(riv).map(o => ({ label: o.label, value: o.cardId, cardId: o.cardId }));
+      if (!rivUnits.length) {
+        log('Echen a Ana: el rival no tiene unidades en juego.');
+        return;
       }
-      if (rivUnits.length) {
-        // El RIVAL elige qué unidad suya "descartar" (se destruye, va al descarte).
-        const opts = opcionesUnidades(riv).map(o => ({ label: o.label, value: o.cardId, cardId: o.cardId }));
-        let pickCardId;
-        if (estadoPartida && estadoPartida.modo === 'online' && window._socketOnline) {
-          // Online: el rival elige
-          pickCardId = await elegirConModalRival('Echen a Ana: elige una de tus unidades para destruir', opts);
-        } else {
-          // 1v1 vs IA: la IA elige aleatoriamente
-          if (opts.length) {
-            const pick = opts[Math.floor(Math.random() * opts.length)];
-            pickCardId = pick.value;
-            log('Echen a Ana: la IA elige una de sus unidades.');
-          }
-        }
-        if (pickCardId) {
-          const idxLocal = zonaJugador(riv).batalla.findIndex(u => u && u.id === pickCardId);
-          if (idxLocal >= 0) {
-            const u = zonaJugador(riv).batalla[idxLocal];
-            const nom = getCardById(u.id)?.nombre || u.id;
-            // Destruir la unidad: va al descarte (NO vuelve al campo).
-            destruirUnidad(riv, idxLocal);
-            log(`Echen a Ana: la unidad rival "${nom}" es destruida.`);
-            if (estadoPartida?.modo === 'online' && typeof enviarEfectoRival === 'function') {
-              enviarEfectoRival({ tipo: 'destruir-unidad', cardId: pickCardId, nombre: 'Echen a Ana' });
-            }
-          }
-        }
-      } else if (!propUnits.length) {
-        const top = zonaJugador(riv).mazo.pop();
-        if (top) { zonaJugador(riv).descarte.push(top); log('Echen a Ana: rival no tiene unidades, descarta la carta superior de su mazo.'); }
+      let pickCardId;
+      if (estadoPartida && estadoPartida.modo === 'online' && window._socketOnline) {
+        pickCardId = await elegirConModalRival('Echen a Ana: elige una de tus unidades para devolverla al fondo del mazo', rivUnits);
+      } else {
+        // 1v1: el jugador local elige la unidad rival
+        const pick = await elegirConModal('Echen a Ana: elige unidad rival (va al fondo de su mazo)', rivUnits);
+        pickCardId = pick;
+      }
+      if (!pickCardId) { log('Echen a Ana: no se elige unidad.'); return; }
+      const idxLocal = zR.batalla.findIndex(u => u && u.id === pickCardId);
+      if (idxLocal < 0) return;
+      const u = zR.batalla[idxLocal];
+      const nom = getCardById(u.id)?.nombre || u.id;
+      const coste = Number(getCardById(u.id)?.costeTotal || 99);
+      // Quitar la unidad del campo del rival y mandarla al fondo del mazo
+      zR.batalla.splice(idxLocal, 1);
+      zR.mazo.unshift(pickCardId);
+      log(`Echen a Ana: "${nom}" va al fondo del mazo del rival.`);
+      if (estadoPartida?.modo === 'online' && typeof enviarEfectoRival === 'function') {
+        enviarEfectoRival({ tipo: 'fondo-mazo', cardId: pickCardId, nombre: 'Echen a Ana' });
+      }
+      // Si la unidad tenía coste ≤ 3, robar 1 carta
+      if (coste <= 3) {
+        robar(quien, 1);
+        log(`Echen a Ana: "${nom}" tenía coste ${coste} (≤3), robas 1 carta.`);
+      } else {
+        log(`Echen a Ana: "${nom}" tenía coste ${coste} (>3), sin robo.`);
       }
       if (typeof renderizarPartida === 'function') renderizarPartida();
       syncOnline('echen');
@@ -6441,13 +6626,25 @@
   });
 
   R('foxy', {
-    async alJugar(quien) {
+    // Rework: pierde el Automático de descarte al entrar.
+    // Nueva Activar: Principal (botón): una vez por turno por copia, el rival descarta 1 carta.
+    // Permanente: esta carta puede ser atacada por otras en modo activo (como Charlie Kirk).
+    puedeSerAtacadoActivo: true,
+    activables(quien, u) {
+      if (estadoPartida?.faseIndex !== 1) return [];
+      if (!u) return [];
+      if (!u._uid) u._uid = `foxy_${Date.now()}_${Math.random()}`;
+      if (habilidadUsada(claveTurno(quien, 'foxy_' + u._uid))) return [];
+      return [{ key: 'foxyDescarte', label: 'Foxy: el rival descarta 1 carta' }];
+    },
+    async ejecutarActivar(key, quien, extra) {
+      if (key !== 'foxyDescarte') return;
+      const z = zonaJugador(quien);
+      const u = extra?.index != null ? z.batalla[extra.index] : z.batalla.find(x => x.id === 'foxy');
       const riv = rivalDe(quien);
-      const z = zonaJugador(riv);
-      if (!z.mano.length) { log('Foxy: el rival no tiene cartas en mano.'); return; }
-      // En online, el rival elige con sus cartas reales (no "?")
+      const zR = zonaJugador(riv);
+      if (!zR.mano.length) { log('Foxy: el rival no tiene cartas en mano.'); return; }
       if (estadoPartida && estadoPartida.modo === 'online' && window._socketOnline) {
-        // Enviar peticion al rival para que elija
         const token = `foxy_${++_decisionTokenCounter}`;
         const respuesta = await new Promise(resolve => {
           _decisionTokensPendientes.set(token, resolve);
@@ -6458,19 +6655,22 @@
             opciones: [], noCancelable: true
           });
         });
-        // El rival ya descartó en su pantalla. Actualizar MI vista del rival con la carta descartada.
         if (respuesta && respuesta.cartaDescartada) {
-          const mi = z.mano.indexOf(respuesta.cartaDescartada);
-          if (mi >= 0) z.mano.splice(mi, 1);
-          z.descarte.push(respuesta.cartaDescartada);
+          const mi = zR.mano.indexOf(respuesta.cartaDescartada);
+          if (mi >= 0) zR.mano.splice(mi, 1);
+          zR.descarte.push(respuesta.cartaDescartada);
         }
         log('Foxy: el rival descarta 1 carta.');
       } else {
-        // Modo solo: el rival (IA) descarta aleatorio
         descartarAleatorio(riv);
         log('Foxy hace que el rival descarte 1 carta.');
       }
+      if (u) {
+        if (!u._uid) u._uid = `foxy_${Date.now()}_${Math.random()}`;
+        marcarHabilidadUsada(claveTurno(quien, 'foxy_' + u._uid));
+      }
       if (typeof renderizarPartida === 'function') renderizarPartida();
+      if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('foxy');
     }
   });
 
@@ -6500,48 +6700,51 @@
   });
 
   R('clyde', {
-    alDeclararAtaque(quien, ref, obj) {
-      ctx.todosBloqueadores = true;
-      return obj;
-    },
+    // Rework: ya NO convierte a todas las unidades rivales en bloqueadores.
+    // Se elimina alDeclararAtaque que seteaba ctx.todosBloqueadores = true.
     modificarCosteEvo() { return 5; }
   });
 
   R('purple', {
+    // Rework: ya no destruye unidades rivales ni elimina vidas.
+    // Los 3 animatrónicos requeridos NO se destruyen al jugarlo (siguen en campo).
+    // Nueva habilidad botón: -2500 a todos los animatrónicos propios, +2500 a Purple Guy por cada uno afectado.
     puedeJugar() { return contarAnimatronicos() >= 3; },
-    async alJugar(quien) {
-      const v = await elegirConModal('Purple Guy: elige efecto', [
-        { label: 'Destruir unidad rival', value: 'mesa' },
-        { label: 'Eliminar 1 vida rival', value: 'vida' }
-      ]);
-      if (v === 'vida') {
-        quitarVida(rivalDe(quien), false);
-        log('Purple Guy elimina 1 vida al rival.');
-      } else if (v === 'mesa') {
-        const o = opcionesUnidades(rivalDe(quien));
-        if (o.length) {
-          const idx = await elegirConModal('Purple Guy: elige unidad rival a destruir', o.map(opt => ({ ...opt, cardId: zonaJugador(rivalDe(quien)).batalla[opt.value]?.id })));
-          if (idx != null) { destruirUnidad(rivalDe(quien), idx); log('Purple Guy destruye una unidad rival.'); }
-        } else { log('Purple Guy: el rival no tiene unidades.'); }
-      }
-      // Purple Guy: tus animatrónicos van a tu MANO; los rivales al descarte
-      for (let i = zonaJugador(quien).batalla.length - 1; i >= 0; i--) {
-        const u = zonaJugador(quien).batalla[i];
-        if (String(getCardById(u.id)?.tipo || '').toLowerCase().includes('animatr') && u.id !== 'purple') {
-          zonaJugador(quien).batalla.splice(i, 1);
-          zonaJugador(quien).mano.push(u.id);
+    activables(quien, u) {
+      if (estadoPartida?.faseIndex !== 1) return [];
+      if (!u) return [];
+      if (!u._uid) u._uid = `purple_${Date.now()}_${Math.random()}`;
+      if (habilidadUsada(claveTurno(quien, 'purple_' + u._uid))) return [];
+      return [{ key: 'purpleBuff', label: 'Purple Guy: -2500 a animatrónicos, +2500 a ti por cada uno' }];
+    },
+    async ejecutarActivar(key, quien, extra) {
+      if (key !== 'purpleBuff') return;
+      const z = zonaJugador(quien);
+      const u = extra?.index != null ? z.batalla[extra.index] : z.batalla.find(x => x.id === 'purple');
+      // Aplicar -2500 a cada animatrónico propio (excepto a Purple Guy mismo)
+      let afectados = 0;
+      z.batalla.forEach(b => {
+        if (!b) return;
+        if (b.id === 'purple') return;
+        const bd = getCardById(b.id);
+        if (bd && String(bd.tipo || '').toLowerCase().includes('animatr')) {
+          addBuff(b, 'batalla', -2500);
+          afectados++;
         }
+      });
+      // +2500 a Purple Guy por cada animatrónico afectado
+      if (u && afectados > 0) {
+        addBuff(u, 'batalla', 2500 * afectados);
+        log(`Purple Guy: ${afectados} animatrónico(s) pierden 2500; Purple Guy gana +${2500 * afectados} este turno.`);
+      } else if (afectados === 0) {
+        log('Purple Guy: no tienes otros animatrónicos en campo.');
       }
-      const riv = rivalDe(quien);
-      for (let i = zonaJugador(riv).batalla.length - 1; i >= 0; i--) {
-        const u = zonaJugador(riv).batalla[i];
-        if (String(getCardById(u.id)?.tipo || '').toLowerCase().includes('animatr')) {
-          zonaJugador(riv).batalla.splice(i, 1);
-          zonaJugador(riv).descarte.push(u.id);
-        }
+      if (u) {
+        if (!u._uid) u._uid = `purple_${Date.now()}_${Math.random()}`;
+        marcarHabilidadUsada(claveTurno(quien, 'purple_' + u._uid));
       }
-      log('Purple Guy: tus Animatrónicos vuelven a tu mano, los rivales se descartan.');
       if (typeof renderizarPartida === 'function') renderizarPartida();
+      if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('purple');
     }
   });
 
@@ -6779,11 +6982,21 @@
   });
 
   R('coolboy', {
+    // Rework: no puede ser atacada por Líderes (cualquier poder) ni por unidades con poder base ≥ 20000.
     puedeSerObjetivo(atacanteId, objetivo, quien) {
       const c = getCardById(atacanteId);
+      // Si el atacante es un Líder, no puede atacar a Coolboy.
+      if (c && String(c.clase || '').toLowerCase() === 'líder') return false;
       const poderBase = Number(c?.poder || c?.poderEvo || 0);
       if (poderBase >= 20000) return false;
       return true;
+    },
+    // Nueva Automático: al atacar, +5000 durante ese turno (se resetea al fin de turno).
+    alAtacar(quien, ref, zona) {
+      if (!zona) return;
+      addBuff(zona, 'batalla', 5000);
+      log('Coolboy gana +5000 de poder al atacar este turno.');
+      if (typeof renderizarPartida === 'function') renderizarPartida();
     }
   });
 
@@ -6792,10 +7005,10 @@
       const riv = rivalDe(quien);
       let devueltas = 0;
       while (devueltas < 2) {
-        const opts = opcionesUnidades(riv, (u, i, c) => Number(c?.costeTotal || 99) <= 2)
+        const opts = opcionesUnidades(riv, (u, i, c) => Number(c?.costeTotal || 99) <= 3)
           .map(o => ({ ...o, cardId: zonaJugador(riv).batalla[o.value]?.id }));
         if (!opts.length) break;
-        const idx = await elegirConModal(`Muzammill: devuelve unidad rival ≤2 a mano (${devueltas + 1}/2)`, opts.concat([{ label: 'Parar', value: null }]));
+        const idx = await elegirConModal(`Muzammill: devuelve unidad rival ≤3 a mano (${devueltas + 1}/2)`, opts.concat([{ label: 'Parar', value: null }]));
         if (idx == null) break;
         const u = zonaJugador(riv).batalla[idx];
         const cardId = u?.id;
@@ -6883,21 +7096,26 @@
     async alJugar(quien) {
       const riv = rivalDe(quien);
       const opts = opcionesUnidades(riv).map(o => ({ ...o, cardId: zonaJugador(riv).batalla[o.value]?.id }));
-      if (!opts.length) { log('Cancelado en Twitter: el rival no tiene unidades.'); return; }
-      const idx = await elegirConModal('Cancelado en Twitter: elige unidad rival a silenciar hasta el final de tu siguiente turno', opts);
-      if (idx != null) {
-        const u = zonaJugador(riv).batalla[idx];
-        if (u) {
-          u.silenciado = Math.max(u.silenciado || 0, 1);
-          if (!u.flags) u.flags = {};
-          u.flags.silenciadoTwitter = true;
-          log('Cancelado en Twitter: unidad rival silenciada hasta el final de tu siguiente turno.');
-          // En online, avisar al rival para que silencie su unidad en su pantalla.
-          if (estadoPartida?.modo === 'online' && typeof enviarEfectoRival === 'function' && u.id) {
-            enviarEfectoRival({ tipo: 'silenciar', cardId: u.id, turnos: 1, flag: 'silenciadoTwitter', nombre: 'Cancelado en Twitter' });
+      if (!opts.length) { log('Cancelado en Twitter: el rival no tiene unidades.'); }
+      else {
+        const idx = await elegirConModal('Cancelado en Twitter: elige unidad rival a silenciar hasta el final de tu siguiente turno', opts);
+        if (idx != null) {
+          const u = zonaJugador(riv).batalla[idx];
+          if (u) {
+            u.silenciado = Math.max(u.silenciado || 0, 1);
+            if (!u.flags) u.flags = {};
+            u.flags.silenciadoTwitter = true;
+            log('Cancelado en Twitter: unidad rival silenciada hasta el final de tu siguiente turno.');
+            // En online, avisar al rival para que silencie su unidad en su pantalla.
+            if (estadoPartida?.modo === 'online' && typeof enviarEfectoRival === 'function' && u.id) {
+              enviarEfectoRival({ tipo: 'silenciar', cardId: u.id, turnos: 1, flag: 'silenciadoTwitter', nombre: 'Cancelado en Twitter' });
+            }
           }
         }
       }
+      // NUEVO: además, robas 1 carta.
+      robar(quien, 1);
+      log('Cancelado en Twitter: robas 1 carta.');
       if (typeof renderizarPartida === 'function') renderizarPartida();
       if (estadoPartida && estadoPartida.modo === 'online' && window._socketOnline) sincronizarEstadoOnline('twit');
     }
@@ -6907,6 +7125,17 @@
     inmunidadHabilidades: true,
     // Paloma no puede ser objetivo de habilidades rivales
     // Esto se verifica en dispatch: si la carta objetivo tiene inmunidadHabilidades, no se ejecuta
+    // Rework: Permanente — si hay "Jeffrey Epstein" en tu campo, +5000 de poder.
+    modificarPoder(id, zona, c, p) {
+      const quien = c?.quien || c?.atacanteQuien
+        || (estadoPartida?.rival?.batalla?.some(u => u === zona) ? 'rival' : 'jugador');
+      const z = zonaJugador(quien);
+      const tieneJeffrey = (z.batalla || []).some(u => {
+        const ud = getCardById(u?.id);
+        return ud && String(ud.personaje || ud.nombre || '').toLowerCase().includes('jeffrey epstein');
+      });
+      return p + (tieneJeffrey ? 5000 : 0);
+    }
   });
 
   R('juegos', {
@@ -6933,14 +7162,14 @@
         }
       } catch (e) { console.error('Error mostrando dado:', e); }
       log(`Todo al Verde: sacas un ${d} con el dado de 20.`);
-      // Rework: se activa con 16-20 (25% de probabilidad), bufa 10000 en vez de 15000
+      // Rework: se activa con 16-20 (25% de probabilidad), bufa 20000 en vez de 10000
       if (d >= 16 && d <= 20) {
         const opts = [{ label: 'Tu Líder', value: 'lider', cardId: zonaJugador(quien).liderId }].concat(
           opcionesUnidades(quien).map(o => ({ ...o, cardId: zonaJugador(quien).batalla[o.value]?.id }))
         );
-        const v = await elegirConModal('¡Verde! Todo al Verde: elige carta para +10000', opts);
-        if (v === 'lider') { addBuff(zonaJugador(quien).liderZona, 'batalla', 10000); log('+10000 al Líder este turno.'); }
-        else if (v != null) { addBuff(zonaJugador(quien).batalla[v], 'batalla', 10000); log('+10000 a la unidad este turno.'); }
+        const v = await elegirConModal('¡Verde! Todo al Verde: elige carta para +20000', opts);
+        if (v === 'lider') { addBuff(zonaJugador(quien).liderZona, 'batalla', 20000); log('+20000 al Líder este turno.'); }
+        else if (v != null) { addBuff(zonaJugador(quien).batalla[v], 'batalla', 20000); log('+20000 a la unidad este turno.'); }
       } else { log(`Todo al Verde: no sacaste entre 16 y 20 (sacaste ${d}), sin efecto.`); }
       // BUFF: siempre endereza 1 maná verde, independientemente del dado.
       const enderezadas = enderezarMana(quien, 'verde', 1);
@@ -7434,6 +7663,54 @@
         }
       }
       return false;
+    },
+    // Nueva habilidad botón: una vez por turno, endereza cualquier carta en modo descanso
+    // (sin necesidad de atacar y sin límite de coste — como Hero, pero mejor).
+    activables(quien) {
+      if (habilidadUsada(claveTurno(quien, 'leo_untap'))) return [];
+      // Mostrar botón siempre — la validación de objetivo se hace al ejecutar.
+      return [{ key: 'leoUntap', label: 'Leopima: endereza una carta en descanso' }];
+    },
+    async ejecutarActivar(key, quien) {
+      if (key !== 'leoUntap') return;
+      const z = zonaJugador(quien);
+      // Construir lista de objetivos posibles: propias unidades en descanso + manás en descanso + líder en descanso
+      const opts = [];
+      // Unidades propias en descanso (excluyendo a Leo misma para evitar auto-enderezado trivial)
+      z.batalla.forEach((u, i) => {
+        if (u && u.rested && u.id !== 'leo') {
+          opts.push({ label: getCardById(u.id)?.nombre || u.id, value: 'unidad_' + i, cardId: u.id });
+        }
+      });
+      // Manás en descanso
+      z.mana.forEach((m, i) => {
+        if (m && m.rested) {
+          opts.push({ label: 'Maná: ' + (getCardById(m.id)?.nombre || m.id), value: 'mana_' + i, cardId: m.id });
+        }
+      });
+      // Líder en descanso
+      if (z.liderZona?.rested) {
+        opts.push({ label: 'Tu Líder (descanso)', value: 'lider', cardId: z.liderId });
+      }
+      if (!opts.length) {
+        log('Leopima: no tienes cartas en modo descanso.');
+        return;
+      }
+      const pick = await elegirConModal('Leopima: elige una carta en descanso para enderezar', opts);
+      if (pick == null) return;
+      if (pick === 'lider') {
+        z.liderZona.rested = false;
+        log('Leopima endereza a tu Líder.');
+      } else if (pick.startsWith('unidad_')) {
+        const idx = Number(pick.split('_')[1]);
+        if (z.batalla[idx]) { z.batalla[idx].rested = false; log('Leopima endereza a ' + (getCardById(z.batalla[idx].id)?.nombre || z.batalla[idx].id) + '.'); }
+      } else if (pick.startsWith('mana_')) {
+        const idx = Number(pick.split('_')[1]);
+        if (z.mana[idx]) { z.mana[idx].rested = false; z.manaActivo = z.mana.filter(m => !m.rested).length; log('Leopima endereza 1 maná.'); }
+      }
+      marcarHabilidadUsada(claveTurno(quien, 'leo_untap'));
+      if (typeof renderizarPartida === 'function') renderizarPartida();
+      if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('leo');
     }
   });
 
@@ -7456,45 +7733,46 @@
   R('rostros', {
     async alJugar(quien) {
       const zR = zonaJugador(rivalDe(quien));
+      // Rework: ahora mira 5 cartas (antes 3) y la elegida va a la pila de descartes (antes al fondo del mazo)
       if (estadoPartida?.modo === 'online' && window._socketOnline) {
-        // Modo online: pedir al rival que revele sus 3 cartas superiores
+        // Modo online: pedir al rival que revele sus 5 cartas superiores
         const token = `rostros_${++_decisionTokenCounter}`;
         const respuesta = await new Promise(resolve => {
           _decisionTokensPendientes.set(token, resolve);
-          mostrarEsperandoDecisionRival('Rostros Pixelados: el rival revela sus 3 cartas superiores...');
+          mostrarEsperandoDecisionRival('Rostros Pixelados: el rival revela sus 5 cartas superiores...');
           window._socketOnline.emit('peticion-rival', {
             token, tipo: 'rostros-reveal',
-            titulo: 'Rostros Pixelados: el rival mira tus 3 cartas superiores',
+            titulo: 'Rostros Pixelados: el rival mira tus 5 cartas superiores',
             opciones: [], noCancelable: true
           });
         });
-        const top3 = respuesta?.top3 || [];
-        if (!top3.length) {
+        const top5 = respuesta?.top3 || respuesta?.top5 || [];
+        if (!top5.length) {
           log('Rostros Pixelados: el rival no tiene cartas en el mazo.');
         } else {
-          const opts = top3.map(id => ({ label: getCardById(id)?.nombre || id, value: id, cardId: id })).concat([{ label: 'Ninguna', value: null }]);
-          const pick = await elegirConModal('Rostros Pixelados: elige 1 de las 3 cartas superiores del mazo rival para mandarla al fondo', opts);
+          const opts = top5.map(id => ({ label: getCardById(id)?.nombre || id, value: id, cardId: id })).concat([{ label: 'Ninguna', value: null }]);
+          const pick = await elegirConModal('Rostros Pixelados: elige 1 de las 5 cartas superiores del mazo rival para mandarla a su descarte', opts);
           if (pick) {
-            // Decir al rival que mueva esa carta al fondo
-            window._socketOnline.emit('accion-juego', { tipo: 'rostros-move', cardId: pick });
-            log('Rostros Pixelados: mandas una carta del mazo rival al fondo.');
+            // Decir al rival que descarte esa carta (antes mandaba al fondo)
+            window._socketOnline.emit('accion-juego', { tipo: 'rostros-descartar', cardId: pick });
+            log('Rostros Pixelados: mandas una carta del mazo rival a su pila de descartes.');
           } else {
-            log('Rostros Pixelados: no mueves ninguna carta.');
+            log('Rostros Pixelados: no descartas ninguna carta.');
           }
         }
       } else {
         // Modo 1v1: el mazo del rival es visible
         if (!zR.mazo.length) { log('Rostros Pixelados: el rival no tiene cartas en el mazo.'); return; }
-        const tops = zR.mazo.slice(-3);
+        const tops = zR.mazo.slice(-5);
         const opts = tops.map(id => ({ label: getCardById(id)?.nombre || id, value: id, cardId: id })).concat([{ label: 'Ninguna', value: null }]);
-        const pick = await elegirConModal('Rostros Pixelados: elige 1 de las 3 cartas superiores del mazo rival para mandarla al fondo', opts);
+        const pick = await elegirConModal('Rostros Pixelados: elige 1 de las 5 cartas superiores del mazo rival para mandarla a su descarte', opts);
         if (pick) {
           const idx = zR.mazo.lastIndexOf(pick);
           if (idx >= 0) {
             const [card] = zR.mazo.splice(idx, 1);
-            zR.mazo.unshift(card);
+            zR.descarte.push(card);
           }
-          log('Rostros Pixelados: mandas una carta del mazo rival al fondo.');
+          log('Rostros Pixelados: mandas una carta del mazo rival a su pila de descartes.');
         }
       }
       robar(quien, 1);
@@ -8503,12 +8781,15 @@
         const cAt = getCardById(c.atacanteId);
         // Solo unidades verdes (no el líder) que derroten a una unidad rival.
         if (cAt && colorNormalizadoCarta(cAt) === 'verde' && c.atacanteRef?.tipo !== 'lider' && !habilidadUsada(claveTurno(c.atacanteQuien, 'gl2_dmg'))) {
-          infligirDanoLider(rivalDe(c.atacanteQuien), 1, c.atacanteId);
-          marcarHabilidadUsada(claveTurno(c.atacanteQuien, 'gl2_dmg'));
-          // Sincronizar daño al rival en modo online
-          if (estadoPartida?.modo === 'online' && window._socketOnline) {
-            window._socketOnline.emit('accion-juego', { tipo: 'dano-lider', dano: 1, critico: false });
+          // Rework: en vez de infligir daño al líder rival, obliga al rival a descartar 1 carta.
+          const riv = rivalDe(c.atacanteQuien);
+          const zR = zonaJugador(riv);
+          if (zR.mano && zR.mano.length > 0) {
+            descartarAleatorio(riv);
+            log('Xiao (Despierto): unidad verde derrota a una unidad rival — el rival descarta 1 carta.');
+            if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('xiao-discard');
           }
+          marcarHabilidadUsada(claveTurno(c.atacanteQuien, 'gl2_dmg'));
         }
       }
     }
@@ -8652,8 +8933,12 @@
     let p = poderEnBatalla(id, zona, c);
     p += modificarPoderBatalla(id, zona, c);
     p += efectoCampoPermanente(c.quien || 'jugador', c);
+    // Si la unidad está silenciada (Cancelado en Twitter / Balloon Boy),
+    // NO se aplica su modificarPoder personal (Lucas, Oyarzabal, Paloma, etc.).
+    // La carta vuelve a su poder base + buffs ya aplicados (addBuff), pero pierde
+    // los buffs dinámicos de su habilidad propia hasta que se pase el silencio.
     const reg = REGISTRO_EFECTOS[id];
-    if (reg?.modificarPoder) p = reg.modificarPoder(id, zona, c, p);
+    if (reg?.modificarPoder && !estaSilenciada(zona)) p = reg.modificarPoder(id, zona, c, p);
     return p;
   }
 
@@ -8843,15 +9128,14 @@
     if (!counters.length) return false;
     if (ataqueCtx.noCounter) return false;
     // Bug fix: los Counter Ataque cuestan 1 de maná (aunque enderezen maná, el coste base se paga)
-    // Filtrar solo los counters que el jugador puede pagar
+    // Filtrar solo los counters que el jugador puede pagar (incluyendo color de maná correcto).
+    // FIX: antes solo se comprobaba manaActivo >= coste, sin mirar color. Ahora usa puedePagarCosteMana.
     const countersPagables = counters.filter(id => {
         const c = getCardById(id);
-        const coste = window.MotorEfectos ? MotorEfectos.costeEfectivo(c, quien) : Number(c?.costeTotal || 0);
-        const manaActivo = z.mana.filter(m => !m.rested).length;
-        return manaActivo >= coste;
+        return puedePagarCosteMana(quien, c);
     });
     if (!countersPagables.length) {
-        log('No tienes maná suficiente para usar un Counter Ataque.');
+        log('No tienes maná suficiente (del color correcto) para usar un Counter Ataque.');
         return false;
     }
     // === IA AUTO-DECISIÓN EN MODO SOLO ===
@@ -8903,7 +9187,35 @@
       return false;
     }
     const opts = countersPagables.map(id => ({ label: getCardById(id)?.nombre, value: id, cardId: id }));
-    const pick = await elegirConModal('¿Usar Counter Ataque? Elige una carta para negar el ataque (cuesta 1 maná)', opts.concat([{ label: 'No', value: null }]), { noCancelable: true });
+    // Construir info del atacante para mostrarla antes del modal (igual que el menú de bloqueador).
+    // Esto soluciona el bug: antes el menú de counter no mostraba qué carta te atacaba.
+    const atacante = estadoPartida?.ataqueActual?.atacanteZonaRef;
+    const atacanteId = estadoPartida?.ataqueActual?.atacanteId || atacante?.id;
+    let atacanteHtml = '';
+    let tituloModal = '¿Usar Counter Ataque? Elige una carta para negar el ataque';
+    if (atacante && atacanteId) {
+      const aCard = getCardById(atacanteId);
+      const poderAtq = window.MotorEfectos
+        ? MotorEfectos.poderCarta(atacanteId, atacante, { quien: rivalDe(quien), atacanteId, atacanteZona: atacante, objetivo: ataqueCtx.objetivo })
+        : Number(aCard?.poder || 0);
+      const objTxt = ataqueCtx?.objetivo?.tipo === 'lider' ? 'tu líder' : 'una de tus unidades';
+      atacanteHtml = `<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:14px;">
+        ${aCard?.img ? `<img src="${aCard.img}" style="width:80px;height:112px;border-radius:8px;border:2px solid #ff735e;object-fit:cover;">` : ''}
+        <div style="text-align:left;">
+          <div style="color:#ff735e;font-weight:900;font-size:16px;">${aCard?.nombre || atacanteId}</div>
+          <div style="color:#fff07c;font-size:20px;font-weight:900;">Poder: ${poderAtq}</div>
+          <div style="color:#aaa;font-size:12px;">Ataca a ${objTxt}</div>
+        </div>
+      </div>`;
+      tituloModal = `${aCard?.nombre || 'El rival'} ataca a ${objTxt}. ¿Usar Counter Ataque?`;
+    }
+    let pick;
+    if (atacanteHtml && typeof mostrarInfoAtacante === 'function') {
+      await mostrarInfoAtacante(atacanteHtml, tituloModal);
+      pick = await elegirConModal(tituloModal, opts.concat([{ label: 'No', value: null }]), { noCancelable: true });
+    } else {
+      pick = await elegirConModal(tituloModal, opts.concat([{ label: 'No', value: null }]), { noCancelable: true });
+    }
     if (!pick) return false;
     const hi = z.mano.indexOf(pick);
     if (hi < 0) return false;
@@ -9118,10 +9430,69 @@
     }
   });
 
-  // —— 4) MARC CUCURELLA —— Bloqueador + Permanente "no atacable en activo" (regla estándar)
-  // No necesita hooks adicionales: el Bloqueador tag lo gestiona el motor, y la regla
-  // "no atacable en activo" ya la aplica el motor por defecto (solo se atacan unidades descansadas).
-  R('cucurella', {});
+  // —— 4) MARC CUCURELLA —— Rework completo.
+  //   Activar: Batalla [Una vez por turno]: al final de la batalla en la que esta carta atacó,
+  //            puedes descartar 1 carta o pagar 1 maná rojo para cambiar esta carta a modo activo.
+  //   Automático: al atacar, gana +2500 hasta el final de esa batalla.
+  //                Si vuelve a modo activo y ataca de nuevo en el mismo turno, NO vuelve a recibir el bono.
+  R('cucurella', {
+    // alAtacar: dispara el bono +2500 de poder para esa batalla (una sola vez por turno).
+    alAtacar(quien, ref, zona) {
+      if (!zona) return;
+      if (!zona._uid) zona._uid = `cucurella_${Date.now()}_${Math.random()}`;
+      // Si ya recibió el bono este turno, no se vuelve a aplicar.
+      if (habilidadUsada(claveTurno(quien, 'cucurella_buff_' + zona._uid))) {
+        return;
+      }
+      addBuff(zona, 'batalla', 2500);
+      marcarHabilidadUsada(claveTurno(quien, 'cucurella_buff_' + zona._uid));
+      log('Cucurella gana +2500 de poder hasta el final de esta batalla.');
+      if (typeof renderizarPartida === 'function') renderizarPartida();
+    },
+    // Botón activable: solo al final de una batalla en la que Cucurella atacó.
+    activables(quien, u) {
+      if (!u) return [];
+      if (!u._uid) u._uid = `cucurella_${Date.now()}_${Math.random()}`;
+      // Solo se puede activar si está en modo descanso (acaba de atacar)
+      if (!u.rested) return [];
+      // Solo una vez por turno
+      if (habilidadUsada(claveTurno(quien, 'cucurella_enderezar_' + u._uid))) return [];
+      // El botón se ofrece en fase de Combate o Principal (tras atacar).
+      const fase = fasesPartida?.[estadoPartida?.faseIndex];
+      if (fase !== 'Principal' && fase !== 'Combate') return [];
+      return [{ key: 'cucurellaEndereza', label: 'Cucurella: descarta 1 o paga 1 rojo → endereza' }];
+    },
+    async ejecutarActivar(key, quien, extra) {
+      if (key !== 'cucurellaEndereza') return;
+      const z = zonaJugador(quien);
+      const u = extra?.index != null ? z.batalla[extra.index] : z.batalla.find(x => x.id === 'cucurella');
+      if (!u) return;
+      // Elegir cómo pagar: descartar 1 carta o pagar 1 maná rojo
+      const tieneRojo = z.mana.some(m => !m.rested && colorNormalizadoCarta(getCardById(m.id)) === 'rojo');
+      const opts = [];
+      if (z.mano.length > 0) opts.push({ label: 'Descartar 1 carta', value: 'descarte' });
+      if (tieneRojo) opts.push({ label: 'Pagar 1 maná rojo', value: 'mana' });
+      if (!opts.length) { log('Cucurella: no tienes cartas en mano ni maná rojo activo.'); return; }
+      const pago = await elegirConModal('Cucurella: ¿cómo pagar para enderezar?', opts);
+      if (pago === 'descarte') {
+        await elegirDescarteObligatorio(quien, 'Cucurella: descarta 1 carta');
+      } else if (pago === 'mana') {
+        const ok = descansarMana(quien, 'rojo', 1);
+        if (!ok) { log('Cucurella: no se pudo pagar 1 maná rojo.'); return; }
+        z.manaActivo = z.mana.filter(m => !m.rested).length;
+        log('Cucurella: pagas 1 maná rojo.');
+      } else {
+        return; // Cancelado
+      }
+      // Enderezar a Cucurella
+      u.rested = false;
+      if (!u._uid) u._uid = `cucurella_${Date.now()}_${Math.random()}`;
+      marcarHabilidadUsada(claveTurno(quien, 'cucurella_enderezar_' + u._uid));
+      log('Cucurella vuelve a modo activo.');
+      if (typeof renderizarPartida === 'function') renderizarPartida();
+      if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('cucurella');
+    }
+  });
 
   // —— 5) RODRI —— Al entrar destruye Campo rival. Crítico (tag auto)
   R('rodri', {
@@ -9364,7 +9735,7 @@
 
   window.MotorEfectos = {
     init, alJugar, alInicioPrincipal, alAtacar, alDeclararAtaque, alResolverCombate,
-    alCombo, alFinTurno, poderCarta, danoDeCarta, costeEfectivo, puedeJugar,
+    alCombo, alFinTurno, poderCarta, danoDeCarta, costeEfectivo, puedeJugar, puedePagarCosteMana,
     puedeAtacarObjetivo, transformarLider, obtenerActivables, ejecutarActivar,
     intentarBloqueador, intentarCounterAtaque, modificarPoderBatalla, campoActivo,
     efectoCampoPermanente, REGISTRO_EFECTOS,
@@ -10846,6 +11217,7 @@
                     maestriasFusionadas[cardId] = supaM;
                 } else if (supaM) {
                     // Fusionar: tomar el máximo de cada campo
+                    // FIX: añadir dano_lider y bloquear al progreso (faltaban en esta fusión de primer nivel).
                     maestriasFusionadas[cardId] = {
                         m1: Math.max(localM.m1 || 0, supaM.m1 || 0),
                         m2: Math.max(localM.m2 || 0, supaM.m2 || 0),
@@ -10857,7 +11229,9 @@
                             despertar: Math.max(localM.progreso?.despertar || 0, supaM.progreso?.despertar || 0),
                             destruir: Math.max(localM.progreso?.destruir || 0, supaM.progreso?.destruir || 0),
                             combinar: Math.max(localM.progreso?.combinar || 0, supaM.progreso?.combinar || 0),
-                            poner_mana: Math.max(localM.progreso?.poner_mana || 0, supaM.progreso?.poner_mana || 0)
+                            poner_mana: Math.max(localM.progreso?.poner_mana || 0, supaM.progreso?.poner_mana || 0),
+                            dano_lider: Math.max(localM.progreso?.dano_lider || 0, supaM.progreso?.dano_lider || 0),
+                            bloquear: Math.max(localM.progreso?.bloquear || 0, supaM.progreso?.bloquear || 0)
                         }
                     };
                 }
@@ -13565,7 +13939,7 @@
                         }
                     }
                 } else if (data.tipo === 'rostros-move') {
-                    // Rostros Pixelados: el rival eligió una carta de mi mazo para mandar al fondo
+                    // Rostros Pixelados (LEGACY): el rival eligió una carta de mi mazo para mandar al fondo
                     if (estadoPartida) {
                         const z = estadoPartida.jugador;
                         if (z.mazo.length) {
@@ -13575,6 +13949,20 @@
                                 z.mazo.unshift(card);
                             }
                             estadoPartida.log = 'Rostros Pixelados: una carta de tu mazo va al fondo.';
+                            renderizarPartida();
+                        }
+                    }
+                } else if (data.tipo === 'rostros-descartar') {
+                    // Rostros Pixelados (REWORK): el rival eligió una carta de mi mazo para mandarla a mi descarte
+                    if (estadoPartida) {
+                        const z = estadoPartida.jugador;
+                        if (z.mazo.length) {
+                            const idx = z.mazo.lastIndexOf(data.cardId);
+                            if (idx >= 0) {
+                                const [card] = z.mazo.splice(idx, 1);
+                                z.descarte.push(card);
+                            }
+                            estadoPartida.log = 'Rostros Pixelados: una carta de tu mazo va a tu pila de descartes.';
                             renderizarPartida();
                         }
                     }
@@ -14451,6 +14839,17 @@
                         estadoPartida.log = `${efecto.nombre || 'Una carta'} devuelve una de tus unidades a tu mano.`;
                         break;
                     }
+                    case 'fondo-mazo': {
+                        // Echen a Ana (rework): saca la unidad de mi batalla y la mete al fondo de mi mazo.
+                        const idx = z.batalla.findIndex(u => u && (u.id === efecto.cardId || (efecto.zonaId && u._zonaId === efecto.zonaId)));
+                        if (idx >= 0) {
+                            const [rem] = z.batalla.splice(idx, 1);
+                            z.mazo.unshift(rem.id); // fondo del mazo
+                        }
+                        estadoPartida.log = `${efecto.nombre || 'Una carta'} manda una de tus unidades al fondo del mazo.`;
+                        if (typeof renderizarPartida === 'function') renderizarPartida();
+                        break;
+                    }
                     case 'descartar-mano': {
                         // Descarta una carta de mi mano (por índice o por id).
                         if (efecto.aleatorio && z.mano.length) {
@@ -14973,31 +15372,61 @@
             renderizarPartida();
         }
 
-        function recibirJugarCartaRival(data) {
+        async function recibirJugarCartaRival(data) {
             // Bug fix: si estadoPartida es null (partida cerrada), no hacer nada.
             if (!estadoPartida || estadoPartida.modo !== 'online' || estadoPartida.finalizada) return;
             // Por ahora solo actualizar con snapshot
             aplicarSnapshotRival(data);
-            // Bug Rojo fix: Si la carta jugada por el rival es una unidad, marcar el counter play
-            // como pendiente (para que al arrastrar la carta al campo se ejecute).
-            // NO mostrar botón automático — el jugador debe arrastrar la carta como las demás.
+            // Counter Play menu: si la carta jugada por el rival es una unidad y yo tengo
+            // Counter Plays pagables en mano, mostrar un MODAL (igual que el menú de bloqueo/counter ataque)
+            // con la info de la carta rival y botones para cada counter play affordable.
             if (data.snapshot && data._cartaJugadaRival && estadoPartida) {
                 const cardId = data._cartaJugadaRival;
                 const carta = getCardById(cardId);
                 if (carta && claseNormalizada(carta) === 'unidad') {
-                    // ¿Tengo cartas de Counter Play en mano?
-                    const counterPlays = estadoPartida.jugador.mano
+                    // ¿Tengo cartas de Counter Play en mano que pueda pagar (con color correcto)?
+                    const counterPlaysAffordable = estadoPartida.jugador.mano
                         .map((id, i) => ({ id, i, c: getCardById(id) }))
-                        .filter(x => tieneTag(x.c, 'counter play'));
-                    if (counterPlays.length) {
-                        // Setear pendiente. El jugador arrastra la carta al campo para activar.
+                        .filter(x => x.c && tieneTag(x.c, 'counter play'))
+                        .filter(x => MotorEfectos && MotorEfectos.puedePagarCosteMana
+                            ? MotorEfectos.puedePagarCosteMana('jugador', x.c)
+                            : Number(x.c.costeTotal || 0) <= estadoPartida.jugador.manaActivo);
+                    if (counterPlaysAffordable.length) {
+                        // Setear pendiente (por si el modal falla o el jugador necesita arrastrar).
                         estadoPartida._counterPlayPendiente = { cardId: cardId, nombre: carta.nombre };
-                        // Mostrar notificación visual sutil para que el jugador sepa que puede responder.
-                        if (typeof mostrarNotificacionCounterPlay === 'function') {
-                            mostrarNotificacionCounterPlay(carta);
-                        } else {
-                            estadoPartida.log = `El rival juega ${carta.nombre}. Si tienes un Counter Play, arrástralo al campo.`;
-                            renderizarPartida();
+                        // Construir HTML con la info de la carta rival
+                        const cartaHtml = `<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:14px;">
+                            ${carta.img ? `<img src="${carta.img}" style="width:80px;height:112px;border-radius:8px;border:2px solid #ff735e;object-fit:cover;">` : ''}
+                            <div style="text-align:left;">
+                                <div style="color:#ff735e;font-weight:900;font-size:16px;">${escapeHtml(carta.nombre || '')}</div>
+                                <div style="color:#fff07c;font-size:18px;font-weight:900;">Poder: ${carta.poder || '?'}</div>
+                                <div style="color:#aaa;font-size:12px;">Coste: ${carta.costeTotal || 0}</div>
+                            </div>
+                        </div>`;
+                        const optsCP = counterPlaysAffordable.map(x => ({
+                            label: `${x.c.nombre} (coste ${x.c.costeTotal || 0})`,
+                            value: x.id,
+                            cardId: x.id
+                        })).concat([{ label: 'No usar Counter Play', value: null }]);
+                        const tituloCP = `El rival juega ${carta.nombre}. ¿Usar Counter Play?`;
+                        // Mostrar info de la carta rival, luego el modal de elección
+                        try {
+                            if (typeof mostrarInfoAtacante === 'function') {
+                                await mostrarInfoAtacante(cartaHtml, tituloCP);
+                            }
+                            const pick = await elegirConModal(tituloCP, optsCP, { noCancelable: true });
+                            if (pick) {
+                                // Buscar el counter play elegido y ejecutarlo
+                                const cpElegido = counterPlaysAffordable.find(x => x.id === pick);
+                                if (cpElegido) {
+                                    usarCounterPlayDirecto(cpElegido);
+                                }
+                            } else {
+                                // El jugador declinó: limpiar pendiente
+                                estadoPartida._counterPlayPendiente = null;
+                            }
+                        } catch (e) {
+                            console.error('[Counter Play modal] error:', e);
                         }
                     }
                 }
@@ -15932,6 +16361,12 @@
             const _poderAtacanteInicial = window.MotorEfectos
                 ? MotorEfectos.poderCarta(atacante.id, atacante, { quien: 'rival', atacanteId: atacante.id, atacanteZona: atacante })
                 : Number(getCardById(atacante.id)?.poder || 0);
+            // Bug fix: guardar cardId del defensor en el objetivo para que el panel de combate
+            // pueda buscar por ID incluso si el índice queda obsoleto tras destruir/mover unidades.
+            if (objetivo?.tipo === 'unidad' && !objetivo.cardId) {
+                const defU = estadoPartida.jugador.batalla[objetivo.index];
+                if (defU) objetivo.cardId = defU.id;
+            }
             estadoPartida.ataqueActual = {
                 atacanteRef: { tipo: 'unidad', index: unidadIndex },
                 atacanteId: atacante.id,
@@ -16151,6 +16586,11 @@
             const _poderAtacanteInicial = window.MotorEfectos
                 ? MotorEfectos.poderCarta(r.liderId, atacante, { quien: 'rival', atacanteId: r.liderId, atacanteZona: atacante })
                 : (r.liderDespierto ? Number(getCardById(r.liderId)?.poderEvo || 0) : Number(getCardById(r.liderId)?.poder || 0));
+            // Bug fix: guardar cardId del defensor en el objetivo para el panel de combate.
+            if (objetivo?.tipo === 'unidad' && !objetivo.cardId) {
+                const defU = estadoPartida.jugador.batalla[objetivo.index];
+                if (defU) objetivo.cardId = defU.id;
+            }
             estadoPartida.ataqueActual = {
                 atacanteRef: { tipo: 'lider' },
                 atacanteId: r.liderId,
@@ -16561,6 +17001,12 @@
             if (!partidaInteractiva()) return;
             if (estadoPartida.faseIndex !== 0) return alert('Solo puedes cargar mana en la fase de carga.');
             if (estadoPartida.jugador.manaUsadoEsteTurno) return alert('Solo puedes poner una carta como mana por turno.');
+            const cardId = estadoPartida.jugador.mano[index];
+            // Tutorial 1: bloquear poner Hugopima como maná (causa softlock porque se necesita en mano).
+            if (estadoPartida.modo === 'tutorial' && cardId === 'hugopima') {
+                alert('En este tutorial no pongas esa carta de maná, pon cualquier otra. Esta la necesitarás.');
+                return;
+            }
             const [id] = estadoPartida.jugador.mano.splice(index, 1);
             estadoPartida.jugador.mana.push({ id, rested: false, seleccionado: false });
             estadoPartida.jugador.manaActivo = estadoPartida.jugador.mana.filter(m => !m.rested).length;
@@ -16964,6 +17410,11 @@
             const poderBase = window.MotorEfectos
                 ? MotorEfectos.poderCarta(atacante.id, atacante, combateCtx)
                 : poderCarta(atacante.id);
+            // Bug fix: guardar cardId del defensor en el objetivo para el panel de combate.
+            if (objetivo?.tipo === 'unidad' && !objetivo.cardId) {
+                const defU = estadoPartida.rival.batalla[objetivo.index];
+                if (defU) objetivo.cardId = defU.id;
+            }
             estadoPartida.ataqueActual = {
                 atacanteRef: estadoPartida.atacanteSeleccionado,
                 objetivo,
@@ -17078,10 +17529,23 @@
                     defensorImg = (estadoPartida.rival.liderDespierto && lid?.imgEvo) ? lid.imgEvo : lid?.img || '';
                     defensorEsLider = true;
                 } else if (ataque?.objetivo?.tipo === 'unidad') {
-                    const u = estadoPartida.rival.batalla[ataque.objetivo.index];
+                    // BUG FIX: buscar por cardId primero (más robusto), luego por índice.
+                    // El índice puede quedar obsoleto si se destruyeron/movieron unidades.
+                    let u = null;
+                    if (ataque.objetivo.cardId) {
+                        u = estadoPartida.rival.batalla.find(x => x && x.id === ataque.objetivo.cardId);
+                    }
+                    if (!u && ataque.objetivo.index != null) {
+                        u = estadoPartida.rival.batalla[ataque.objetivo.index];
+                    }
+                    // Si aún no se encuentra la unidad en el campo (fue destruida), usar los datos de la carta.
                     if (u) {
                         const c = getCardById(u.id);
                         defensorNombre = c?.nombre || 'Unidad';
+                        defensorImg = c?.img || '';
+                    } else if (ataque.objetivo.cardId) {
+                        const c = getCardById(ataque.objetivo.cardId);
+                        defensorNombre = c?.nombre || 'Unidad derrotada';
                         defensorImg = c?.img || '';
                     }
                 }
@@ -17117,7 +17581,10 @@
                         : (estadoPartida.rival.liderDespierto ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0)) + (rivalLiderZona.buffs?.poder || 0) + (rivalLiderZona.buffs?.batalla || 0));
                     atacantePoder += (estadoPartida.rivalComboActual || 0);
                 } else if (estadoPartida.rivalAtacanteId) {
-                    const u = estadoPartida.rival.batalla.find(x => x.id === estadoPartida.rivalAtacanteId);
+                    // BUG FIX: buscar la unidad en el campo; si no está (fue destruida tras el combate),
+                    // usar ataque.atacanteZonaRef (referencia directa) o getCardById para mostrar el atacante.
+                    let u = estadoPartida.rival.batalla.find(x => x && x.id === estadoPartida.rivalAtacanteId);
+                    if (!u && ataque?.atacanteZonaRef) u = ataque.atacanteZonaRef;
                     if (u) {
                         const c = getCardById(u.id);
                         atacanteNombre = c?.nombre || 'Unidad rival';
@@ -17126,6 +17593,14 @@
                         atacantePoder = (window.MotorEfectos
                             ? MotorEfectos.poderCarta(u.id, u, { quien: 'rival', atacanteId: u.id, atacanteZona: u })
                             : Number(c?.poder || 0) + (u.buffs?.poder || 0) + (u.buffs?.batalla || 0)) + (estadoPartida.rivalComboActual || 0);
+                    } else {
+                        // Fallback final: usar los datos de la carta directamente.
+                        const c = getCardById(estadoPartida.rivalAtacanteId);
+                        if (c) {
+                            atacanteNombre = c.nombre || 'Unidad rival';
+                            atacanteImg = c.img || '';
+                            atacantePoder = Number(c.poder || 0) + (estadoPartida.rivalComboActual || 0);
+                        }
                     }
                 }
                 // Defensor = jugador
@@ -17141,17 +17616,26 @@
                         ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, liderZonaJ, { quien: 'jugador', defensorId: estadoPartida.jugador.liderId, defensorZona: liderZonaJ })
                         : (estadoPartida.jugador.liderDespierto ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0)) + (liderZonaJ.buffs?.poder || 0) + (liderZonaJ.buffs?.batalla || 0));
                 } else if (ataque?.objetivo?.tipo === 'unidad') {
-                    // BUG FIX: buscar la unidad por cardId en lugar de por índice,
-                    // porque el índice puede cambiar si se destruyeron/movieron unidades.
-                    const objIdx = ataque.objetivo.index;
-                    const u = estadoPartida.jugador.batalla[objIdx];
+                    // BUG FIX: buscar por cardId primero (más robusto), luego por índice.
+                    let u = null;
+                    if (ataque.objetivo.cardId) {
+                        u = estadoPartida.jugador.batalla.find(x => x && x.id === ataque.objetivo.cardId);
+                    }
+                    if (!u && ataque.objetivo.index != null) {
+                        u = estadoPartida.jugador.batalla[ataque.objetivo.index];
+                    }
                     if (u) {
                         const c = getCardById(u.id);
                         defensorNombre = c?.nombre || 'Tu unidad';
                         defensorImg = c?.img || '';
                         defensorPoder = (window.MotorEfectos
-                            ? MotorEfectos.poderCarta(u.id, u, { quien: 'jugador', defensorId: u.id, defensorZona: u, defensorIndex: objIdx })
+                            ? MotorEfectos.poderCarta(u.id, u, { quien: 'jugador', defensorId: u.id, defensorZona: u })
                             : Number(c?.poder || 0) + (u.buffs?.poder || 0) + (u.buffs?.batalla || 0));
+                    } else if (ataque.objetivo.cardId) {
+                        // La unidad fue destruida: mostrar datos de la carta sin poder.
+                        const c = getCardById(ataque.objetivo.cardId);
+                        defensorNombre = c?.nombre || 'Unidad derrotada';
+                        defensorImg = c?.img || '';
                     }
                 }
                 defensorPoder += (ataque?.defensorCombo || 0);
@@ -18230,6 +18714,17 @@
             const deckIndicator = document.getElementById('deck-indicator');
             if (deckIndicator) deckIndicator.innerText = `Mazo ${j.mazo.length}`;
             document.getElementById('table-message').innerText = estadoPartida.log || '';
+            // Banner de fase de defensa: mostrar cuando faseIndex === 4 (Defensa) y es el turno del jugador local.
+            const defenseBanner = document.getElementById('defense-phase-banner');
+            const playerComboZone = document.querySelector('.player-combo-zone');
+            const enFaseDefensa = estadoPartida.faseIndex === 4 && estadoPartida.turnoDelJugadorLocal !== false;
+            if (defenseBanner) {
+                defenseBanner.style.display = enFaseDefensa ? '' : 'none';
+            }
+            if (playerComboZone) {
+                if (enFaseDefensa) playerComboZone.classList.add('defense-active');
+                else playerComboZone.classList.remove('defense-active');
+            }
             document.getElementById('player-life-count').innerText = j.vida.length;
             document.getElementById('op-life-count').innerText = r.vida.length;
             document.getElementById('player-deck-count').innerText = j.mazo.length;
@@ -18487,20 +18982,68 @@
             const comboBtn = document.getElementById('end-combo-btn');
             if (comboBtn) comboBtn.style.display = (estadoPartida.faseIndex === 3 || estadoPartida.faseIndex === 4) ? 'inline-block' : 'none';
             renderZona('op-combo-zone', r.combo.map(c => miniCarta(c, 'combo-card', { comboMode: true })).join(''));
-            renderZona('player-field-zone', j.campo.map(c => {
-                // Si el campo es RELEASE ENERGY, pasar el objeto completo para mostrar contador de cartas debajo
-                const campoObj = (typeof c === 'object') ? c : { id: c };
-                const cardId = campoObj.id;
-                // Añadir botones activables del campo (¡CAMPEONES!: robar 2 cartas)
-                let activarHtml = '';
-                if (window.MotorEfectos && estadoPartida.faseIndex >= 1 && cardId) {
-                    const activables = MotorEfectos.obtenerActivables('jugador').filter(a => a.esCampo && a.cardId === cardId);
-                    activables.forEach(a => {
-                        activarHtml += `<button class="activable-btn-overlay" onclick="event.stopPropagation(); ejecutarHabilidadActivableCampo('${a.cardId}','${a.key}')">${escapeHtml(a.label || a.key)}</button>`;
-                    });
+            // Renderizar la carta de Campo en el área dedicada (separada del battle zone).
+            // El campo del jugador puede tener botones activables (¡CAMPEONES!: robar 2).
+            // El área dedicada es #player-campo-area / #op-campo-area.
+            (function renderCampoDedicado() {
+                // === Campo del jugador ===
+                const pCampoArea = document.getElementById('player-campo-area');
+                if (pCampoArea) {
+                    // Limpiar contenido previo (preservar label y placeholder)
+                    const label = pCampoArea.querySelector('.campo-label');
+                    const empty = pCampoArea.querySelector('.campo-empty');
+                    // Remover cartas previas
+                    pCampoArea.querySelectorAll('.game-card-mini, .activable-wrap').forEach(el => el.remove());
+                    if (j.campo && j.campo.length) {
+                        if (empty) empty.style.display = 'none';
+                        j.campo.forEach(c => {
+                            const campoObj = (typeof c === 'object') ? c : { id: c };
+                            const cardId = campoObj.id;
+                            // Añadir botones activables del campo
+                            let activarHtml = '';
+                            if (window.MotorEfectos && estadoPartida.faseIndex >= 1 && cardId) {
+                                const activables = MotorEfectos.obtenerActivables('jugador').filter(a => a.esCampo && a.cardId === cardId);
+                                activables.forEach(a => {
+                                    activarHtml += `<button class="activable-btn-overlay" onclick="event.stopPropagation(); ejecutarHabilidadActivableCampo('${a.cardId}','${a.key}')">${escapeHtml(a.label || a.key)}</button>`;
+                                });
+                            }
+                            const cardHtml = miniCarta(campoObj);
+                            const wrap = document.createElement('div');
+                            wrap.className = 'activable-wrap';
+                            wrap.style.cssText = 'position:relative;display:flex;align-items:center;justify-content:center;';
+                            wrap.innerHTML = cardHtml + activarHtml;
+                            pCampoArea.appendChild(wrap);
+                        });
+                    } else {
+                        if (empty) empty.style.display = '';
+                    }
                 }
-                const cardHtml = miniCarta(campoObj);
-                return activarHtml ? `<div class="activable-wrap">${cardHtml}${activarHtml}</div>` : cardHtml;
+                // === Campo del rival ===
+                const oCampoArea = document.getElementById('op-campo-area');
+                if (oCampoArea) {
+                    const label = oCampoArea.querySelector('.campo-label');
+                    const empty = oCampoArea.querySelector('.campo-empty');
+                    oCampoArea.querySelectorAll('.game-card-mini, .activable-wrap').forEach(el => el.remove());
+                    if (r.campo && r.campo.length) {
+                        if (empty) empty.style.display = 'none';
+                        r.campo.forEach(c => {
+                            const campoObj = (typeof c === 'object') ? c : { id: c };
+                            const cardHtml = miniCarta(campoObj);
+                            const wrap = document.createElement('div');
+                            wrap.className = 'activable-wrap';
+                            wrap.style.cssText = 'position:relative;display:flex;align-items:center;justify-content:center;';
+                            wrap.innerHTML = cardHtml;
+                            oCampoArea.appendChild(wrap);
+                        });
+                    } else {
+                        if (empty) empty.style.display = '';
+                    }
+                }
+            })();
+            // Mantener compatibilidad: renderizar también en los field-lane antiguos (ocultos)
+            renderZona('player-field-zone', j.campo.map(c => {
+                const campoObj = (typeof c === 'object') ? c : { id: c };
+                return miniCarta(campoObj);
             }).join(''));
             renderZona('op-field-zone', r.campo.map(c => {
                 const campoObj = (typeof c === 'object') ? c : { id: c };
