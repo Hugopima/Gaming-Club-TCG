@@ -6102,6 +6102,8 @@
     async alAtacarLiderEvo(quien) {
       // SOMETHING (rework): cuando ataca, elige una unidad rival.
       // Esa unidad no podrá usarse para combar ni bloquear durante este turno.
+      // FIX: el USUARIO de Something (el atacante) elige la unidad rival afectada,
+      // no el rival. Antes se usaba elegirConModalRival que le pedía al rival elegir.
       const riv = rivalDe(quien);
       const zRiv = zonaJugador(riv);
       const unidadesRivales = unidadesEnCampo(riv);
@@ -6109,20 +6111,22 @@
         log('SOMETHING: el rival no tiene unidades en el campo.');
         return;
       }
-      // En modo online, el rival elige; en modo solo, el jugador local elige.
+      const opts = unidadesRivales.map(({u, i}) => ({ label: getCardById(u.id)?.nombre || u.id, value: i, cardId: u.id }));
+      // El atacante (quien) es quien elige la unidad rival.
+      // En online, si el atacante es el rival (IA online), pedirle que elija.
+      // Si el atacante es el jugador local, el jugador elige directamente.
       let idxElegido = -1;
-      if (estadoPartida?.modo === 'online' && window._socketOnline && typeof elegirConModalRival === 'function') {
-        // Online: pedir al rival que elija su unidad
-        const opts = unidadesRivales.map(({u, i}) => ({ label: getCardById(u.id)?.nombre || u.id, value: u.id, cardId: u.id }));
-        const cardId = await elegirConModalRival('SOMETHING: elige una de tus unidades (no podrá combear ni bloquear este turno)', opts, { noCancelable: true });
+      if (quien === 'rival' && estadoPartida?.modo === 'online' && window._socketOnline && typeof elegirConModalRival === 'function') {
+        // El rival online es el atacante: él elige qué unidad del jugador local afectar.
+        const optsRival = unidadesRivales.map(({u, i}) => ({ label: getCardById(u.id)?.nombre || u.id, value: u.id, cardId: u.id }));
+        const cardId = await elegirConModalRival('SOMETHING: elige una unidad rival para bloquear (no podrá combear ni bloquear este turno)', optsRival, { noCancelable: true });
         if (cardId) {
           const idx = zRiv.batalla.findIndex(u => u && u.id === cardId);
           if (idx >= 0) idxElegido = idx;
         }
       } else {
-        // Solo: el jugador local elige la unidad rival
-        const opts = unidadesRivales.map(({u, i}) => ({ label: getCardById(u.id)?.nombre || u.id, value: i, cardId: u.id }));
-        idxElegido = await elegirConModal('SOMETHING: elige unidad rival (no podrá combear ni bloquear este turno)', opts.concat([{ label: 'Cancelar', value: -1 }]));
+        // El jugador local es el atacante (1v1 o online): él elige la unidad rival.
+        idxElegido = await elegirConModal('SOMETHING: elige unidad rival (no podrá combear ni bloquear este turno)', opts, { noCancelable: true });
       }
       if (idxElegido >= 0 && idxElegido < zRiv.batalla.length) {
         const u = zRiv.batalla[idxElegido];
@@ -6803,6 +6807,8 @@
         marcarHabilidadUsada(claveTurno(quien, 'purple_' + u._uid));
       }
       if (typeof renderizarPartida === 'function') renderizarPartida();
+      // Verificar si algún animatrónico llegó a 0 de poder tras el debuff
+      destruirUnidadesPoderCero();
       if (estadoPartida?.modo === 'online' && typeof sincronizarEstadoOnline === 'function') sincronizarEstadoOnline('purple');
     }
   });
@@ -8014,6 +8020,8 @@
         }
       }
       if (typeof renderizarPartida === 'function') renderizarPartida();
+      // Verificar si alguna unidad llegó a 0 de poder tras el -5000
+      destruirUnidadesPoderCero();
       syncOnline('skibidi');
     }
   });
@@ -8905,10 +8913,41 @@
     dispatch(cardId, 'alCombo', [quien, cardId, comboCtx]);
   }
 
+  // Función que destruye automáticamente las unidades cuyo poder efectivo llega a 0 o menos.
+  // Se llama después de aplicar debuffs (Purple Guy -2500, Skibidi -5000, etc.)
+  function destruirUnidadesPoderCero() {
+    if (!estadoPartida) return;
+    let destruidas = false;
+    ['jugador', 'rival'].forEach(quien => {
+      const z = zonaJugador(quien);
+      if (!z || !z.batalla) return;
+      for (let i = z.batalla.length - 1; i >= 0; i--) {
+        const u = z.batalla[i];
+        if (!u) continue;
+        // No destruir unidades indestructibles
+        const reg = REGISTRO_EFECTOS[u.copiaDe || u.id];
+        if (u.noDestruible || reg?.noDestruible || u.inmunidadHabilidades || reg?.inmunidadHabilidades) continue;
+        // Calcular poder efectivo
+        const poder = poderCarta(u.id, u, { quien });
+        if (poder <= 0) {
+          const nom = getCardById(u.id)?.nombre || u.id;
+          z.batalla.splice(i, 1);
+          z.descarte.push(u.id);
+          if (typeof marcarMomolacSiAplica === 'function') marcarMomolacSiAplica(quien, u.id);
+          log(`${nom} llega a 0 de poder y es destruida.`);
+          destruidas = true;
+        }
+      }
+    });
+    if (destruidas && typeof renderizarPartida === 'function') renderizarPartida();
+  }
+
   function alFinTurno(quien) {
     ctx.desafioJugado = null;
     _finTurnoCallbacks.forEach(fn => { try { fn(quien); } catch (e) { console.error(e); } });
     _finTurnoCallbacks = [];
+    // Verificar si alguna unidad llegó a 0 de poder tras reset de buffs
+    destruirUnidadesPoderCero();
     // Echen a Ana: las unidades destruidas NO vuelven al campo (van al descarte).
     // Limpiar cualquier referencia temporal por si acaso.
     if (estadoPartida?._unidadesTemporales?.length) {
@@ -9824,7 +9863,7 @@
     init, alJugar, alInicioPrincipal, alAtacar, alDeclararAtaque, alResolverCombate,
     alCombo, alFinTurno, poderCarta, danoDeCarta, costeEfectivo, puedeJugar, puedePagarCosteMana,
     puedeAtacarObjetivo, transformarLider, obtenerActivables, ejecutarActivar,
-    intentarBloqueador, intentarCounterAtaque, modificarPoderBatalla, campoActivo,
+    intentarBloqueador, intentarCounterAtaque, modificarPoderBatalla, campoActivo, destruirUnidadesPoderCero,
     efectoCampoPermanente, REGISTRO_EFECTOS,
     zonaJugador, rivalDe, robar, barajar, log, tirarDado, registrar,
     crearUnidadCampo, infligirDanoLider, elegirConModal, enderezarMana, invocarToken,
@@ -16308,6 +16347,21 @@
                 }
                 // Bug fix: si la unidad tiene doble golpe, triple golpe o crítico, siempre ataca al líder
                 let objetivo = { tipo: 'lider' };
+                // FIX: si la unidad es débil (<10000) y es early game (turno ≤3),
+                // NO atacar al líder sin combar — la IA perdería la batalla y gastaría
+                // la unidad inútilmente. Mejor dejarla en campo para combar más tarde.
+                const poderU = window.MotorEfectos
+                    ? MotorEfectos.poderCarta(u.id, u, { quien: 'rival', atacanteId: u.id, atacanteZona: u })
+                    : Number(getCardById(u.id)?.poder || 0);
+                const turnoActual = estadoPartida?.turno || 1;
+                const poderLiderJugador = window.MotorEfectos && estadoPartida.jugador?.liderZona
+                    ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, estadoPartida.jugador.liderZona, { quien: 'jugador' })
+                    : Number(getCardById(estadoPartida.jugador?.liderId)?.poder || 10000);
+                if (!tieneHabilidadEspecial(u, u.id) && poderU < 10000 && turnoActual <= 3 && poderU <= poderLiderJugador) {
+                    // Unidad débil al inicio, sin combo previsto: saltar ataque, dejar en campo.
+                    ataqueIdx++;
+                    continue;
+                }
                 if (!tieneHabilidadEspecial(u, u.id)) {
                     // Decidir objetivo: priorizar unidades con mismo poder, luego líder, luego unidades con menos poder
                     const descansadas = j.batalla.map((c, idx) => ({ c, idx })).filter(x => x.c && x.c.rested);
@@ -16455,6 +16509,8 @@
             // Decidir si combea
             let debeCombar = false;
             let necesita = 0;
+            const turno = estadoPartida?.turno || 1;
+            const esDificil = estadoPartida?.dificultadIA === 'dificil';
             if (objetivo.tipo === 'unidad') {
                 // Si la unidad defensora tiene igual o más poder, combea para asegurar la victoria
                 if (poderDefensor >= poderAtacante) {
@@ -16467,10 +16523,12 @@
                 if (poderAtacante < poderDefensor) {
                     debeCombar = true;
                     necesita = poderDefensor - poderAtacante + 1;
-                } else if (poderAtacante < 10000 && r.mano.length > 3) {
-                    // Atacante débil al líder: combear si tiene cartas de combo para hacer más daño
+                } else if (poderAtacante < 10000 && r.mano.length > 3 && turno > 3) {
+                    // FIX: solo combear con atacantes débiles (>3 turnos, no al inicio)
+                    // y solo si el combo lleva el poder a al menos 15000 (que sea significativo).
+                    // Antes la IA comboaba desde el turno 1 gastando cartas valiosas.
                     debeCombar = true;
-                    necesita = 1; // Cualquier cantidad extra es buena
+                    necesita = 15000 - poderAtacante; // Buscar llegar a 15000
                 }
             }
             if (!debeCombar) return 0;
@@ -16493,7 +16551,9 @@
                 // Bug fix: parar ANTES de añadir si ya tenemos suficiente poder
                 if (objetivo.tipo === 'unidad' && comboAcum >= necesita) break;
                 // Para ataque al líder, usar hasta 2 cartas de combo como máximo
-                if (objetivo.tipo === 'lider' && usadas.length >= 2) break;
+                // FIX: si el atacante es débil (<10000) y es early game (turno ≤5), solo 1 carta.
+                const maxComboLider = (poderAtacante < 10000 && turno <= 5) ? 1 : 2;
+                if (objetivo.tipo === 'lider' && usadas.length >= maxComboLider) break;
                 comboAcum += cc.poder;
                 usadas.push(cc);
                 // Bug fix: si atacamos unidad y ya superamos el poder necesario, parar
