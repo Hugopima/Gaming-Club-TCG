@@ -16029,13 +16029,6 @@
             if (!partidaInteractiva()) return;
             // Prevenir pulsar "Siguiente" durante la resolución de un ataque de IA
             if (_resolviendoAtaqueIA) return;
-            if (estadoPartida.faseIndex === 3) return iniciarComboDefensora();
-            if (estadoPartida.faseIndex === 4) {
-                // En modo online, usar terminarComboDefensora (socket sync).
-                // En 1v1/tutorial, usar terminarComboDefensoraIA (resolver local).
-                if (estadoPartida.modo === 'online') return terminarComboDefensora();
-                return terminarComboDefensoraIA();
-            }
             // TUTORIAL 1: bloquear avanzar de Carga (fase 0) a Principal (fase 1)
             // si el jugador no ha puesto maná todavía.
             if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 1
@@ -16054,6 +16047,13 @@
                 && estadoPartida.faseIndex === 4 && estadoPartida.jugador.combo.length === 0) {
                 alert("¡Comba para poder defenderte de su ataque! Arrastra una carta de tu mano al COMBO AREA, luego dale a siguiente");
                 return;
+            }
+            if (estadoPartida.faseIndex === 3) return iniciarComboDefensora();
+            if (estadoPartida.faseIndex === 4) {
+                // En modo online, usar terminarComboDefensora (socket sync).
+                // En 1v1/tutorial, usar terminarComboDefensoraIA (resolver local).
+                if (estadoPartida.modo === 'online') return terminarComboDefensora();
+                return terminarComboDefensoraIA();
             }
             if (estadoPartida.faseIndex >= fasesPartida.length - 1) {
                 estadoPartida.log = 'Ya estas en la ultima fase. Usa Fin turno cuando acabes.';
@@ -16079,6 +16079,12 @@
             if (estadoPartida.faseIndex < 2) return alert('Solo puedes terminar el turno desde la fase de combate.');
             if (estadoPartida.faseIndex === 3) return alert('Estás en fase de combo. Pulsa Siguiente.');
             if (estadoPartida.faseIndex === 4) return alert('El rival está defendiendo. Espera.');
+            // TUTORIAL 2: no permitir acabar el turno sin haber transformado al líder.
+            if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 2
+                && !estadoPartida.jugador.liderDespierto && estadoPartida.jugador.vida.length <= 4) {
+                alert('Tienes 4 vidas, puedes despertar a tu líder. ¡Hazlo para volverlo más poderoso!');
+                return;
+            }
 
             if (window.MotorEfectos) MotorEfectos.alFinTurno('jugador');
 
@@ -16598,11 +16604,13 @@
                     // El jugador decide si bloquear (modal)
                     estadoPartida.log = '¿Quieres bloquear el ataque?';
                     renderizarPartida();
-                    const optsFinal = optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
+                    // TUTORIAL 3: sin opción "No bloquear" si hay Megalberto Mewing
+                    const esTut3Bloqueo = estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3 && optsBloqueo.some(o => o.cardId === 'alberto');
+                    const optsFinal = esTut3Bloqueo ? optsBloqueo : optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
                     estadoPartida._jugadorDebeDecidir = true;
                     let bloqueoIdx;
                     try {
-                        bloqueoIdx = await MotorEfectos.elegirConModal('¿Bloquear el ataque de ' + (getCardById(atacante.id)?.nombre || 'la IA') + '?', optsFinal, { noCancelable: true });
+                        bloqueoIdx = await MotorEfectos.elegirConModal(esTut3Bloqueo ? '¡Te están atacando! Redirige el ataque a tu Bloqueador para no recibir daño.' : '¿Bloquear el ataque de ' + (getCardById(atacante.id)?.nombre || 'la IA') + '?', optsFinal, { noCancelable: true });
                     } finally {
                         estadoPartida._jugadorDebeDecidir = false;
                     }
@@ -16820,11 +16828,13 @@
                 if (optsBloqueo.length > 0) {
                     estadoPartida.log = '¿Quieres bloquear el ataque del líder rival?';
                     renderizarPartida();
-                    const optsFinal = optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
+                    // TUTORIAL 3: sin opción "No bloquear" si hay Megalberto Mewing
+                    const esTut3BloqueoLider = estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3 && optsBloqueo.some(o => o.cardId === 'alberto');
+                    const optsFinal = esTut3BloqueoLider ? optsBloqueo : optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
                     estadoPartida._jugadorDebeDecidir = true;
                     let bloqueoIdx;
                     try {
-                        bloqueoIdx = await MotorEfectos.elegirConModal('¿Bloquear el ataque del líder rival?', optsFinal, { noCancelable: true });
+                        bloqueoIdx = await MotorEfectos.elegirConModal(esTut3BloqueoLider ? '¡Te están atacando! Redirige el ataque a tu Bloqueador para no recibir daño.' : '¿Bloquear el ataque del líder rival?', optsFinal, { noCancelable: true });
                     } finally {
                         estadoPartida._jugadorDebeDecidir = false;
                     }
