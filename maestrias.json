@@ -11,14 +11,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -28,22 +28,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Nivel: Difícil"
       }
     ]
@@ -60,14 +60,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -77,22 +77,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Capitalismo"
       }
     ]
@@ -109,14 +109,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -126,22 +126,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Artesano Infinito"
       }
     ]
@@ -158,14 +158,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -175,22 +175,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "De hecho…"
       }
     ]
@@ -207,14 +207,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -224,22 +224,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Paciente Cero"
       }
     ]
@@ -256,14 +256,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -273,22 +273,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Pirómano"
       }
     ]
@@ -305,14 +305,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -322,22 +322,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Headmaster"
       }
     ]
@@ -354,14 +354,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -371,22 +371,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 vez"
+            "desc": "Despierta a este líder 15 vez"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "143"
       }
     ]
@@ -403,14 +403,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -420,22 +420,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Bye Bye 🤫🧏🏻‍♂️"
       }
     ]
@@ -452,14 +452,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -469,22 +469,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Che Boludo"
       }
     ]
@@ -523,17 +523,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Truco Rumano"
       }
     ]
@@ -550,14 +550,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -567,22 +567,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Amante del Cobre"
       }
     ]
@@ -599,14 +599,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -616,22 +616,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Bodrios Lover"
       }
     ]
@@ -648,14 +648,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -665,22 +665,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Fp de Peluquería"
       }
     ]
@@ -697,14 +697,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -714,22 +714,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Sin cama"
       }
     ]
@@ -746,14 +746,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -763,22 +763,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Dando Volteretas"
       }
     ]
@@ -795,14 +795,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -812,22 +812,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "As del regateo"
       }
     ]
@@ -844,14 +844,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -861,22 +861,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Furry we"
       }
     ]
@@ -893,14 +893,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -910,22 +910,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¿Sabías que?"
       }
     ]
@@ -942,14 +942,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -959,22 +959,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Arkadas"
       }
     ]
@@ -991,14 +991,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1008,22 +1008,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 75,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 75 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Tieso"
       }
     ]
@@ -1062,17 +1062,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Support"
       }
     ]
@@ -1089,14 +1089,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1106,22 +1106,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Norcoreano"
       }
     ]
@@ -1138,14 +1138,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1155,22 +1155,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Guardería"
       }
     ]
@@ -1187,39 +1187,39 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
       {
         "id": "m2",
         "tipo": "club_energy",
-        "campoProgreso": "destruir",
+        "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Programador"
       }
     ]
@@ -1236,14 +1236,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1253,22 +1253,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Racist Femboy"
       }
     ]
@@ -1285,14 +1285,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1302,22 +1302,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "En las últimas"
       }
     ]
@@ -1334,14 +1334,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1351,22 +1351,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¿Correa?"
       }
     ]
@@ -1383,14 +1383,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1400,22 +1400,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "JESUCRISTOBEIBE"
       }
     ]
@@ -1432,14 +1432,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1449,22 +1449,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "NO TIENE GRACIA"
       }
     ]
@@ -1481,14 +1481,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1498,22 +1498,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Borra la cuenta"
       }
     ]
@@ -1552,17 +1552,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "No hizo la llave"
       }
     ]
@@ -1601,17 +1601,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Exitoso"
       }
     ]
@@ -1628,14 +1628,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1645,22 +1645,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Hor hor hor"
       }
     ]
@@ -1677,14 +1677,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1694,22 +1694,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "We will Rock you"
       }
     ]
@@ -1726,14 +1726,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1743,22 +1743,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¡Pizza!"
       }
     ]
@@ -1775,14 +1775,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1792,22 +1792,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Durudundundum"
       }
     ]
@@ -1824,14 +1824,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -1841,22 +1841,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Always comes back"
       }
     ]
@@ -1873,14 +1873,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -1890,22 +1890,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "YIPEEEEE"
       }
     ]
@@ -1922,14 +1922,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1939,22 +1939,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Asesino"
       }
     ]
@@ -1971,14 +1971,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -1988,22 +1988,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Hello? Hello!"
       }
     ]
@@ -2020,14 +2020,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2037,22 +2037,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¡Hola, vecino!"
       }
     ]
@@ -2091,17 +2091,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Delicioso"
       }
     ]
@@ -2118,14 +2118,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2135,22 +2135,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 75,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 75 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "1987"
       }
     ]
@@ -2189,17 +2189,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "En tus sombras"
       }
     ]
@@ -2216,14 +2216,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2233,22 +2233,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Ponte las pilas"
       }
     ]
@@ -2265,14 +2265,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2282,22 +2282,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Dueño de la Isla"
       }
     ]
@@ -2314,14 +2314,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2331,22 +2331,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Aceite de Bebé"
       }
     ]
@@ -2363,14 +2363,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2380,22 +2380,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Somos Charlie Kirk"
       }
     ]
@@ -2412,14 +2412,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -2429,22 +2429,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "X Æ A-12"
       }
     ]
@@ -2461,14 +2461,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2478,22 +2478,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¡Noooo!"
       }
     ]
@@ -2510,14 +2510,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2527,22 +2527,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Fachero"
       }
     ]
@@ -2559,14 +2559,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2576,22 +2576,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Sobrevalorado"
       }
     ]
@@ -2608,14 +2608,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2625,22 +2625,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "1/17"
       }
     ]
@@ -2657,14 +2657,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2674,22 +2674,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Bigger Biggy"
       }
     ]
@@ -2728,17 +2728,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Funado"
       }
     ]
@@ -2755,14 +2755,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2772,22 +2772,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "NOT Epstein"
       }
     ]
@@ -2826,17 +2826,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Juegos Indios"
       }
     ]
@@ -2875,17 +2875,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "LET'S GO GAMBLING"
       }
     ]
@@ -2924,17 +2924,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Dueño del casino"
       }
     ]
@@ -2951,14 +2951,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -2968,22 +2968,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Original"
       }
     ]
@@ -3000,14 +3000,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3017,22 +3017,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": ":D"
       }
     ]
@@ -3049,14 +3049,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3066,22 +3066,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Maldad Pura"
       }
     ]
@@ -3098,14 +3098,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3115,22 +3115,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Infectado"
       }
     ]
@@ -3147,14 +3147,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -3164,22 +3164,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Leyenda"
       }
     ]
@@ -3218,17 +3218,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Poderoso"
       }
     ]
@@ -3245,14 +3245,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3262,22 +3262,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "GOAT"
       }
     ]
@@ -3294,14 +3294,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3311,22 +3311,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Pig Jockey"
       }
     ]
@@ -3343,14 +3343,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3360,22 +3360,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 75,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 75 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "D:"
       }
     ]
@@ -3414,17 +3414,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "MI CASA TIO!"
       }
     ]
@@ -3441,14 +3441,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3458,22 +3458,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Millonario"
       }
     ]
@@ -3490,14 +3490,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3507,22 +3507,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Autista"
       }
     ]
@@ -3539,14 +3539,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3556,22 +3556,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Radioactivo"
       }
     ]
@@ -3588,14 +3588,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3605,22 +3605,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "En descomposición"
       }
     ]
@@ -3637,14 +3637,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3654,22 +3654,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "HOG RIDAAAAA"
       }
     ]
@@ -3686,14 +3686,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3703,22 +3703,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Está sobre ti"
       }
     ]
@@ -3735,14 +3735,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3752,22 +3752,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "No necesita respirar"
       }
     ]
@@ -3784,14 +3784,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3801,22 +3801,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "y las flechas de oro"
       }
     ]
@@ -3833,14 +3833,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3850,22 +3850,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Familiar"
       }
     ]
@@ -3882,14 +3882,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3899,22 +3899,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Tu madre"
       }
     ]
@@ -3931,14 +3931,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -3948,22 +3948,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Te ilusiona"
       }
     ]
@@ -3980,14 +3980,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 15 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 35,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 35 veces"
           }
         ]
       },
@@ -3997,22 +3997,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Creativo"
       }
     ]
@@ -4046,22 +4046,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Ilegalísimo"
       }
     ]
@@ -4100,17 +4100,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¿Te conozco?"
       }
     ]
@@ -4149,17 +4149,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Accidente"
       }
     ]
@@ -4198,17 +4198,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Sabelo todo"
       }
     ]
@@ -4242,22 +4242,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Desafiante"
       }
     ]
@@ -4296,17 +4296,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Desempleado"
       }
     ]
@@ -4323,14 +4323,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4340,22 +4340,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Comba con esta carta 50 veces"
+            "desc": "Comba con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Comba con esta carta 100 veces"
+            "desc": "Comba con esta carta 50 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Triple T"
       }
     ]
@@ -4372,14 +4372,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4389,22 +4389,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Fobia al baño"
       }
     ]
@@ -4421,14 +4421,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4438,22 +4438,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Orgullo de la familia"
       }
     ]
@@ -4470,14 +4470,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4487,22 +4487,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "BOT"
       }
     ]
@@ -4519,14 +4519,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4536,22 +4536,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Victorioso"
       }
     ]
@@ -4568,14 +4568,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4585,22 +4585,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Caótico"
       }
     ]
@@ -4617,14 +4617,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4634,22 +4634,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Con salsa y picante"
       }
     ]
@@ -4666,14 +4666,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4683,22 +4683,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Videoclip oficial"
       }
     ]
@@ -4715,14 +4715,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4732,22 +4732,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Did not succumb"
       }
     ]
@@ -4764,14 +4764,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4781,22 +4781,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "¡KELNUKE!"
       }
     ]
@@ -4813,14 +4813,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4830,22 +4830,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "You are a Gross Color"
       }
     ]
@@ -4862,14 +4862,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4879,22 +4879,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Let me cook"
       }
     ]
@@ -4911,14 +4911,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -4928,22 +4928,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 75,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 75 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Jardinero"
       }
     ]
@@ -4982,17 +4982,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Follow-Up!"
       }
     ]
@@ -5026,22 +5026,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 15 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 30 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Headspace Friends"
       }
     ]
@@ -5058,14 +5058,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5075,22 +5075,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Combina 50 veces con esta carta"
+            "desc": "Combina 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Combina 100 veces con esta carta"
+            "desc": "Combina 50 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Meow? (Waiting)"
       }
     ]
@@ -5107,14 +5107,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5124,22 +5124,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Flexing"
       }
     ]
@@ -5156,14 +5156,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5173,22 +5173,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Derrota 50 unidades rivales con esta carta"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Derrota 100 unidades rivales con esta carta"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "OHOHOHOHO"
       }
     ]
@@ -5205,14 +5205,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5222,22 +5222,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Corazón Roto"
       }
     ]
@@ -5254,14 +5254,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5271,22 +5271,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Tofu lover"
       }
     ]
@@ -5303,14 +5303,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta como líder y gana 50 partidas"
+            "desc": "Juega esta carta como líder y gana 25 partidas"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta como líder y gana 100 partidas"
+            "desc": "Juega esta carta como líder y gana 75 partidas"
           }
         ]
       },
@@ -5320,22 +5320,22 @@
         "campoProgreso": "despertar",
         "niveles": [
           {
-            "objetivo": 10,
+            "objetivo": 15,
             "reward": 100,
-            "desc": "Despierta a este líder 10 veces"
+            "desc": "Despierta a este líder 15 veces"
           },
           {
-            "objetivo": 50,
+            "objetivo": 30,
             "reward": 150,
-            "desc": "Despierta a este líder 50 veces"
+            "desc": "Despierta a este líder 30 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Juega este líder en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Juega este líder en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "La Roja"
       }
     ]
@@ -5352,14 +5352,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5369,22 +5369,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "El Muro"
       }
     ]
@@ -5401,14 +5401,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5418,22 +5418,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Porro"
       }
     ]
@@ -5450,39 +5450,39 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
       {
         "id": "m2",
         "tipo": "club_energy",
-        "campoProgreso": "bloquear",
+        "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Derrota 25 unidades rivales con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Derrota 50 unidades rivales con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Se come una paella"
       }
     ]
@@ -5499,14 +5499,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5516,22 +5516,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Capitán"
       }
     ]
@@ -5548,14 +5548,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5565,22 +5565,22 @@
         "campoProgreso": "bloquear",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Bloquea con esta carta 50 veces"
+            "desc": "Bloquea con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Bloquea con esta carta 100 veces"
+            "desc": "Bloquea con esta carta 75 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Jóven"
       }
     ]
@@ -5597,14 +5597,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5628,8 +5628,8 @@
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "No me pidas peras"
       }
     ]
@@ -5646,14 +5646,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5677,8 +5677,8 @@
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Minuto 92"
       }
     ]
@@ -5695,14 +5695,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5712,22 +5712,22 @@
         "campoProgreso": "dano_lider",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Inflige 1 de daño al líder rival 50 veces con esta carta"
+            "desc": "Inflige daño al líder rival 25 veces con esta carta"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 150,
-            "desc": "Inflige 1 de daño al líder rival 100 veces con esta carta"
+            "desc": "Inflige daño al líder rival 75 veces con esta carta"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Cada día te quiero más"
       }
     ]
@@ -5744,14 +5744,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5775,8 +5775,8 @@
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Oh Ferrán"
       }
     ]
@@ -5793,14 +5793,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5810,22 +5810,22 @@
         "campoProgreso": "destruir",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Destruye unidades rivales con esta carta 50 veces"
+            "desc": "Destruye unidades rivales con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Destruye unidades rivales con esta carta 100 veces"
+            "desc": "Destruye unidades rivales con esta carta 50 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Centrocampista"
       }
     ]
@@ -5842,14 +5842,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5873,8 +5873,8 @@
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Oyargoat"
       }
     ]
@@ -5891,14 +5891,14 @@
         "campoProgreso": "ganar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 150,
-            "desc": "Juega esta carta y gana 50 veces"
+            "desc": "Juega esta carta y gana 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 75,
             "reward": 200,
-            "desc": "Juega esta carta y gana 100 veces"
+            "desc": "Juega esta carta y gana 75 veces"
           }
         ]
       },
@@ -5908,22 +5908,22 @@
         "campoProgreso": "combinar",
         "niveles": [
           {
-            "objetivo": 50,
+            "objetivo": 25,
             "reward": 100,
-            "desc": "Comba con esta carta 50 veces"
+            "desc": "Comba con esta carta 25 veces"
           },
           {
-            "objetivo": 100,
+            "objetivo": 50,
             "reward": 150,
-            "desc": "Comba con esta carta 100 veces"
+            "desc": "Comba con esta carta 50 veces"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Maestro de Ajedrez"
       }
     ]
@@ -5962,17 +5962,17 @@
             "desc": "Pon 15 veces esta carta como maná"
           },
           {
-            "objetivo": 50,
+            "objetivo": 35,
             "reward": 150,
-            "desc": "Pon 50 veces esta carta como maná"
+            "desc": "Pon 35 veces esta carta como maná"
           }
         ]
       },
       {
         "id": "m3",
         "tipo": "titulo",
-        "objetivo": 150,
-        "desc": "Incluye esta carta en tu mazo y gana 150 partidas (tras completar las otras dos)",
+        "objetivo": 50,
+        "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
         "titulo": "Campeón del Mundo"
       }
     ]
