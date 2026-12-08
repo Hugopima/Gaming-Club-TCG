@@ -3444,8 +3444,11 @@
     <audio id="bg-music" loop preload="none">
         <source src="https://hugopima.github.io/gctcg-assets/audio/chill-bg.mp3" type="audio/mpeg">
     </audio>
-    <div id="music-volume-panel" style="display:none;position:fixed;bottom:60px;right:20px;z-index:200;background:rgba(0,0,0,0.85);border:2px solid var(--gold);border-radius:12px;padding:12px 16px;display:none;flex-direction:column;gap:8px;align-items:center;">
-        <span style="color:var(--gold-light);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;">Volumen</span>
+    <div id="music-volume-panel" style="display:none;position:fixed;bottom:60px;right:20px;z-index:200;background:rgba(0,0,0,0.85);border:2px solid var(--gold);border-radius:12px;padding:12px 16px;flex-direction:column;gap:8px;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between;">
+            <span style="color:var(--gold-light);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;">Volumen</span>
+            <button onclick="document.getElementById('music-volume-panel').style.display='none'" style="background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0;line-height:1;">×</button>
+        </div>
         <input type="range" id="music-volume-slider" min="0" max="100" value="30" style="width:120px;accent-color:var(--gold);cursor:pointer;">
         <span id="music-volume-value" style="color:var(--gold-light);font-size:12px;font-weight:900;">30%</span>
     </div>
@@ -3458,13 +3461,13 @@
             <p>Este juego es un proyecto independiente desarrollado sin ánimo de lucro exclusivamente para fines recreativos. No tenemos ninguna afiliación oficial con las marcas mencionadas a continuación. Todos los personajes y elementos pertenecen a sus respectivos titulares de derechos.</p>
             <h3>Titulares de Propiedad Intelectual</h3>
             <ul>
-                <li>Bandai Namco Entertainment Inc.</li>
+                <li>Bandai Namco Entertainment Inc. <span style="color:#aaa;font-size:12px;">(Especialmente por inspiración en Dragon Ball Super TCG)</span></li>
                 <li>Microsoft Corporation / Mojang Studios</li>
                 <li>Supercell</li>
                 <li>InnerSloth LLC</li>
                 <li>Omocat, LLC</li>
                 <li>Scott Games / Clickteam</li>
-                <li>DaFuq!?Boom!</li>
+                <li>DaFuq!?Boom! y Invisible Narratives</li>
                 <li>tinyBuild</li>
                 <li>8-4, Ltd.</li>
                 <li>Re-Logic</li>
@@ -3476,6 +3479,7 @@
                 <li>Editorial Susaeta</li>
                 <li>Mob Entertainment</li>
                 <li>Snail Games</li>
+                <li>Oleg-Mazur <span style="color:#aaa;font-size:12px;">(Música)</span></li>
             </ul>
             <h3>Figuras Públicas</h3>
             <p>Las representaciones de personalidades reales se utilizan bajo el derecho a la sátira y el homenaje creativo.</p>
@@ -4040,6 +4044,8 @@
                 <button onclick="finalizarTurno()">Fin turno</button>
                 <button onclick="volverAlMenuDesdePartida()">Salir</button>
             </section>
+            <!-- Icono de música en partida (esquina superior izquierda, no molesta) -->
+            <button id="game-music-btn" onclick="toggleMusic()" title="Música" style="position:absolute;top:10px;left:10px;z-index:30;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,215,0,0.4);background:rgba(0,0,0,0.5);color:var(--gold-light);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;">🎵</button>
         </main>
     </div>
 
@@ -4147,7 +4153,7 @@
                 <button class="play-mode-card pmc-dificil" onclick="cerrarSelectorDificultadIA(); iniciarPartida('solo', 'dificil')">
                     <div class="pmc-icon">💀</div>
                     <div class="pmc-title">DIFÍCIL</div>
-                    <div class="pmc-sub">Cartas IA +5000 poder y Doble Golpe<br>IA roba doble de cartas<br>150 GamingCoins al ganar</div>
+                    <div class="pmc-sub">Cartas IA +5000 poder y Doble Golpe<br>IA roba el doble de cartas<br>150 GamingCoins al ganar</div>
                 </button>
             </div>
             <button class="plate-btn btn-nav" style="margin-top:24px;" onclick="cerrarSelectorDificultadIA()">Cancelar</button>
@@ -9036,10 +9042,10 @@
       if (esMiTurno) {
         const lid = liderCarta(quien);
         const regL = REGISTRO_EFECTOS[z.liderId];
-        // TUTORIAL 2: ocultar los botones de habilidad del líder "Hugopima el maestro"
+        // TUTORIAL 1 y 2: ocultar los botones de habilidad del líder "Hugopima el maestro"
         // (base) y "Hugopima y sus withers" (evo) — ambos usan el id 'blue_lider_02'.
         if (regL?.activablesLider
-            && !(estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 2
+            && !(estadoPartida.modo === 'tutorial' && (estadoPartida._tutorialNum === 1 || estadoPartida._tutorialNum === 2)
                  && z.liderId === 'blue_lider_02' && quien === 'jugador')) {
           regL.activablesLider(quien).forEach(a => list.push(Object.assign({ quien, cardId: z.liderId, esLider: true }, a)));
         }
@@ -9124,30 +9130,20 @@
         return ataqueCtx.objetivo; // No bloquea
     }
     const opts = opcionesUnidades(defensorQuien, u => tieneBloqueador(u) && !u.rested, 'Bloquear con ');
-    // TUTORIAL 3: si el jugador tiene una carta con Bloqueador (como Megalberto Mewing),
-    // no se le permite pulsar "No bloquear" — debe redirigir el ataque al bloqueador.
+    // TUTORIAL 3: eliminar por completo la opción "No bloquear" si hay Megalberto Mewing.
+    // El jugador DEBE bloquear — no se le da la opción de no hacerlo.
     if (defensorQuien === 'jugador' && estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3) {
         const tieneMegalbertoBloqueador = opts.some(o => o.cardId === 'alberto');
         if (tieneMegalbertoBloqueador) {
-            let idx = -1;
-            // Re-prompt hasta que el jugador elija un bloqueador real (no "No bloquear").
-            while (idx == null || idx < 0) {
-                idx = await elegirConModal(
-                    '¿Usar Bloqueador?',
-                    opts.concat([{ label: 'No bloquear', value: -1 }]),
-                    { noCancelable: true }
-                );
-                if (idx == null || idx < 0) {
-                    // Mostrar aviso en lugar de permitir el "No bloquear".
-                    estadoPartida.log = '¡Te están atacando! Tienes una carta con Bloqueador, redirige el ataque a él.';
-                    if (typeof renderizarPartida === 'function') renderizarPartida();
-                    alert('¡Te están atacando! Tienes una carta con Bloqueador, redirige el ataque a él para bloquear y no recibir el daño tú.');
-                }
-            }
+            // Sin opción "No bloquear" — solo se puede elegir un bloqueador.
+            const idx = await elegirConModal(
+                '¡Te están atacando! Redirige el ataque a tu Bloqueador para no recibir daño.',
+                opts,
+                { noCancelable: true }
+            );
             const u = zonaJugador(defensorQuien).batalla[idx];
             u.rested = true;
             estadoPartida.bloqueadorUsado = true;
-            // Incrementar stat de bloqueadores usados — solo defensor local
             if (defensorQuien === 'jugador' && typeof _statsJugador !== 'undefined' && _statsJugador) {
               _statsJugador.bloqueadores = (_statsJugador.bloqueadores || 0) + 1;
               if (typeof guardarStats === 'function') guardarStats();
@@ -16044,9 +16040,19 @@
             // si el jugador no ha puesto maná todavía.
             if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 1
                 && estadoPartida.faseIndex === 0 && estadoPartida.jugador.mana.length === 0) {
-                estadoPartida.log = '¡No te olvides de jugar maná antes de avanzar!';
-                renderizarPartida();
                 alert("¡No te olvides de jugar maná antes de avanzar! Arrastra una carta a donde pone 'MANÁ' (abajo a la izquierda)");
+                return;
+            }
+            // TUTORIAL 2: no permitir avanzar de Combo (fase 3) sin haber combado.
+            if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 2
+                && estadoPartida.faseIndex === 3 && estadoPartida.jugador.combo.length === 0) {
+                alert("¡Comba para que tu ataque sea más poderoso! Arrastra una carta de tu mano al COMBO AREA, luego dale a siguiente");
+                return;
+            }
+            // TUTORIAL 3: no permitir avanzar de Defensa (fase 4) sin haber combado para defender.
+            if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3
+                && estadoPartida.faseIndex === 4 && estadoPartida.jugador.combo.length === 0) {
+                alert("¡Comba para poder defenderte de su ataque! Arrastra una carta de tu mano al COMBO AREA, luego dale a siguiente");
                 return;
             }
             if (estadoPartida.faseIndex >= fasesPartida.length - 1) {
@@ -17293,12 +17299,9 @@
                 && !tieneTag(carta, 'counter play')) {
                 if (estadoPartida._tutorialNum === 2) {
                     estadoPartida.log = 'En este tutorial no debes de jugar unidades. Ataca y arrastra al menos una carta de tu mano al COMBO AREA.';
-                    renderizarPartida();
                     alert('En este tutorial no debes de jugar unidades. Ataca y arrastra al menos una carta de tu mano al COMBO AREA para combar y tener un ataque mas poderoso');
                 } else {
-                    estadoPartida.log = 'Es turno rival y te están atacando, arrastra cartas de tu mano al COMBO AREA.';
-                    renderizarPartida();
-                    alert('Es turno rival y te están atacando, arrastra cartas de tu mano al COMBO AREA para fortalecer tu defensa y ganar la batalla.');
+                                        alert('Es turno rival y te están atacando, arrastra cartas de tu mano al COMBO AREA para fortalecer tu defensa y ganar la batalla.');
                 }
                 return;
             }
@@ -17879,9 +17882,7 @@
             // avisar de que es un objetivo incorrecto.
             if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 1
                 && estadoPartida.atacanteSeleccionado?.tipo === 'unidad') {
-                estadoPartida.log = 'Esa unidad no tiene suficiente poder, perderás la batalla. Selecciona a tu líder y ataca al líder rival.';
-                renderizarPartida();
-                alert('Esa unidad no tiene suficiente poder, perderás la batalla. Selecciona a tu líder y ataca al líder rival');
+                                alert('Esa unidad no tiene suficiente poder, perderás la batalla. Selecciona a tu líder y ataca al líder rival');
                 return;
             }
             estadoPartida._ataqueEnProgreso = true;
@@ -17922,9 +17923,7 @@
             // avisar de que es un objetivo subóptimo y debe atacar al líder rival primero.
             if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 1
                 && estadoPartida.atacanteSeleccionado?.tipo === 'lider') {
-                estadoPartida.log = 'Eso te saldría bien, pero entonces atacar con tu unidad sería inútil. Ataca con tu líder al líder rival mejor, y luego con tu unidad a la unidad rival.';
-                renderizarPartida();
-                alert('Eso te saldría bien, pero entonces atacar con tu unidad sería inútil. Ataca con tu líder al líder rival mejor, y luego con tu unidad a la unidad rival');
+                                alert('Eso te saldría bien, pero entonces atacar con tu unidad sería inútil. Ataca con tu líder al líder rival mejor, y luego con tu unidad a la unidad rival');
                 return;
             }
             estadoPartida._ataqueEnProgreso = true;
@@ -18438,9 +18437,7 @@
             // y haber combado (añadido al menos una carta al área de combo tras declarar ataque).
             if (estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 2
                 && estadoPartida._t2_ataqueYCombo !== true) {
-                estadoPartida.log = 'Todavía no hagas eso. Ataca con tu unidad o tu líder, y luego arrastra cartas de tu mano al área de combo';
-                renderizarPartida();
-                alert('Todavía no hagas eso. Ataca con tu unidad o tu líder, y luego arrastra cartas de tu mano al área de combo');
+                                alert('Todavía no hagas eso. Ataca con tu unidad o tu líder, y luego arrastra cartas de tu mano al área de combo');
                 return;
             }
             if (estadoPartida.jugador.vida.length > 4) return;
