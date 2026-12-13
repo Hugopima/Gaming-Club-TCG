@@ -429,7 +429,7 @@
       {
         "tag": "Permanente",
         "css": "tag-perm",
-        "desc": "Si tienes esta carta en campo, y tu líder es \"INFINITYCRAFT\", no deberás descartar carta cuando él ataca."
+        "desc": "Si tienes esta carta en campo, y tu líder es \"INFINITYCRAFT\", tu mano no se verá afectada por su habilidad."
       }
     ],
     "expansion": "Mundos Cruzados"
