@@ -1209,6 +1209,20 @@
             0%, 100% { box-shadow: inset 0 0 30px rgba(94,231,255,0.3), 0 0 25px rgba(94,231,255,0.5); }
             50% { box-shadow: inset 0 0 40px rgba(94,231,255,0.5), 0 0 40px rgba(94,231,255,0.8); }
         }
+        /* BUG FIX: área de combo más grande y con feedback visual al arrastrar.
+           Se aumenta el padding interno y se añade un glow dorado cuando se arrastra
+           una carta por encima, para indicar que es una zona de drop válida. */
+        .player-combo-zone {
+            padding: 14px 8px;
+            border: 2px dashed rgba(255,215,0,0.35);
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+        .player-combo-zone.combo-dragover {
+            border-color: #fff07c !important;
+            border-style: solid !important;
+            background: linear-gradient(180deg, rgba(255,240,124,0.18), rgba(255,200,40,0.08)) !important;
+            box-shadow: inset 0 0 35px rgba(255,240,124,0.35), 0 0 30px rgba(255,215,0,0.55) !important;
+        }
         .energy-hud {
             position: absolute; z-index: 12; width: 255px; height: 86px; display: flex; align-items: center; justify-content: center; gap: 12px;
             color: #dfffff; font-weight: 900; font-size: 54px; text-shadow: 0 0 12px rgba(91,255,255,0.9), 0 3px 7px #000;
@@ -1281,7 +1295,7 @@
         .op-combo-zone { left: 430px; top: 102px; width: 730px; height: 112px; transform: rotate(180deg); }
         .op-battle-zone { left: 520px; top: 238px; width: 720px; height: 150px; transform: rotate(180deg); }
         .player-battle-zone { left: 520px; top: 420px; width: 720px; height: 160px; }
-        .player-combo-zone { left: 430px; top: 600px; width: 730px; height: 126px; }
+        .player-combo-zone { left: 410px; top: 585px; width: 770px; height: 156px; }
         .leader-lane { position: absolute; left: -142px; top: 14px; width: 118px; height: 132px; z-index: 5; display: flex; align-items: center; justify-content: center; overflow: visible; }
         /* ÁREA DEDICADA PARA LA CARTA DE CAMPO — separada del área de batalla.
            Posicionada a la derecha del playmat-zone, con su propio borde y etiqueta.
@@ -1363,9 +1377,9 @@
         @keyframes lifeLossFloat { 0%{transform:translateY(0) scale(.4);opacity:0} 20%{transform:translateY(-10px) scale(1.2);opacity:1} 100%{transform:translateY(-140px) scale(1);opacity:0} }
 
         /* --- Botón activable sobre carta --- */
-        .activable-btn-overlay { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); z-index: 12; white-space: nowrap; border: 2px solid #fff07c; border-radius: 999px; background: rgba(255,80,24,.94); color: white; font-weight: 900; padding: 5px 10px; font-size: 11px; cursor: pointer; box-shadow: 0 0 14px rgba(255,80,24,.7); text-shadow: 0 1px 2px #000; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+        .activable-btn-overlay { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); z-index: 55; white-space: nowrap; border: 2px solid #fff07c; border-radius: 999px; background: rgba(255,80,24,.94); color: white; font-weight: 900; padding: 5px 10px; font-size: 11px; cursor: pointer; box-shadow: 0 0 14px rgba(255,80,24,.7); text-shadow: 0 1px 2px #000; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
         .activable-btn-overlay:hover { background: rgba(255,140,40,1); transform: translateX(-50%) scale(1.06); }
-        .combar-btn-overlay { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); z-index: 12; white-space: nowrap; border: 2px solid #5ee7ff; border-radius: 999px; background: rgba(10,90,125,.94); color: white; font-weight: 900; padding: 5px 12px; font-size: 12px; cursor: pointer; box-shadow: 0 0 14px rgba(94,231,255,.7); text-shadow: 0 1px 2px #000; }
+        .combar-btn-overlay { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); z-index: 55; white-space: nowrap; border: 2px solid #5ee7ff; border-radius: 999px; background: rgba(10,90,125,.94); color: white; font-weight: 900; padding: 5px 12px; font-size: 12px; cursor: pointer; box-shadow: 0 0 14px rgba(94,231,255,.7); text-shadow: 0 1px 2px #000; }
         .combar-btn-overlay:hover { background: rgba(20,140,180,1); transform: translateX(-50%) scale(1.08); }
         .activable-wrap { position: relative; }
 
@@ -2139,10 +2153,52 @@
             0%,100% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
         }
+        /* BUG FIX: animación de apertura "splitting in two". El sobre se parte por la mitad:
+           la mitad izquierda sale volando a la izquierda y la derecha a la derecha, con un
+           destello central. Reemplaza el antiguo packBurst (escala + fade). */
         @keyframes packBurst {
             0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.15); opacity: .8; filter: brightness(2); }
-            100% { transform: scale(0); opacity: 0; }
+            20% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Las dos mitades del sobre: posicionadas encima del img, ocultas hasta .opened */
+        .pack-3d .pack-half {
+            position: absolute; top: 0; width: 50%; height: 100%;
+            background-size: 200% 100%; background-repeat: no-repeat;
+            border-radius: 14px; pointer-events: none; opacity: 0;
+            box-shadow: 0 0 50px rgba(184,100,255,.6), 0 20px 40px rgba(0,0,0,.6);
+            transition: opacity .05s linear;
+        }
+        .pack-3d .pack-half.left  { left: 0;  background-position: left center;  border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .pack-3d .pack-half.right { right: 0; background-position: right center; border-top-left-radius: 0;  border-bottom-left-radius: 0;  }
+        /* Al abrir: ocultar el img completo y mostrar las dos mitades que salen volando */
+        .pack-3d.opened img { opacity: 0; transition: opacity .12s ease; }
+        .pack-3d.opened .pack-half { opacity: 1; }
+        .pack-3d.opened .pack-half.left  { animation: packSplitLeft  .8s cubic-bezier(.2,.7,.3,1) forwards; }
+        .pack-3d.opened .pack-half.right { animation: packSplitRight .8s cubic-bezier(.2,.7,.3,1) forwards; }
+        @keyframes packSplitLeft {
+            0%   { transform: translateX(0) rotate(0deg); opacity: 1; }
+            35%  { transform: translateX(-30px) rotate(-6deg); opacity: 1; }
+            100% { transform: translateX(-180px) rotate(-22deg); opacity: 0; }
+        }
+        @keyframes packSplitRight {
+            0%   { transform: translateX(0) rotate(0deg); opacity: 1; }
+            35%  { transform: translateX(30px) rotate(6deg); opacity: 1; }
+            100% { transform: translateX(180px) rotate(22deg); opacity: 0; }
+        }
+        /* Destello central tipo "flash" al partirse el sobre */
+        .pack-3d .pack-flash {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0);
+            width: 20px; height: 110%; border-radius: 999px;
+            background: linear-gradient(180deg, #fff, #b864ff, #fff);
+            box-shadow: 0 0 60px 20px rgba(255,255,255,.9), 0 0 100px 40px rgba(184,100,255,.7);
+            opacity: 0; pointer-events: none;
+        }
+        .pack-3d.opened .pack-flash { animation: packFlash .5s ease-out forwards; }
+        @keyframes packFlash {
+            0%   { transform: translate(-50%,-50%) scaleX(.2); opacity: 0; }
+            30%  { transform: translate(-50%,-50%) scaleX(1.4); opacity: 1; }
+            100% { transform: translate(-50%,-50%) scaleX(2.2); opacity: 0; }
         }
         .pack-3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px;
             box-shadow: 0 0 50px rgba(184,100,255,.6), 0 20px 40px rgba(0,0,0,.6); pointer-events: none; }
@@ -3290,6 +3346,259 @@
             .mastery-mission-desc { font-size: 12px; }
         }
 
+        /* ============================================================
+           MÓVIL ADAPTACIÓN TÁCTIL (≤768px) — EXTENSIÓN
+           Esta extensión NO modifica nada en escritorio: solo aplica
+           reglas dentro de @media para asegurar que el menú principal
+           y el tablero de partida sean usables en pantallas táctiles.
+           ============================================================ */
+        @media (max-width: 768px) {
+            /* ====== A) MENÚ PRINCIPAL: quepa todo en pantalla ====== */
+            #main-menu {
+                padding: 38px 0 0 !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start !important;
+            }
+            .menu-header-banner {
+                padding: 5px 10px !important;
+                margin-bottom: 6px !important;
+                clip-path: none !important;
+                border-top-width: 2px !important;
+                border-bottom-width: 2px !important;
+                gap: 6px !important;
+            }
+            .menu-header-title { font-size: 15px !important; letter-spacing: 1px !important; }
+            .menu-header-logo { width: 26px !important; height: 26px !important; }
+
+            /* Rejilla de tarjetas: 2 columnas compactas */
+            .menu-card-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                grid-auto-rows: 104px !important;
+                gap: 8px !important;
+                padding: 0 8px !important;
+                margin-top: 6px !important;
+                margin-bottom: 6px !important;
+                perspective: none !important;
+            }
+            .menu-card { border-width: 2px !important; border-radius: 12px !important; }
+            .menu-card-icon { font-size: 30px !important; }
+            .menu-card-title { font-size: 13px !important; letter-spacing: 0.5px !important; }
+            .menu-card-sub { font-size: 8px !important; }
+            .menu-card-label { padding: 4px 6px 6px !important; }
+
+            /* Bottom bar: 3 filas verticales (input → botones → desc) para que
+               TODO quepa, incluido el botón MÚSICA */
+            .menu-bottom-bar {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 4px !important;
+                padding: 6px 8px !important;
+                flex-wrap: nowrap !important;
+            }
+            .mbb-left, .mbb-center, .mbb-right {
+                width: 100% !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                flex-wrap: wrap !important;
+            }
+            .mbb-left { order: 1; }
+            .mbb-right { order: 2; }
+            .mbb-center { order: 3; }
+            .mbb-desc {
+                font-size: 9px !important;
+                padding: 3px 6px !important;
+                max-width: 100% !important;
+                min-height: 18px !important;
+            }
+            .mbb-util-btn { padding: 4px 6px !important; min-width: 56px !important; }
+            .mbb-util-icon { font-size: 16px !important; }
+            .mbb-util-label { font-size: 7px !important; }
+            #main-menu #player-name-input { width: 130px !important; font-size: 11px !important; padding: 4px 8px !important; }
+
+            /* Ocultar logos decorativos enormes en móvil para ganar espacio */
+            .menu-bg-logo-left, .menu-bg-logo-right { display: none !important; }
+
+            /* ====== B/D) TABLERO DE PARTIDA EN MÓVIL ====== */
+            /* Eliminar la rotación de las zonas del rival: rompe el layout flex vertical */
+            .op-combo-zone, .op-battle-zone { transform: none !important; }
+
+            /* Panel de combate: flotante y plegado por defecto para no tapar */
+            .combat-info-panel {
+                position: fixed !important;
+                left: 6px !important;
+                bottom: 6px !important;
+                top: auto !important;
+                transform: none !important;
+                width: 130px !important;
+                max-height: 38vh !important;
+                z-index: 250 !important;
+                font-size: 10px !important;
+            }
+            .combat-info-panel.collapsed { width: auto !important; }
+            .combat-info-panel .combat-info-content { font-size: 10px !important; }
+            .combat-info-panel .combat-info-row img { width: 20px !important; height: 28px !important; }
+
+            /* Ocultar etiquetas de nombre (la info ya está en el HUD) */
+            .player-name-tag, .rival-name-tag { display: none !important; }
+
+            /* Botón "Siguiente" en el HUD superior, horizontal */
+            .next-phase-tab {
+                position: absolute !important;
+                top: 4px !important;
+                right: 6px !important;
+                width: 56px !important;
+                height: 40px !important;
+                writing-mode: horizontal-tb !important;
+                font-size: 11px !important;
+                border-radius: 8px !important;
+                z-index: 35 !important;
+            }
+
+            /* Mano scrollable horizontalmente si hay muchas cartas */
+            .hand-fan {
+                overflow-x: auto !important;
+                overflow-y: visible !important;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 10px !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                justify-content: flex-start !important;
+            }
+            .hand-fan .game-card-mini {
+                transform: none !important;
+                margin-left: 2px !important;
+                margin-right: 2px !important;
+            }
+            .hand-fan::-webkit-scrollbar { height: 6px; }
+            .hand-fan::-webkit-scrollbar-thumb { background: rgba(255,215,0,.5); border-radius: 3px; }
+
+            /* Cartas táctiles: mínimo ~56px ancho */
+            #player-hand-zone .game-card-mini { width: 56px !important; height: 80px !important; }
+            .game-card-mini { width: 52px !important; height: 74px !important; }
+
+            /* HUD superior compacto */
+            .hud-top { height: 48px !important; padding: 0 70px 0 6px !important; gap: 6px !important; }
+            .hud-text { font-size: 11px !important; }
+            .phase-chip { min-width: 86px !important; height: 30px !important; font-size: 12px !important; padding: 0 8px !important; }
+            .hand-count-pill { height: 18px !important; min-width: 22px !important; font-size: 11px !important; padding: 0 6px !important; margin-left: 4px !important; }
+
+            /* Energy HUD y vida: más táctiles */
+            .energy-hud-wrap { min-height: 36px !important; }
+            .energy-hud { width: 92px !important; height: 34px !important; font-size: 18px !important; gap: 4px !important; }
+            .energy-hud em { font-size: 9px !important; }
+            .energy-hud b { font-size: 12px !important; }
+            .mana-view-btn { width: 30px !important; height: 30px !important; font-size: 13px !important; }
+            .life-hud { width: 52px !important; height: 52px !important; }
+            .life-hud span { font-size: 24px !important; }
+            .life-hud em { font-size: 9px !important; }
+
+            /* Áreas de campo relativas en el flujo */
+            .op-campo-area, .player-campo-area {
+                position: relative !important;
+                left: auto !important; right: auto !important;
+                top: auto !important; bottom: auto !important;
+                margin: 4px auto !important;
+                width: 50px !important; height: 70px !important;
+                order: 5 !important;
+            }
+            .campo-area { order: 5 !important; }
+
+            /* Botón música del tablero: chiquito en esquina */
+            #game-music-btn { top: 4px !important; left: 4px !important; width: 28px !important; height: 28px !important; font-size: 12px !important; }
+
+            /* Dock de control: botones más grandes y legibles */
+            .game-control-dock { padding: 6px 8px !important; gap: 6px !important; }
+            .game-control-dock button { padding: 6px 10px !important; font-size: 11px !important; min-width: 60px !important; }
+            .game-control-dock span { font-size: 10px !important; }
+
+            /* Selector de cartas y modal de pago responsivos */
+            .selector-panel { width: 95vw !important; max-height: 82vh !important; padding: 14px !important; }
+            .selector-options { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)) !important; gap: 8px !important; }
+            .selector-opt-card .sel-card-img { width: 72px !important; height: 100px !important; }
+            .selector-opt-card .sel-card-label { font-size: 10px !important; }
+            .game-modal-panel { width: 95vw !important; padding: 12px !important; }
+            .mana-pay-options { gap: 6px !important; }
+            .mana-option { padding: 3px !important; }
+            .mana-option .game-card-mini { width: 50px !important; height: 70px !important; }
+
+            /* Indicador visual de drop-zone activa durante drag táctil */
+            .touch-dragover {
+                outline: 3px solid #fff07c !important;
+                box-shadow: 0 0 22px rgba(255,240,124,0.7) !important;
+                background: rgba(255,240,124,0.18) !important;
+            }
+
+            /* Ghost visual del drag táctil */
+            ._touch-ghost {
+                pointer-events: none !important;
+                transition: none !important;
+                user-select: none !important;
+            }
+
+            /* Badges de habilidades: reposicionar para cartas más pequeñas */
+            .ability-badge { min-width: 14px !important; height: 14px !important; font-size: 8px !important; padding: 1px 3px !important; right: -6px !important; }
+            .badge-skull { top: 18px !important; }
+            .badge-shield { top: 34px !important; }
+            .badge-knife { top: 50px !important; }
+            .badge-arana { top: 62px !important; }
+            .badge-something { top: 74px !important; }
+            .badge-toni { top: 86px !important; }
+        }
+
+        /* ====== MÓVIL LANDSCAPE: 2 columnas (rival | jugador) ====== */
+        @media (max-width: 768px) and (orientation: landscape) {
+            /* En landscape priorizar visibilidad del HUD y controles */
+            .db-board {
+                flex-direction: column !important;
+                flex-wrap: nowrap !important;
+                padding: 0 !important;
+                overflow-y: auto !important;
+            }
+            .hud-top { height: 34px !important; padding: 0 60px 0 4px !important; }
+            .hud { order: 1 !important; width: 100% !important; padding: 0 4px !important; }
+            .phase-chip { min-width: 80px !important; height: 26px !important; font-size: 11px !important; padding: 0 6px !important; }
+            .next-phase-tab { top: 2px !important; right: 4px !important; width: 48px !important; height: 28px !important; writing-mode: horizontal-tb !important; font-size: 10px !important; }
+
+            /* Zonas del rival y jugador en 2 columnas */
+            .op-combo-zone, .op-battle-zone { width: 48% !important; height: 56px !important; transform: none !important; order: 2 !important; }
+            .player-battle-zone, .player-combo-zone { width: 48% !important; height: 56px !important; order: 3 !important; }
+            .op-combo-zone, .player-combo-zone { display: inline-flex !important; }
+
+            /* HUDs superpuestos pero visibles */
+            .enemy-energy-wrap, .player-energy-wrap { position: absolute !important; z-index: 20 !important; }
+            .enemy-energy-wrap { top: 38px !important; right: 6px !important; }
+            .player-energy-wrap { bottom: 86px !important; left: 4px !important; }
+            .enemy-life, .player-life { position: absolute !important; width: 36px !important; height: 36px !important; z-index: 20 !important; }
+            .enemy-life { top: 38px !important; right: 90px !important; }
+            .player-life { bottom: 86px !important; left: 100px !important; }
+            .life-hud span { font-size: 18px !important; }
+            .life-hud em { font-size: 8px !important; }
+            .energy-hud { width: 80px !important; height: 26px !important; font-size: 16px !important; }
+            .energy-hud em { font-size: 8px !important; }
+            .mana-view-btn { width: 24px !important; height: 24px !important; font-size: 10px !important; }
+
+            /* Mano scrollable horizontal */
+            .hand-fan { order: 4 !important; min-height: 76px !important; height: 80px !important; width: 100% !important; overflow-x: auto !important; padding-bottom: 4px !important; justify-content: flex-start !important; bottom: 40px !important; }
+            .hand-fan .game-card-mini { transform: none !important; margin: 0 2px !important; }
+            #player-hand-zone .game-card-mini { width: 48px !important; height: 68px !important; }
+
+            /* Dock compacto */
+            .game-control-dock { order: 5 !important; padding: 4px 6px !important; gap: 4px !important; bottom: 4px !important; right: 4px !important; }
+            .game-control-dock span { font-size: 9px !important; }
+            .game-control-dock button { padding: 4px 6px !important; font-size: 10px !important; min-width: 48px !important; }
+
+            /* Ocultar elementos secundarios por falta de espacio */
+            .op-deck-stack, .op-drop-stack, .player-deck-stack, .player-drop-stack { display: none !important; }
+            .op-campo-area, .player-campo-area { display: none !important; }
+            .combat-info-panel { display: none !important; }
+            .player-name-tag, .rival-name-tag { display: none !important; }
+            #game-music-btn { width: 24px !important; height: 24px !important; font-size: 10px !important; }
+
+            .game-card-mini { width: 42px !important; height: 60px !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -4033,7 +4342,7 @@
             <!-- Áreas dedicadas para la carta de Campo (separadas del área de batalla) -->
             <section class="campo-area op-campo-area" id="op-campo-area"><span class="campo-label">CAMPO</span><div class="campo-empty" id="op-campo-empty">Sin campo</div></section>
             <section class="campo-area player-campo-area" id="player-campo-area" ondragover="permitirDrop(event)" ondrop="soltarEnCampo(event)" title="Arrastra aquí Omori/Kel/Aubrey/Hero si tienes RELEASE ENERGY en juego"><span class="campo-label">CAMPO</span><div class="campo-empty" id="player-campo-empty">Sin campo</div></section>
-            <section class="playmat-zone player-combo-zone" ondragover="permitirDrop(event)" ondrop="soltarEnCombo(event)"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="player-combo-zone"></div></section>
+            <section class="playmat-zone player-combo-zone" ondragover="permitirDropCombo(event)" ondragenter="comboDragEnter(event)" ondragleave="comboDragLeave(event)" ondrop="soltarEnCombo(event)"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="player-combo-zone"></div></section>
 
             <section class="hand-fan" id="player-hand-zone"></section>
 
@@ -4509,6 +4818,17 @@
     // Hook maestría: si el jugador local inflige daño al líder rival, contar para M2.
     if (quienRecibe === 'rival' && atacanteId && typeof trackMaestria_danoLider === 'function') {
       try { trackMaestria_danoLider(atacanteId); } catch(e) {}
+    }
+    // BUG FIX: despertar automático del líder RIVAL durante el turno del jugador
+    // (fase de defensa). Antes solo se despertaba en el turno de la IA (turnoIA),
+    // lo que permitía al jugador rematarlo sin darle la oportunidad de transformarse.
+    // Ahora, cuando el rival llega a ≤4 vidas (y >0), se despierta inmediatamente,
+    // incluso durante el ataque del jugador.
+    if (quienRecibe === 'rival') {
+      const r = zonaJugador('rival');
+      if (r && !r.liderDespierto && r.vida && r.vida.length > 0 && r.vida.length <= 4) {
+        transformarLider('rival');
+      }
     }
     if (typeof renderizarPartida === 'function') renderizarPartida();
   }
@@ -7265,9 +7585,9 @@
         const opts = [{ label: 'Tu Líder', value: 'lider', cardId: zonaJugador(quien).liderId }].concat(
           opcionesUnidades(quien).map(o => ({ ...o, cardId: zonaJugador(quien).batalla[o.value]?.id }))
         );
-        const v = await elegirConModal(`Ruleta (${d}): elige carta para +5000`, opts);
-        if (v === 'lider') { addBuff(zonaJugador(quien).liderZona, 'batalla', 5000); log('+5000 al Líder este turno.'); }
-        else if (v != null) { addBuff(zonaJugador(quien).batalla[v], 'batalla', 5000); log('+5000 a la unidad este turno.'); }
+        const v = await elegirConModal(`Ruleta (${d}): elige carta para +10000`, opts);
+        if (v === 'lider') { addBuff(zonaJugador(quien).liderZona, 'batalla', 10000); log('+10000 al Líder este turno.'); }
+        else if (v != null) { addBuff(zonaJugador(quien).batalla[v], 'batalla', 10000); log('+10000 a la unidad este turno.'); }
       } else { log(`Ruleta: sacaste ${d}, sin efecto (necesitas 10-19).`); }
       // BUFF: siempre endereza 1 maná verde, independientemente del dado.
       const enderezadasR = enderezarMana(quien, 'verde', 1);
@@ -7385,8 +7705,68 @@
       if (typeof renderizarPartida === 'function') renderizarPartida();
       syncOnline('juan2');
     },
-    // Juan2: arrastrar Cazón desde la mano debajo
+    // Juan2: arrastrar Cazón desde la mano debajo, o evolucionar Patroclo encima
     async absorberDrag(quien, cartaArrastradaId, targetZona) {
+      // === Evolución: arrastrar Patroclo desde la mano encima de Juan2 ===
+      // BUG FIX: antes arrastrar Patroclo sobre Juan2 no hacía nada (caía al flujo
+      // normal de "jugar como unidad separada"). Ahora se coloca ENCIMA de Juan2,
+      // reemplazándola en el campo y metiendo a Juan2 debajo (evolución correcta),
+      // pagando 6 maná (3 verdes) como indica la carta de Patroclo.
+      if (cartaArrastradaId === 'patroclo') {
+        const z = zonaJugador(quien);
+        const costeTotal = 6;
+        const costeColor = 3;
+        const manaActivoCount = z.mana.filter(m => !m.rested).length;
+        if (manaActivoCount < costeTotal) {
+          log('No tienes maná suficiente para evolucionar a Patroclo sobre Juan2 (necesitas ' + costeTotal + ').');
+          if (typeof renderizarPartida === 'function') renderizarPartida();
+          return true;
+        }
+        const manaVerde = z.mana.filter(m => !m.rested && colorNormalizadoCarta(getCardById(m.id)) === 'verde').length;
+        if (manaVerde < costeColor) {
+          log('Necesitas al menos ' + costeColor + ' maná verde para evolucionar a Patroclo.');
+          if (typeof renderizarPartida === 'function') renderizarPartida();
+          return true;
+        }
+        const ok = await elegirConModal('¿Evolucionar a Patroclo sobre Juan (DYMYTRY) por ' + costeTotal + ' maná (3 verdes)?', [
+          { label: 'Sí, evolucionar', value: true, cardId: 'patroclo' },
+          { label: 'No', value: false, cardId: 'patroclo' }
+        ]);
+        if (!ok) return true;
+        // Quitar Patroclo de la mano
+        const pi = z.mano.findIndex(id => id === 'patroclo');
+        if (pi < 0) return true;
+        z.mano.splice(pi, 1);
+        // Pagar maná: primero verde (3), luego el resto
+        let restoVerde = costeColor;
+        let restoTotal = costeTotal;
+        z.mana.forEach(m => {
+          if (m.rested) return;
+          if (restoVerde > 0 && colorNormalizadoCarta(getCardById(m.id)) === 'verde') {
+            m.rested = true; restoVerde--; restoTotal--;
+          }
+        });
+        z.mana.forEach(m => {
+          if (m.rested) return;
+          if (restoTotal > 0) { m.rested = true; restoTotal--; }
+        });
+        z.manaActivo = z.mana.filter(m => !m.rested).length;
+        // Reemplazar Juan2 en batalla por Patroclo, conservando lo de debajo + Juan2
+        const idxBat = z.batalla.indexOf(targetZona);
+        if (idxBat >= 0) {
+          const debajoOld = Array.isArray(targetZona.debajo) ? targetZona.debajo.slice() : [];
+          debajoOld.push('juan2');
+          const nuevaZona = crearUnidadCampo('patroclo', { rested: false });
+          nuevaZona.debajo = debajoOld;
+          nuevaZona.evolucionadaDe = 'juan2';
+          z.batalla[idxBat] = nuevaZona;
+          log('Patroclo evoluciona sobre Juan (DYMYTRY).');
+          dispatch('patroclo', 'alJugar', [quien, 'patroclo', z.batalla[idxBat]]);
+        }
+        if (typeof renderizarPartida === 'function') renderizarPartida();
+        syncOnline('patroclo');
+        return true;
+      }
       if (cartaArrastradaId !== 'cazon') return false;
       const ok = await elegirConModal('¿Quieres que DYMYTRY absorba a Cazón?', [
         { label: 'Sí', value: true, cardId: 'juan2' },
@@ -7563,12 +7943,20 @@
         if (tieneManaActivo) opciones.push({ label: 'Descansar 1 maná activo', value: 'mana' });
         const v = await elegirConModalRival('Bonesy: el rival elige', opciones);
         if (v === 'mazo') {
-          const t = z.mazo.pop();
-          if (t) { z.descarte.push(t); log('Bonesy: la carta superior del mazo rival va al descarte.'); }
-          else { log('Bonesy: el rival no tiene cartas en el mazo.'); }
-          // En online, avisar al rival para que haga el mill en su propio mazo.
+          // BUG FIX: en modo online el mazo rival está oculto localmente (z.mazo es []),
+          // así que z.mazo.pop() siempre devolvía undefined y se mostraba el mensaje
+          // "el rival no tiene cartas en el mazo" aunque el rival sí tuviera cartas.
+          // Ahora distinguimos: en online delegamos el mill al rival (enviarEfectoRival)
+          // y mostramos un mensaje positivo; en 1v1 hacemos el mill local real.
           if (estadoPartida?.modo === 'online' && typeof enviarEfectoRival === 'function') {
             enviarEfectoRival({ tipo: 'mill-top', nombre: 'Bonesy' });
+            log('Bonesy: se descarta la carta superior del mazo rival.');
+          } else if (z.mazo.length > 0) {
+            const t = z.mazo.pop();
+            if (t) { z.descarte.push(t); log('Bonesy: la carta superior del mazo rival va al descarte.'); }
+            else { log('Bonesy: el rival no tiene cartas en el mazo.'); }
+          } else {
+            log('Bonesy: el rival no tiene cartas en el mazo.');
           }
         } else if (v === 'mana') {
           // Descansar 1 maná activo del rival
@@ -8645,13 +9033,13 @@
     if (atacanteId === 'kel' || atacanteId === 'gang') return true;
     if (objetivo?.tipo === 'unidad') {
       const def = zonaJugador(rivalDe(quien)).batalla[objetivo.index];
+      const defReg = def && REGISTRO_EFECTOS[def.id];
       if (def && !def.rested) {
-        const defC = getCardById(def.id);
-        if (def.id === 'kirk') return true;
+        // FIX: cualquier carta con puedeSerAtacadoActivo (Kirk, Foxy) puede ser atacada en modo activo.
+        if (defReg?.puedeSerAtacadoActivo || def.id === 'kirk') return true;
         if (atacanteId !== 'kel' && atacanteId !== 'gang') return false;
       }
       // Coolboy: cartas con poder base >= 20000 no pueden atacarle.
-      const defReg = def && REGISTRO_EFECTOS[def.id];
       if (defReg?.puedeSerObjetivo && !defReg.puedeSerObjetivo(atacanteId, objetivo, quien)) return false;
     }
     const reg = REGISTRO_EFECTOS[atacanteId];
@@ -12791,6 +13179,11 @@
             const c = datosCartas[indexActual];
             if (!c) return;
             const id = getCardId(c);
+            // BUG FIX: las cartas Promo no se pueden fabricar (solo se obtienen por código/promo).
+            if (String(c.expansion || '').toLowerCase() === 'promo') {
+                alert('Las cartas Promo no se pueden fabricar');
+                return;
+            }
             const coste = getCosteTokens(c.rareza).fabricar;
             if (_inventario.energy < coste) {
                 alert('No tienes suficiente Club Energy. Necesitas ' + coste + ' y tienes ' + _inventario.energy + '.');
@@ -12841,6 +13234,11 @@
             if (!_inventario || !cartaDetalleMazo) return;
             const c = cartaDetalleMazo;
             const id = getCardId(c);
+            // BUG FIX: las cartas Promo no se pueden fabricar (solo se obtienen por código/promo).
+            if (String(c.expansion || '').toLowerCase() === 'promo') {
+                alert('Las cartas Promo no se pueden fabricar');
+                return;
+            }
             const coste = getCosteTokens(c.rareza).fabricar;
             if (_inventario.energy < coste) {
                 alert('No tienes suficiente Club Energy. Necesitas ' + coste + ' y tienes ' + _inventario.energy + '.');
@@ -13073,6 +13471,9 @@
                 <div class="pack-3d" id="pack-3d" onclick="iniciarRevelado()">
                     <div class="pack-glow"></div>
                     <img src="${packImg}" alt="Sobre" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22280%22><rect width=%22200%22 height=%22280%22 fill=%22${packFallbackColor}%22/><text x=%22100%22 y=%22140%22 fill=%22white%22 font-size=%2224%22 text-anchor=%22middle%22>PACK</text></svg>'">
+                    <div class="pack-half left"  style="background-image:url('${packImg}');"></div>
+                    <div class="pack-half right" style="background-image:url('${packImg}');"></div>
+                    <div class="pack-flash"></div>
                 </div>
                 <div class="pack-hint">👆 Toca el sobre para abrirlo</div>
             `;
@@ -16667,6 +17068,28 @@
                     // TUTORIAL 3: sin opción "No bloquear" si hay Megalberto Mewing
                     const esTut3Bloqueo = estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3 && optsBloqueo.some(o => o.cardId === 'alberto');
                     const optsFinal = esTut3Bloqueo ? optsBloqueo : optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
+                    // BUG FIX: mostrar la info del atacante ("ESTA CARTA TE ESTÁ ATACANDO") ANTES
+                    // de abrir el modal de bloqueo. Antes no se llamaba a mostrarInfoAtacante en
+                    // el flujo 1v1 IA, así que el jugador a veces no veía quién le atacaba antes
+                    // de decidir si bloquear. Ahora se muestra siempre que haya bloqueadores.
+                    try {
+                        const atkCarta = getCardById(atacante.id);
+                        const atkPoderTotal = _poderAtacanteInicial + (estadoPartida.rivalComboActual || 0);
+                        const objetivoTxtBloq = objetivo?.tipo === 'lider' ? 'tu líder' : 'una de tus unidades';
+                        const atkHtml = `<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:14px;">
+                            ${atkCarta?.img ? `<img src="${atkCarta.img}" style="width:80px;height:112px;border-radius:8px;border:2px solid #ff735e;object-fit:cover;">` : ''}
+                            <div style="text-align:left;">
+                                <div style="color:#ff735e;font-weight:900;font-size:16px;">${atkCarta?.nombre || atacante.id}</div>
+                                <div style="color:#fff07c;font-size:20px;font-weight:900;">Poder: ${atkPoderTotal}</div>
+                                <div style="color:#aaa;font-size:12px;">Ataca a ${objetivoTxtBloq}</div>
+                            </div>
+                        </div>
+                        <div style="color:#ff735e;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:14px;margin-bottom:6px;">⚔️ ¡Esta carta te está atacando! ⚔️</div>`;
+                        const tituloModalBloq = esTut3Bloqueo ? '¡Te están atacando! Redirige el ataque a tu Bloqueador para no recibir daño.' : '¿Bloquear el ataque de ' + (getCardById(atacante.id)?.nombre || 'la IA') + '?';
+                        if (typeof mostrarInfoAtacante === 'function') {
+                            await mostrarInfoAtacante(atkHtml, tituloModalBloq);
+                        }
+                    } catch (e) { console.error('[Bloqueo IA] mostrarInfoAtacante:', e); }
                     estadoPartida._jugadorDebeDecidir = true;
                     let bloqueoIdx;
                     try {
@@ -16891,6 +17314,26 @@
                     // TUTORIAL 3: sin opción "No bloquear" si hay Megalberto Mewing
                     const esTut3BloqueoLider = estadoPartida.modo === 'tutorial' && estadoPartida._tutorialNum === 3 && optsBloqueo.some(o => o.cardId === 'alberto');
                     const optsFinal = esTut3BloqueoLider ? optsBloqueo : optsBloqueo.concat([{ label: 'No bloquear', value: -1 }]);
+                    // BUG FIX: mostrar la info del atacante (el LÍDER rival) ANTES del modal de bloqueo,
+                    // igual que en ejecutarAtaqueIA. Antes no se mostraba en el flujo 1v1 IA.
+                    try {
+                        const lidAtk = getCardById(r.liderId);
+                        const atkPoderTotalLid = _poderAtacanteInicial + (estadoPartida.rivalComboActual || 0);
+                        const objetivoTxtLid = objetivo?.tipo === 'lider' ? 'tu líder' : 'una de tus unidades';
+                        const atkHtmlLid = `<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:14px;">
+                            ${lidAtk?.img ? `<img src="${lidAtk.img}" style="width:80px;height:112px;border-radius:8px;border:2px solid #ff735e;object-fit:cover;">` : ''}
+                            <div style="text-align:left;">
+                                <div style="color:#ff735e;font-weight:900;font-size:16px;">${lidAtk?.nombre || 'Líder rival'}</div>
+                                <div style="color:#fff07c;font-size:20px;font-weight:900;">Poder: ${atkPoderTotalLid}</div>
+                                <div style="color:#aaa;font-size:12px;">Ataca a ${objetivoTxtLid}</div>
+                            </div>
+                        </div>
+                        <div style="color:#ff735e;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:14px;margin-bottom:6px;">⚔️ ¡El líder rival te está atacando! ⚔️</div>`;
+                        const tituloModalLid = esTut3BloqueoLider ? '¡Te están atacando! Redirige el ataque a tu Bloqueador para no recibir daño.' : '¿Bloquear el ataque del líder rival?';
+                        if (typeof mostrarInfoAtacante === 'function') {
+                            await mostrarInfoAtacante(atkHtmlLid, tituloModalLid);
+                        }
+                    } catch (e) { console.error('[Bloqueo Lider IA] mostrarInfoAtacante:', e); }
                     estadoPartida._jugadorDebeDecidir = true;
                     let bloqueoIdx;
                     try {
@@ -17158,6 +17601,30 @@
         }
 
         function permitirDrop(event) { event.preventDefault(); }
+        // BUG FIX: área de combo más permisiva. Ampliamos la zona efectiva de drop usando
+        // un bounding box ampliado (padding virtual) para que arrastrar cartas al combo sea
+        // más fácil. También añadimos feedback visual (clase drag-over) al arrastrar cerca.
+        function permitirDropCombo(event) {
+            event.preventDefault();
+            // Marcar la zona como activa durante el drag (feedback visual)
+            const zone = event.currentTarget;
+            if (zone && !zone.classList.contains('combo-dragover')) {
+                zone.classList.add('combo-dragover');
+            }
+        }
+        function comboDragEnter(event) {
+            event.preventDefault();
+            const zone = event.currentTarget;
+            if (zone) zone.classList.add('combo-dragover');
+        }
+        function comboDragLeave(event) {
+            // Solo quitar la clase si el leave es realmente fuera de la zona (no a un hijo).
+            const zone = event.currentTarget;
+            if (!zone) return;
+            const related = event.relatedTarget;
+            if (related && zone.contains(related)) return;
+            zone.classList.remove('combo-dragover');
+        }
         function arrastrarCartaMano(event, index) { event.dataTransfer.setData('hand-index', String(index)); }
         function arrastrarCartaCampo(event, index) { event.dataTransfer.setData('battle-index', String(index)); }
         function soltarEnMana(event) {
@@ -17230,6 +17697,9 @@
         }
         function soltarEnCombo(event) {
             event.preventDefault();
+            // Limpiar la clase de feedback visual tras soltar
+            const zone = event.currentTarget;
+            if (zone) zone.classList.remove('combo-dragover');
             if (!estadoPartida || (estadoPartida.faseIndex !== 3 && estadoPartida.faseIndex !== 4) || !estadoPartida.ataqueActual) return;
             // BUG FIX: el defensor NO puede poner cartas en el área de combo durante la fase 3 (ataque del rival).
             // Solo puede hacerlo en la fase 4 (combo defensora).
@@ -17341,8 +17811,11 @@
                 if (tieneBonnie) return { costeTotal: 5, costeColor: 3, esBonnieEvo: true };
             }
             if (id === 'patroclo') {
-                const dymConJuan = jugador.batalla.find(u => u.id === 'juan2' && u.debajo && u.debajo.length > 0);
-                if (dymConJuan) return { costeTotal: 4, costeColor: 2, esDymEvo: true };
+                // BUG FIX: Patroclo puede evolucionar sobre CUALQUIER "Juan, bajo control de
+                // DYMYTRY" (juan2) en el campo, sin requerir que juan2 tenga ya una carta debajo.
+                // El coste es 6 maná (3 de ellos verdes), tal como indica la descripción de la carta.
+                const juan2 = jugador.batalla.find(u => u.id === 'juan2');
+                if (juan2) return { costeTotal: 6, costeColor: 3, esDymEvo: true };
             }
             return null;
         }
@@ -17409,6 +17882,28 @@
                 estadoPartida.jugador.manaActivo = estadoPartida.jugador.mana.filter(m => !m.rested).length;
                 estadoPartida.jugador.mano.splice(index, 1);
                 const u = window.MotorEfectos ? MotorEfectos.crearUnidadCampo(id, { rested: false }) : { id, rested: false, ataquesRestantes: 1, buffs:{poder:0,combo:0,batalla:0}, flags:{} };
+                // BUG FIX: cuando Patroclo evoluciona sobre Juan2 (esDymEvo), NO se añade como
+                // unidad separada. Se COLOCA ENCIMA de Juan2, reemplazándola en el campo y
+                // metiendo a Juan2 (y lo que tuviera debajo) debajo de Patroclo.
+                if (evo.esDymEvo) {
+                    const idxJuan2 = estadoPartida.jugador.batalla.findIndex(u => u.id === 'juan2');
+                    if (idxJuan2 >= 0) {
+                        const juan2Zona = estadoPartida.jugador.batalla[idxJuan2];
+                        // Conservar lo que hubiera debajo de Juan2 y meter a Juan2 debajo de Patroclo
+                        const debajoOld = Array.isArray(juan2Zona.debajo) ? juan2Zona.debajo.slice() : [];
+                        debajoOld.push('juan2');
+                        u.debajo = debajoOld;
+                        u.evolucionadaDe = 'juan2';
+                        estadoPartida.jugador.batalla[idxJuan2] = u;
+                        if (window.MotorEfectos) await MotorEfectos.alJugar('jugador', id, u);
+                        estadoPartida.log = carta.nombre + ' evoluciona sobre Juan (DYMYTRY).';
+                        if (typeof trackMaestria_jugarCarta === 'function') {
+                            try { trackMaestria_jugarCarta(id); } catch(e) {}
+                        }
+                        renderizarPartida(); return;
+                    }
+                    // Si por algún motivo no encuentra Juan2, caer al flujo normal.
+                }
                 estadoPartida.jugador.batalla.push(u);
                 if (window.MotorEfectos) await MotorEfectos.alJugar('jugador', id, u);
                 estadoPartida.log = carta.nombre + ' evoluciona al campo.';
@@ -17633,7 +18128,11 @@
             // el objetivo ya está fijado y no debe poder modificarse.
             if (estadoPartida._ataqueEnProgreso || estadoPartida.ataqueActual) return abrirDetalleJuego(unidad?.id);
             if (!puedeAtacarAhora(unidad)) return abrirDetalleJuego(unidad?.id);
-            estadoPartida.atacanteSeleccionado = { tipo: 'unidad', index };
+            // BUG FIX: guardar TAMBIÉN el cardId al seleccionar el atacante. Antes solo se
+            // guardaba el índice, y si el array de batalla cambiaba (se añadieron/destruyeron
+            // unidades) entre la selección y el ataque, el índice apuntaba a otra carta y el
+            // juego atacaba con una unidad distinta a la mostrada como seleccionada.
+            estadoPartida.atacanteSeleccionado = { tipo: 'unidad', index, cardId: unidad?.id };
             estadoPartida._ataqueEfectoDisparado = false;
             estadoPartida.log = 'Elige objetivo: lider rival o una unidad rival girada.';
             renderizarPartida();
@@ -17780,7 +18279,15 @@
                     atacanteImg = (estadoPartida.jugador.liderDespierto && lid?.imgEvo) ? lid.imgEvo : lid?.img || '';
                     atacanteEsLider = true;
                 } else if (estadoPartida.atacanteSeleccionado?.tipo === 'unidad') {
-                    const u = estadoPartida.jugador.batalla[estadoPartida.atacanteSeleccionado.index];
+                    // BUG FIX: buscar por cardId primero (más robusto). Si no hay cardId
+                    // (compatibilidad con ataques guardados sin cardId), caer al índice.
+                    let u = null;
+                    if (estadoPartida.atacanteSeleccionado.cardId) {
+                        u = estadoPartida.jugador.batalla.find(x => x && x.id === estadoPartida.atacanteSeleccionado.cardId);
+                    }
+                    if (!u && estadoPartida.atacanteSeleccionado.index != null) {
+                        u = estadoPartida.jugador.batalla[estadoPartida.atacanteSeleccionado.index];
+                    }
                     if (u) {
                         const c = getCardById(u.id);
                         atacanteNombre = c?.nombre || 'Unidad';
@@ -17795,13 +18302,14 @@
                     defensorImg = (estadoPartida.rival.liderDespierto && lid?.imgEvo) ? lid.imgEvo : lid?.img || '';
                     defensorEsLider = true;
                 } else if (ataque?.objetivo?.tipo === 'unidad') {
-                    // BUG FIX: buscar por cardId primero (más robusto), luego por índice.
-                    // El índice puede quedar obsoleto si se destruyeron/movieron unidades.
+                    // BUG FIX: SIEMPRE buscar por cardId cuando esté disponible (sin caer al índice).
+                    // El índice puede quedar obsoleto si se destruyeron/movieron unidades, lo que
+                    // hacía que el panel mostrara una carta distinta como defensora. Ahora solo
+                    // se usa el índice como fallback si NO hay cardId disponible.
                     let u = null;
                     if (ataque.objetivo.cardId) {
                         u = estadoPartida.rival.batalla.find(x => x && x.id === ataque.objetivo.cardId);
-                    }
-                    if (!u && ataque.objetivo.index != null) {
+                    } else if (ataque.objetivo.index != null) {
                         u = estadoPartida.rival.batalla[ataque.objetivo.index];
                     }
                     // Si aún no se encuentra la unidad en el campo (fue destruida), usar los datos de la carta.
@@ -17825,7 +18333,15 @@
                         : (estadoPartida.rival.liderDespierto ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0)) + (rivalLiderZona.buffs?.poder || 0) + (rivalLiderZona.buffs?.batalla || 0));
                     defensorPoder += (ataque?.defensorCombo || 0);
                 } else if (ataque?.objetivo?.tipo === 'unidad') {
-                    const defU = estadoPartida.rival.batalla[ataque.objetivo.index];
+                    // BUG FIX: usar cardId para localizar al defensor (igual que para el nombre/img).
+                    // Antes se usaba el índice directamente, lo que podía calcular el poder de una
+                    // carta equivocada si el array de batalla rival había cambiado.
+                    let defU = null;
+                    if (ataque.objetivo.cardId) {
+                        defU = estadoPartida.rival.batalla.find(x => x && x.id === ataque.objetivo.cardId);
+                    } else if (ataque.objetivo.index != null) {
+                        defU = estadoPartida.rival.batalla[ataque.objetivo.index];
+                    }
                     if (defU) {
                         defensorPoder = (window.MotorEfectos
                             ? MotorEfectos.poderCarta(defU.id, defU, { quien: 'rival', defensorZona: defU, defensorId: defU.id })
@@ -17882,12 +18398,13 @@
                         ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, liderZonaJ, { quien: 'jugador', defensorId: estadoPartida.jugador.liderId, defensorZona: liderZonaJ })
                         : (estadoPartida.jugador.liderDespierto ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0)) + (liderZonaJ.buffs?.poder || 0) + (liderZonaJ.buffs?.batalla || 0));
                 } else if (ataque?.objetivo?.tipo === 'unidad') {
-                    // BUG FIX: buscar por cardId primero (más robusto), luego por índice.
+                    // BUG FIX: SIEMPRE buscar por cardId cuando esté disponible (sin caer al índice),
+                    // igual que en la rama "jugador ataca". Así evitamos mostrar una carta equivocada
+                    // como defensora si el índice quedó obsoleto tras destruir/mover unidades.
                     let u = null;
                     if (ataque.objetivo.cardId) {
                         u = estadoPartida.jugador.batalla.find(x => x && x.id === ataque.objetivo.cardId);
-                    }
-                    if (!u && ataque.objetivo.index != null) {
+                    } else if (ataque.objetivo.index != null) {
                         u = estadoPartida.jugador.batalla[ataque.objetivo.index];
                     }
                     if (u) {
@@ -18042,6 +18559,13 @@
             const ref = estadoPartida.atacanteSeleccionado || estadoPartida.ataqueActual?.atacanteRef;
             if (!ref) return null;
             if (ref.tipo === 'lider') return estadoPartida.jugador.liderZona || (estadoPartida.jugador.liderZona = { id: estadoPartida.jugador.liderId, rested: false, ataquesRestantes: 1 });
+            // BUG FIX: buscar PRIMERO por cardId (más robusto ante splice/reorden del array de
+            // batalla). Si no se encuentra por cardId, caer al índice original como último recurso.
+            // Antes solo se usaba ref.index, lo que podía devolver otra unidad si el array cambió.
+            if (ref.cardId) {
+                const porId = estadoPartida.jugador.batalla.find(u => u && u.id === ref.cardId);
+                if (porId) return porId;
+            }
             return estadoPartida.jugador.batalla[ref.index];
         }
 
@@ -18981,11 +19505,13 @@
             const _silenciada = (obj.silenciado || 0) > 0;
             const tieneTripleGolpe = !_silenciada && (obj.flags?.tripleGolpe || tieneTag(cartaDatos, 'triple golpe'));
             const tieneDobleGolpe = !_silenciada && (obj.flags?.dobleGolpe || tieneTag(cartaDatos, 'doble golpe'));
+            const tieneDobleAtaque = !_silenciada && tieneTag(cartaDatos, 'doble ataque');
             const tieneVenganza = !_silenciada && tieneTag(cartaDatos, 'venganza');
             const tieneBloqueador = !_silenciada && tieneTag(cartaDatos, 'bloqueador');
             const tieneCritico = !_silenciada && tieneTag(cartaDatos, 'critico');
             if (tieneTripleGolpe) flagBadges += `<span class="ability-badge badge-x3" title="Triple golpe">x3</span>`;
             else if (tieneDobleGolpe) flagBadges += `<span class="ability-badge badge-x2" title="Doble golpe">x2</span>`;
+            if (tieneDobleAtaque) flagBadges += `<span class="ability-badge badge-x2" title="Doble ataque" style="background:#1a6d3a;">⚔</span>`;
             if (tieneVenganza) flagBadges += `<span class="ability-badge badge-skull" title="Venganza">💀</span>`;
             if (tieneBloqueador) flagBadges += `<span class="ability-badge badge-shield" title="Bloqueador">🛡</span>`;
             if (tieneCritico && !(obj.silenciado > 0)) flagBadges += `<span class="ability-badge badge-knife" title="Crítico">🔪</span>`;
@@ -19514,9 +20040,11 @@
                     const id = getCardId(c);
                     const cantidad = getCantidadCarta(id);
                     const energia = _inventario ? _inventario.energy : 0;
-                    const puedeFabricar = energia >= coste.fabricar;
+                    // BUG FIX: las cartas Promo no se pueden fabricar (bloquear botón + info).
+                    const esPromo = String(c.expansion || '').toLowerCase() === 'promo';
+                    const puedeFabricar = !esPromo && energia >= coste.fabricar;
                     const puedeReciclar = cantidad > 0;
-                    const fabLabel = `Fabricar (${coste.fabricar})`;
+                    const fabLabel = esPromo ? 'No fabricable (Promo)' : `Fabricar (${coste.fabricar})`;
                     const recLabel = `Reciclar (+${coste.reciclar})`;
                     const fabBtn = document.getElementById('btn-fabricar');
                     const recBtn = document.getElementById('btn-reciclar');
@@ -19528,8 +20056,12 @@
                     if (fabLabelEl) fabLabelEl.textContent = fabLabel;
                     if (recLabelEl) recLabelEl.textContent = recLabel;
                     if (infoEl) {
-                        infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. ` +
-                            (puedeFabricar ? 'Puedes fabricar.' : `Te faltan ${coste.fabricar - energia} Club Energy.`);
+                        if (esPromo) {
+                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. <span style="color:#ff735e">Las cartas Promo no se pueden fabricar.</span>`;
+                        } else {
+                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. ` +
+                                (puedeFabricar ? 'Puedes fabricar.' : `Te faltan ${coste.fabricar - energia} Club Energy.`);
+                        }
                     }
                 }
             }
@@ -20021,10 +20553,22 @@
                 cartasMazoSet.forEach(id => {
                     const esLider = (id === liderId);
                     const fueJugada = _cartasJugadasEnPartida.has(id);
-                    if (!esLider && !fueJugada) return; // No contar
+                    if (!esLider && !fueJugada) {
+                        // No contar para 'ganar' (M1 clásico "Juega y gana"), PERO sí contar para
+                        // el nuevo campo 'mazo' (M1 "Incluye esta carta en tu mazo y gana X partidas"):
+                        // basta con que la carta esté en el mazo y se gane la partida.
+                        const sMazo = getMaestriaCardState(id);
+                        if (sMazo) {
+                            sMazo.progreso.mazo = (sMazo.progreso.mazo || 0) + multiplicadorMaestria();
+                        }
+                        return;
+                    }
                     const s = getMaestriaCardState(id);
                     if (!s) return;
                     s.progreso.ganar = (s.progreso.ganar || 0) + multiplicadorMaestria();
+                    // Contar también para 'mazo' (M1 "Incluye esta carta en tu mazo"): contar todas
+                    // las victorias con la carta en el mazo, jugada o no.
+                    s.progreso.mazo = (s.progreso.mazo || 0) + multiplicadorMaestria();
                 });
                 guardarMaestriasState();
                 // Limpiar el Set para la próxima partida
@@ -20445,6 +20989,265 @@
             }
         }
         window.toggleMusic = toggleMusic;
+
+        // ===================================================================
+        // TÁCTIL: Drag-and-drop simulado para móvil
+        // HTML5 drag-and-drop (draggable/ondragstart/ondrop) NO funciona en
+        // pantallas táctiles. Estos handlers simulan el arrastre usando
+        // touchstart/touchmove/touchend y un "dataTransfer" sintético, de modo
+        // que las funciones existentes (soltarEnBatalla, soltarEnMana,
+        // soltarEnCombo, soltarEnCampo, soltarEnCartaCampo) funcionen sin
+        // cambios. En escritorio (sin touch) estos handlers no se activan.
+        // ===================================================================
+        window._touchDragData = {
+            active: false,        // hay un touchstart sobre una carta arrastrable
+            started: false,       // el usuario movió el dedo > umbral → es drag
+            handIndex: null,      // índice de la carta en mano (o null)
+            battleIndex: null,    // índice de la carta en batalla (o null)
+            startX: 0,
+            startY: 0,
+            cardRef: null,
+            ghostEl: null,
+            dropHoverEl: null,
+            suppressClickUntil: 0
+        };
+
+        // ¿Estamos en una partida activa? (no en menú/colección/etc.)
+        window._touchIsGameActive = function() {
+            const gs = document.getElementById('game-screen');
+            return !!(gs && !gs.classList.contains('hidden'));
+        };
+
+        // Extrae el handIndex del atributo ondragstart="arrastrarCartaMano(event, X)"
+        window._touchGetHandIndex = function(card) {
+            const attr = card.getAttribute('ondragstart') || '';
+            const m = attr.match(/arrastrarCartaMano\(event,\s*(\d+)\)/);
+            return m ? parseInt(m[1], 10) : null;
+        };
+
+        // Extrae el battleIndex del atributo ondragstart="arrastrarCartaCampo(event, X)"
+        window._touchGetBattleIndex = function(card) {
+            const attr = card.getAttribute('ondragstart') || '';
+            const m = attr.match(/arrastrarCartaCampo\(event,\s*(\d+)\)/);
+            return m ? parseInt(m[1], 10) : null;
+        };
+
+        // Construye un objeto "dataTransfer" sintético compatible con las
+        // funciones existentes (setData/getData). No requiere HTML5 DnD.
+        window._touchMakeFakeDataTransfer = function(handIndex, battleIndex) {
+            const data = {};
+            if (handIndex !== null && handIndex !== undefined) data['hand-index'] = String(handIndex);
+            if (battleIndex !== null && battleIndex !== undefined) data['battle-index'] = String(battleIndex);
+            return {
+                setData: function(k, v) { data[k] = String(v); },
+                getData: function(k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : ''; }
+            };
+        };
+
+        // Clona visualmente la carta arrastrada para que el dedo tenga feedback
+        window._touchCreateGhost = function(card, x, y) {
+            if (window._touchDragData.ghostEl) window._touchDragData.ghostEl.remove();
+            const ghost = card.cloneNode(true);
+            const w = card.offsetWidth || 52;
+            const h = card.offsetHeight || 74;
+            ghost.style.position = 'fixed';
+            ghost.style.left = (x - w / 2) + 'px';
+            ghost.style.top = (y - h / 2) + 'px';
+            ghost.style.width = w + 'px';
+            ghost.style.height = h + 'px';
+            ghost.style.zIndex = '6000';
+            ghost.style.pointerEvents = 'none';
+            ghost.style.opacity = '0.88';
+            ghost.style.transform = 'scale(1.15) rotate(4deg)';
+            ghost.style.boxShadow = '0 14px 28px rgba(0,0,0,0.65)';
+            ghost.classList.add('_touch-ghost');
+            // Limpiar handlers del clon para evitar clicks accidentales
+            ghost.removeAttribute('onclick');
+            ghost.removeAttribute('ondragstart');
+            ghost.removeAttribute('ondragover');
+            ghost.removeAttribute('ondrop');
+            ghost.removeAttribute('ondblclick');
+            document.body.appendChild(ghost);
+            window._touchDragData.ghostEl = ghost;
+        };
+
+        window._touchMoveGhost = function(x, y) {
+            const g = window._touchDragData.ghostEl;
+            if (!g) return;
+            g.style.left = (x - g.offsetWidth / 2) + 'px';
+            g.style.top = (y - g.offsetHeight / 2) + 'px';
+        };
+
+        // Resalta la zona bajo el dedo (feedback de drop válido)
+        window._touchHighlightZone = function(x, y) {
+            if (window._touchDragData.dropHoverEl) {
+                window._touchDragData.dropHoverEl.classList.remove('touch-dragover');
+                window._touchDragData.dropHoverEl = null;
+            }
+            // Ocultar el ghost momentáneamente para que elementFromPoint
+            // detecte el elemento subyacente (el ghost tiene pointer-events:none
+            // pero algunos navegadores lo incluyen igual).
+            const el = document.elementFromPoint(x, y);
+            if (!el) return;
+            const zone = el.closest('.player-battle-zone, .player-combo-zone, .player-energy-wrap, .energy-hud, .player-campo-area');
+            if (zone) {
+                zone.classList.add('touch-dragover');
+                window._touchDragData.dropHoverEl = zone;
+            }
+        };
+
+        // Ejecuta el "drop" llamando a la función existente con un evento falso
+        window._touchPerformDrop = function(x, y) {
+            const el = document.elementFromPoint(x, y);
+            if (!el) return;
+            const handIdx = window._touchDragData.handIndex;
+            const battleIdx = window._touchDragData.battleIndex;
+            const fakeEvent = {
+                preventDefault: function() {},
+                stopPropagation: function() {},
+                dataTransfer: window._touchMakeFakeDataTransfer(handIdx, battleIdx)
+            };
+
+            // 1) Sobre una carta de batalla específica (absorción DYMYTRY/Juan2)
+            //    Solo aplica cuando arrastramos una carta de la mano.
+            if (handIdx !== null) {
+                const battleCard = el.closest('.player-battle-zone .game-card-mini');
+                if (battleCard) {
+                    const od = battleCard.getAttribute('ondrop') || '';
+                    const m = od.match(/soltarEnCartaCampo\(event,\s*(\d+)\)/);
+                    if (m) {
+                        const dropIdx = parseInt(m[1], 10);
+                        fakeEvent.currentTarget = battleCard;
+                        try { soltarEnCartaCampo(fakeEvent, dropIdx); }
+                        catch (e) { console.error('[touch] soltarEnCartaCampo:', e); }
+                        return;
+                    }
+                }
+            }
+
+            // 2) Sobre una zona de drop genérica
+            const zone = el.closest('.player-combo-zone, .player-campo-area, .player-battle-zone, .player-energy-wrap, .energy-hud');
+            if (!zone) return;
+            fakeEvent.currentTarget = zone;
+
+            if (zone.classList.contains('player-combo-zone')) {
+                try { soltarEnCombo(fakeEvent); }
+                catch (e) { console.error('[touch] soltarEnCombo:', e); }
+            } else if (zone.classList.contains('player-campo-area')) {
+                try { soltarEnCampo(fakeEvent); }
+                catch (e) { console.error('[touch] soltarEnCampo:', e); }
+            } else if (zone.classList.contains('player-battle-zone')) {
+                try { soltarEnBatalla(fakeEvent); }
+                catch (e) { console.error('[touch] soltarEnBatalla:', e); }
+            } else if (zone.classList.contains('energy-hud') || zone.classList.contains('player-energy-wrap')) {
+                try { soltarEnMana(fakeEvent); }
+                catch (e) { console.error('[touch] soltarEnMana:', e); }
+            }
+        };
+
+        window._touchCleanup = function() {
+            window._touchDragData.active = false;
+            window._touchDragData.started = false;
+            window._touchDragData.handIndex = null;
+            window._touchDragData.battleIndex = null;
+            window._touchDragData.cardRef = null;
+            if (window._touchDragData.ghostEl) {
+                window._touchDragData.ghostEl.remove();
+                window._touchDragData.ghostEl = null;
+            }
+            if (window._touchDragData.dropHoverEl) {
+                window._touchDragData.dropHoverEl.classList.remove('touch-dragover');
+                window._touchDragData.dropHoverEl = null;
+            }
+        };
+
+        // Inicializa los listeners táctiles (solo si el dispositivo soporta touch)
+        window._initMobileTouchDrag = function() {
+            if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
+
+            // touchstart: ¿sobre una carta arrastrable?
+            document.addEventListener('touchstart', function(e) {
+                if (!window._touchIsGameActive()) return;
+                if (window._touchDragData.active) return;
+                if (!e.target || !e.target.closest) return;
+                const card = e.target.closest('.game-card-mini');
+                if (!card) return;
+                const handIdx = window._touchGetHandIndex(card);
+                const battleIdx = window._touchGetBattleIndex(card);
+                if (handIdx === null && battleIdx === null) return;
+                const touch = e.touches && e.touches[0];
+                if (!touch) return;
+                window._touchDragData.active = true;
+                window._touchDragData.started = false;
+                window._touchDragData.handIndex = handIdx;
+                window._touchDragData.battleIndex = battleIdx;
+                window._touchDragData.startX = touch.clientX;
+                window._touchDragData.startY = touch.clientY;
+                window._touchDragData.cardRef = card;
+            }, { passive: true });
+
+            // touchmove: si el dedo se mueve > umbral, iniciamos el drag real
+            document.addEventListener('touchmove', function(e) {
+                if (!window._touchDragData.active) return;
+                const touch = e.touches && e.touches[0];
+                if (!touch) return;
+                const dx = touch.clientX - window._touchDragData.startX;
+                const dy = touch.clientY - window._touchDragData.startY;
+                if (!window._touchDragData.started) {
+                    if (Math.hypot(dx, dy) < 12) return; // sigue siendo tap
+                    window._touchDragData.started = true;
+                    if (window._touchDragData.cardRef) {
+                        window._touchCreateGhost(window._touchDragData.cardRef, touch.clientX, touch.clientY);
+                    }
+                }
+                // Ya estamos comprometidos con el drag: bloquear scroll
+                e.preventDefault();
+                e.stopPropagation();
+                window._touchMoveGhost(touch.clientX, touch.clientY);
+                window._touchHighlightZone(touch.clientX, touch.clientY);
+            }, { passive: false });
+
+            // touchend: si fue drag, ejecutar drop; si fue tap, no hacer nada
+            // (dejar que el click normal abra el detalle de la carta)
+            document.addEventListener('touchend', function(e) {
+                if (!window._touchDragData.active) return;
+                const wasDrag = window._touchDragData.started;
+                if (wasDrag) {
+                    const touch = e.changedTouches && e.changedTouches[0];
+                    if (touch) {
+                        window._touchPerformDrop(touch.clientX, touch.clientY);
+                    }
+                    // Evitar que se dispare el click tras el touchend
+                    window._touchDragData.suppressClickUntil = Date.now() + 450;
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                window._touchCleanup();
+            }, { passive: false });
+
+            // touchcancel: limpiar todo sin hacer drop
+            document.addEventListener('touchcancel', function() {
+                window._touchCleanup();
+            }, { passive: true });
+
+            // Captura (fase capture): suprime el click que algunos navegadores
+            // disparan tras un touchend, incluso con preventDefault().
+            document.addEventListener('click', function(e) {
+                if (Date.now() < window._touchDragData.suppressClickUntil) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    window._touchDragData.suppressClickUntil = 0;
+                }
+            }, true);
+        };
+
+        // Arrancar lo antes posible
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', window._initMobileTouchDrag);
+        } else {
+            window._initMobileTouchDrag();
+        }
+
         // Volume slider handler
         document.addEventListener('DOMContentLoaded', function() {
             const slider = document.getElementById('music-volume-slider');
