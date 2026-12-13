@@ -3599,6 +3599,392 @@
             .game-card-mini { width: 42px !important; height: 60px !important; }
         }
 
+        /* ============================================================
+           MÓVIL REDESIGN — RETRATO (Portrait, ≤768px)
+           Layout vertical en 6 filas con CSS Grid.
+           NO modifica NADA del CSS de escritorio: solo aplica dentro
+           de @media. Mantiene intacto el HTML y el JS (drag/touch).
+           ============================================================ */
+        @media (max-width: 768px) and (orientation: portrait) {
+            /* === Ocultar elementos decorativos que se solapan === */
+            .phase-ribbon, .table-message, .defense-phase-banner, .attack-arrow,
+            .player-name-tag, .rival-name-tag, .mat-label,
+            .op-field-lane, #op-field-zone, #player-field-zone {
+                display: none !important;
+            }
+
+            /* === Permitir scroll vertical en el tablero === */
+            #game-screen {
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                display: block !important;
+                height: 100% !important;
+            }
+
+            /* === Tablero: CSS Grid 6 columnas × 6 filas === */
+            .db-board {
+                display: grid !important;
+                grid-template-columns: 64px 56px 1fr 1fr 56px 56px !important;
+                grid-template-rows: 40px minmax(72px, auto) minmax(104px, auto) minmax(104px, auto) minmax(72px, auto) minmax(116px, auto) !important;
+                grid-template-areas:
+                    "phase phase hudtext hudtext energy energy"
+                    "opdrop opcombo opcombo opcombo opcombo oplives"
+                    "opdeck opcampo opbattle opbattle opleader opleader"
+                    "combat pleader pbattle pbattle pcampo pdeck"
+                    "plife pcombo pcombo pcombo pcombo pdrop"
+                    "penergy hand hand hand dock next" !important;
+                gap: 3px !important;
+                padding: 32px 4px 6px !important;
+                width: 100vw !important;
+                min-height: 100vh !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                position: relative !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+
+            /* === Disolver wrappers para que sus hijos sean items del grid ===
+               display:contents elimina la caja del wrapper pero MANTIENE el
+               elemento en el DOM, por lo que todo el JS (getElementById,
+               closest, classList, ondrop/ondragover vía bubbling) sigue funcionando. */
+            .hud-top, .op-battle-zone, .player-battle-zone {
+                display: contents !important;
+            }
+
+            /* === Reset de posicionamiento absoluto de escritorio === */
+            .hud, .energy-hud-wrap, .energy-hud, .life-hud, .playmat-zone,
+            .stack-zone, .drop-stack, .campo-area, .hand-fan, .game-control-dock,
+            .next-phase-tab, .combat-info-panel, .leader-lane, .mat-cards,
+            .phase-chip, .hud-text {
+                position: relative !important;
+                top: auto !important; left: auto !important;
+                right: auto !important; bottom: auto !important;
+                transform: none !important;
+                margin: 0 !important;
+            }
+
+            /* === Fila 1: Phase chip | Rival hand | Rival mana === */
+            .phase-chip { grid-area: phase; min-width: 0 !important; width: auto !important; height: 34px !important; font-size: 13px !important; padding: 0 10px !important; transform: skewX(-12deg) !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .hud-text { grid-area: hudtext; font-size: 12px !important; text-align: center !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .enemy-energy-wrap { grid-area: energy; display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 4px !important; }
+
+            /* === Fila 2: Rival discard | Combo rival | Rival lives === */
+            .op-drop-stack { grid-area: opdrop; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .op-combo-zone { grid-area: opcombo; width: auto !important; height: auto !important; min-height: 64px !important; }
+            .enemy-life { grid-area: oplives; display: flex !important; align-items: center !important; justify-content: center !important; }
+
+            /* === Fila 3: Rival deck | Campo rival | Battle rival | Leader rival === */
+            .op-deck-stack { grid-area: opdeck; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .op-campo-area { grid-area: opcampo; }
+            #op-battle-zone { grid-area: opbattle; }
+            #op-leader-zone { grid-area: opleader; display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; height: 100% !important; }
+
+            /* === Fila 4: Combat | Player leader | Battle player | Campo player | Player deck === */
+            .combat-info-panel { grid-area: combat; }
+            #player-leader-zone { grid-area: pleader; display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; height: 100% !important; }
+            #player-battle-zone { grid-area: pbattle; }
+            .player-campo-area { grid-area: pcampo; }
+            .player-deck-stack { grid-area: pdeck; display: flex !important; align-items: center !important; justify-content: center !important; }
+
+            /* === Fila 5: Player lives | Combo player | Player discard === */
+            .player-life { grid-area: plife; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .player-combo-zone { grid-area: pcombo; width: auto !important; height: auto !important; min-height: 64px !important; }
+            .player-drop-stack { grid-area: pdrop; display: flex !important; align-items: center !important; justify-content: center !important; }
+
+            /* === Fila 6: Player mana | Hand | End turn/Exit | Siguiente === */
+            .player-energy-wrap { grid-area: penergy; display: flex !important; align-items: center !important; justify-content: center !important; gap: 3px !important; flex-wrap: wrap !important; }
+            .hand-fan { grid-area: hand; min-width: 0 !important; max-width: 100% !important; }
+            .game-control-dock { grid-area: dock; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 4px !important; padding: 4px !important; }
+            .next-phase-tab { grid-area: next; width: auto !important; height: 56px !important; font-size: 12px !important; writing-mode: horizontal-tb !important; border-radius: 8px !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 4px !important; }
+
+            /* === Botón música: esquina superior izquierda, fijo, pequeño === */
+            #game-music-btn {
+                position: fixed !important;
+                top: 3px !important; left: 3px !important;
+                width: 26px !important; height: 26px !important;
+                font-size: 11px !important;
+                z-index: 200 !important;
+                padding: 0 !important;
+            }
+            /* El retrato del NPC tutorial sigue bottom-right (z-index 3700), sin conflicto */
+
+            /* === HUD compacto === */
+            .energy-hud { width: 88px !important; height: 32px !important; font-size: 17px !important; gap: 3px !important; clip-path: none !important; border-radius: 6px !important; position: relative !important; }
+            .energy-hud em { font-size: 8px !important; margin-left: 2px !important; }
+            .energy-hud b { font-size: 11px !important; }
+            .mana-view-btn { width: 22px !important; height: 22px !important; font-size: 10px !important; }
+            .life-hud { width: 48px !important; height: 48px !important; border-radius: 50% !important; }
+            .life-hud span { font-size: 20px !important; }
+            .life-hud em { font-size: 8px !important; }
+            .hand-count-pill { height: 16px !important; min-width: 18px !important; font-size: 10px !important; padding: 0 4px !important; margin-left: 3px !important; }
+
+            /* === Cartas táctiles (≥50px ancho) === */
+            .game-card-mini { width: 50px !important; height: 70px !important; }
+            #player-hand-zone .game-card-mini { width: 56px !important; height: 80px !important; margin: 0 2px !important; }
+            #op-leader-zone .game-card-mini, #player-leader-zone .game-card-mini { width: 48px !important; height: 68px !important; }
+            .mana-zone .game-card-mini, .mana-option .game-card-mini { width: 44px !important; height: 62px !important; }
+
+            /* === Pilas y stacks compactos === */
+            .stack-zone, .drop-stack { width: 50px !important; height: 70px !important; }
+            .card-pile { width: 46px !important; height: 64px !important; }
+            .stack-zone > span { font-size: 10px !important; padding: 1px 5px !important; right: -4px !important; top: -4px !important; }
+            .drop-stack span { font-size: 8px !important; bottom: -12px !important; }
+            .op-drop-stack span { top: -12px !important; bottom: auto !important; }
+
+            /* === Campo === */
+            .campo-area { width: 50px !important; height: 70px !important; }
+            .campo-area .campo-label { font-size: 7px !important; top: -10px !important; }
+            .campo-area .campo-empty { font-size: 8px !important; }
+
+            /* === Mat-cards compactos (muchas cartas) === */
+            .mat-cards { padding: 4px !important; gap: 4px !important; height: 100% !important; }
+            .mat-cards:has(> :nth-child(4)) { gap: 2px !important; padding: 3px !important; }
+            .mat-cards:has(> :nth-child(4)) .game-card-mini { width: 42px !important; height: 60px !important; }
+            .mat-cards:has(> :nth-child(6)) { gap: 1px !important; padding: 2px !important; }
+            .mat-cards:has(> :nth-child(6)) .game-card-mini { width: 36px !important; height: 52px !important; }
+            .game-card-mini.rested { margin: 0 8px !important; }
+
+            /* === Hand fan: scrollable horizontalmente === */
+            .hand-fan {
+                overflow-x: auto !important;
+                overflow-y: visible !important;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                padding: 4px !important;
+                height: 110px !important;
+                bottom: auto !important;
+                left: auto !important;
+            }
+            .hand-fan .game-card-mini {
+                transform: none !important;
+                margin: 0 2px !important;
+                flex: 0 0 auto !important;
+            }
+            .hand-fan::-webkit-scrollbar { height: 4px; }
+            .hand-fan::-webkit-scrollbar-thumb { background: rgba(255,215,0,.5); border-radius: 2px; }
+
+            /* === Combat info panel: pequeño, plegable === */
+            .combat-info-panel {
+                width: 100% !important;
+                max-width: 64px !important;
+                max-height: 100% !important;
+                font-size: 9px !important;
+                overflow: hidden !important;
+                z-index: 30 !important;
+            }
+            .combat-info-panel .combat-info-header { padding: 3px 4px !important; font-size: 8px !important; letter-spacing: 0 !important; flex-direction: column !important; gap: 2px !important; }
+            .combat-info-panel .combat-info-header > span:first-child { font-size: 14px !important; }
+            .combat-info-panel .combat-info-body { padding: 3px !important; }
+            .combat-info-panel .combat-info-content { font-size: 8px !important; }
+            .combat-info-panel .combat-info-row img { width: 16px !important; height: 22px !important; }
+            .combat-info-panel .combat-info-row .ci-power { font-size: 10px !important; }
+            .combat-info-panel .combat-info-row .ci-name { font-size: 8px !important; }
+            .combat-info-panel.collapsed .combat-info-body { display: none !important; }
+            .combat-info-panel.collapsed { max-width: 32px !important; }
+            .combat-info-panel.collapsed .combat-info-header { padding: 2px !important; }
+
+            /* === Control dock compacto === */
+            .game-control-dock { background: rgba(0,0,0,.55) !important; border-radius: 6px !important; border: 1px solid rgba(255,255,255,.2) !important; }
+            .game-control-dock span { font-size: 8px !important; line-height: 1.2 !important; text-align: center !important; }
+            .game-control-dock button { padding: 3px 5px !important; font-size: 9px !important; min-width: 40px !important; border-radius: 5px !important; }
+
+            /* === Propagación visual de touch-dragover al .mat-cards
+                  (porque .player-battle-zone tiene display:contents y no pinta) === */
+            .player-battle-zone.touch-dragover > .mat-cards,
+            .player-battle-zone.touch-dragover > .leader-lane {
+                outline: 3px solid #fff07c !important;
+                box-shadow: 0 0 22px rgba(255,240,124,0.7) !important;
+                background: rgba(255,240,124,0.18) !important;
+            }
+
+            /* === Botones activable/combar/despertar más pequeños === */
+            .activable-btn-overlay, .combar-btn-overlay { font-size: 8px !important; padding: 2px 5px !important; }
+            .awaken-btn { font-size: 8px !important; padding: 2px 5px !important; }
+
+            /* === Badges reposicionados para cartas pequeñas === */
+            .ability-badge { min-width: 12px !important; height: 12px !important; font-size: 7px !important; padding: 1px 2px !important; right: -4px !important; }
+            .badge-x2, .badge-x3 { top: 2px !important; }
+            .badge-skull { top: 14px !important; }
+            .badge-shield { top: 24px !important; }
+            .badge-knife { top: 34px !important; }
+            .badge-arana { top: 44px !important; }
+            .badge-something { top: 52px !important; }
+            .badge-toni { top: 60px !important; }
+            .badge-debajo { bottom: 2px !important; top: auto !important; }
+        }
+
+        /* ============================================================
+           MÓVIL REDESIGN — PAISAJE (Landscape, ≤900px)
+           Imita la estética del layout PC pero escalado. Usa posicionamiento
+           absoluto con valores menores. Mantiene TODO visible (sin display:none).
+           ============================================================ */
+        @media (max-width: 900px) and (orientation: landscape) {
+            /* === Ocultar elementos decorativos === */
+            .phase-ribbon, .table-message, .player-name-tag, .rival-name-tag, .mat-label,
+            .op-field-lane, #op-field-zone, #player-field-zone {
+                display: none !important;
+            }
+
+            /* === Scroll vertical si desborda === */
+            #game-screen {
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                display: block !important;
+                height: 100% !important;
+            }
+
+            /* === Tablero: posicionamiento absoluto estilo PC escalado === */
+            .db-board {
+                position: relative !important;
+                display: block !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                min-height: 100vh !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                grid-template-columns: none !important;
+                grid-template-rows: none !important;
+                grid-template-areas: none !important;
+                gap: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* === Deshacer display:contents del retrato === */
+            .hud-top { display: flex !important; }
+            .op-battle-zone, .player-battle-zone { display: block !important; }
+
+            /* === Forzar TODO visible (deshacer display:none de reglas viejas) === */
+            .enemy-energy-wrap, .enemy-life, .op-deck-stack, .op-drop-stack,
+            .player-energy-wrap, .player-life, .player-deck-stack, .player-drop-stack,
+            .op-campo-area, .player-campo-area, .combat-info-panel,
+            .op-combo-zone, .op-battle-zone, .player-battle-zone, .player-combo-zone,
+            .hand-fan, .game-control-dock, .next-phase-tab, .hud-top {
+                display: flex !important;
+                position: absolute !important;
+                transform: none !important;
+            }
+            .op-campo-area, .player-campo-area, .combat-info-panel { display: block !important; }
+
+            /* === HUD superior === */
+            .hud-top { top: 0 !important; left: 0 !important; right: 0 !important; height: 32px !important; padding: 0 50px 0 30px !important; gap: 6px !important; background: linear-gradient(180deg, rgba(0,0,0,0.6), transparent) !important; align-items: center !important; }
+            .phase-chip { position: relative !important; min-width: 100px !important; width: auto !important; height: 26px !important; font-size: 12px !important; padding: 0 8px !important; transform: skewX(-12deg) !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .hud-text { position: relative !important; font-size: 12px !important; flex: 1 !important; text-align: center !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+
+            /* === Botón Siguiente: derecha === */
+            .next-phase-tab { top: 2px !important; right: 4px !important; width: 40px !important; height: 28px !important; writing-mode: horizontal-tb !important; font-size: 10px !important; border-radius: 6px !important; align-items: center !important; justify-content: center !important; padding: 2px !important; display: flex !important; }
+
+            /* === Maná rival y jugador === */
+            .enemy-energy-wrap { top: 36px !important; right: 50px !important; align-items: center !important; gap: 3px !important; }
+            .player-energy-wrap { left: 6px !important; bottom: 60px !important; align-items: center !important; gap: 3px !important; }
+
+            /* === Vidas === */
+            .enemy-life { top: 60px !important; right: 6px !important; }
+            .player-life { left: 50px !important; bottom: 60px !important; }
+
+            /* === Descartes y mazos === */
+            .op-drop-stack { left: 6px !important; top: 70px !important; }
+            .op-deck-stack { left: 6px !important; top: 150px !important; }
+            .player-drop-stack { right: 6px !important; bottom: 6px !important; }
+            .player-deck-stack { right: 6px !important; bottom: 90px !important; }
+
+            /* === Zonas de batalla y combo (centro) === */
+            .op-combo-zone { left: 80px !important; top: 36px !important; width: calc(100vw - 160px) !important; height: 54px !important; }
+            .op-battle-zone { left: 80px !important; top: 96px !important; width: calc(100vw - 160px) !important; height: 96px !important; }
+            .player-battle-zone { left: 80px !important; bottom: 120px !important; top: auto !important; width: calc(100vw - 160px) !important; height: 96px !important; }
+            .player-combo-zone { left: 80px !important; bottom: 50px !important; top: auto !important; width: calc(100vw - 160px) !important; height: 54px !important; }
+
+            /* === Áreas de campo === */
+            .op-campo-area { left: 80px !important; top: 200px !important; }
+            .player-campo-area { right: 80px !important; bottom: 120px !important; left: auto !important; }
+
+            /* === Leader lanes (dentro de battle zones, absolutos) === */
+            .leader-lane { position: absolute !important; left: -56px !important; top: 4px !important; width: 52px !important; height: 76px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+            .player-battle-zone .leader-lane { left: auto !important; right: -56px !important; }
+
+            /* === Combat panel: izquierda medio === */
+            .combat-info-panel { left: 4px !important; top: 50% !important; transform: translateY(-50%) !important; width: 120px !important; max-height: 60vh !important; font-size: 10px !important; z-index: 60 !important; }
+            .combat-info-panel.collapsed { width: 28px !important; }
+            .combat-info-panel.collapsed .combat-info-body { display: none !important; }
+
+            /* === Hand fan: abajo centro, scrollable === */
+            .hand-fan { left: 50% !important; bottom: -8px !important; transform: translateX(-50%) !important; min-width: 0 !important; max-width: calc(100vw - 160px) !important; width: calc(100vw - 160px) !important; height: 88px !important; overflow-x: auto !important; overflow-y: visible !important; justify-content: flex-start !important; align-items: flex-end !important; padding: 4px !important; }
+            .hand-fan .game-card-mini { transform: none !important; margin: 0 2px !important; flex: 0 0 auto !important; }
+
+            /* === Control dock: abajo derecha === */
+            .game-control-dock { right: 6px !important; bottom: 4px !important; padding: 4px 6px !important; gap: 4px !important; flex-wrap: wrap !important; max-width: 130px !important; align-items: center !important; justify-content: center !important; }
+            .game-control-dock span { font-size: 9px !important; }
+            .game-control-dock button { padding: 4px 6px !important; font-size: 10px !important; min-width: 48px !important; border-radius: 5px !important; }
+
+            /* === Botón música === */
+            #game-music-btn { position: fixed !important; top: 3px !important; left: 3px !important; width: 24px !important; height: 24px !important; font-size: 10px !important; z-index: 200 !important; padding: 0 !important; }
+
+            /* === HUD compacto === */
+            .energy-hud { width: 84px !important; height: 28px !important; font-size: 15px !important; gap: 3px !important; clip-path: none !important; border-radius: 6px !important; position: relative !important; }
+            .energy-hud em { font-size: 8px !important; margin-left: 2px !important; }
+            .energy-hud b { font-size: 10px !important; }
+            .mana-view-btn { width: 22px !important; height: 22px !important; font-size: 10px !important; }
+            .life-hud { width: 42px !important; height: 42px !important; border-radius: 50% !important; }
+            .life-hud span { font-size: 18px !important; }
+            .life-hud em { font-size: 7px !important; }
+            .hand-count-pill { height: 14px !important; min-width: 16px !important; font-size: 9px !important; padding: 0 4px !important; margin-left: 3px !important; }
+
+            /* === Cartas === */
+            .game-card-mini { width: 44px !important; height: 62px !important; }
+            #player-hand-zone .game-card-mini { width: 48px !important; height: 68px !important; }
+            #op-leader-zone .game-card-mini, #player-leader-zone .game-card-mini { width: 46px !important; height: 64px !important; }
+            .mana-zone .game-card-mini, .mana-option .game-card-mini { width: 40px !important; height: 56px !important; }
+
+            /* === Pilas === */
+            .stack-zone, .drop-stack { width: 44px !important; height: 62px !important; }
+            .card-pile { width: 40px !important; height: 56px !important; }
+            .stack-zone > span { font-size: 9px !important; padding: 1px 4px !important; right: -4px !important; top: -4px !important; }
+            .drop-stack span { font-size: 8px !important; bottom: -10px !important; }
+            .op-drop-stack span { top: -10px !important; bottom: auto !important; }
+
+            /* === Campo === */
+            .campo-area { width: 44px !important; height: 62px !important; }
+            .campo-area .campo-label { font-size: 7px !important; top: -9px !important; }
+            .campo-area .campo-empty { font-size: 8px !important; }
+
+            /* === Mat-cards === */
+            .mat-cards { padding: 4px !important; gap: 4px !important; height: 100% !important; }
+            .mat-cards:has(> :nth-child(5)) { gap: 2px !important; }
+            .mat-cards:has(> :nth-child(5)) .game-card-mini { width: 38px !important; height: 54px !important; }
+            .game-card-mini.rested { margin: 0 8px !important; }
+
+            /* === Touch-dragover (la battle zone tiene caja en landscape) === */
+            .player-battle-zone.touch-dragover {
+                outline: 3px solid #fff07c !important;
+                box-shadow: 0 0 22px rgba(255,240,124,0.7) !important;
+                background: rgba(255,240,124,0.18) !important;
+            }
+
+            /* === Botones === */
+            .activable-btn-overlay, .combar-btn-overlay { font-size: 9px !important; padding: 2px 6px !important; }
+            .awaken-btn { font-size: 9px !important; padding: 2px 6px !important; }
+
+            /* === Badges === */
+            .ability-badge { min-width: 12px !important; height: 12px !important; font-size: 7px !important; padding: 1px 2px !important; right: -4px !important; }
+            .badge-x2, .badge-x3 { top: 2px !important; }
+            .badge-skull { top: 12px !important; }
+            .badge-shield { top: 22px !important; }
+            .badge-knife { top: 32px !important; }
+            .badge-arana { top: 42px !important; }
+            .badge-something { top: 50px !important; }
+            .badge-toni { top: 58px !important; }
+            .badge-debajo { bottom: 2px !important; top: auto !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -6167,15 +6553,10 @@
         await ambosDescartan('INFINITYCRAFT evo: descarta 1 carta de mano');
       }
       // 2. Destruir unidad del Área de Batalla
-      if (tieneAnillo) {
-        // Solo el rival destruye una unidad
-        await destruirUnidadPropia(rivalDe(quien), 'INFINITYCRAFT evo (con Anillo): el rival destruye una unidad de su Área de Batalla');
-      } else {
-        // El jugador local destruye una unidad de su Área de Batalla
-        await destruirUnidadPropia(quien, 'INFINITYCRAFT evo: elige una unidad de tu Área de Batalla para destruir');
-        // El rival destruye una unidad de su Área de Batalla
-        await destruirUnidadPropia(rivalDe(quien), 'INFINITYCRAFT evo: el rival destruye una unidad de su Área de Batalla');
-      }
+      // FIX: Anillo de Cobre SOLO protege la mano del descarte, NO las unidades.
+      // Ambos jugadores destruyen una unidad regardless del Anillo.
+      await destruirUnidadPropia(quien, 'INFINITYCRAFT evo: elige una unidad de tu Área de Batalla para destruir');
+      await destruirUnidadPropia(rivalDe(quien), 'INFINITYCRAFT evo: el rival destruye una unidad de su Área de Batalla');
       if (typeof renderizarPartida === 'function') renderizarPartida();
       syncOnline('infinitycraft-evo');
     },
