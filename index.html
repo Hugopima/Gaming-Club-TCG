@@ -3614,10 +3614,9 @@
             }
 
             /* === Permitir scroll vertical en el tablero === */
-            #game-screen {
+            #game-screen:not(.hidden) {
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
-                display: block !important;
                 height: 100% !important;
             }
 
@@ -3832,10 +3831,9 @@
             }
 
             /* === Scroll vertical si desborda === */
-            #game-screen {
+            #game-screen:not(.hidden) {
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
-                display: block !important;
                 height: 100% !important;
             }
 
@@ -21657,6 +21655,7 @@
     </script>
 </body>
 </html>
+
 
 
 
