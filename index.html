@@ -3185,11 +3185,13 @@
         @media (max-width: 768px) {
             /* ====== A) MENÚ PRINCIPAL: quepa todo en pantalla ====== */
             #main-menu {
-                padding: 38px 0 0 !important;
+                padding: 30px 0 0 !important;
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
                 -webkit-overflow-scrolling: touch;
                 justify-content: flex-start !important;
+                height: 100vh !important;
+                box-sizing: border-box !important;
             }
             .menu-header-banner {
                 padding: 5px 10px !important;
@@ -3269,7 +3271,8 @@
             }
 
             /* === Scroll vertical del tablero === */
-            #info-panel.open { transform: none !important; }
+            #info-panel { width: 0 !important; transition: none !important; }
+            #info-panel.open { width: 100% !important; transform: none !important; }
             #game-screen:not(.hidden) {
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
@@ -3439,22 +3442,22 @@
             .player-energy-wrap {
                 grid-column: 1 / 3; grid-row: 6;
                 display: flex !important; align-items: center !important; justify-content: center !important;
-                gap: 3px !important; flex-wrap: wrap !important;
+                gap: 2px !important; flex-wrap: nowrap !important;
+                max-height: 32px !important;
+                overflow: hidden !important;
             }
             .hand-fan {
                 grid-column: 3 / -1; grid-row: 6;
                 overflow-x: auto !important;
                 overflow-y: hidden !important;
-                min-height: 60px !important;
-                padding-bottom: 4px !important;
-                overflow-x: auto !important; overflow-y: visible !important;
                 -webkit-overflow-scrolling: touch;
                 display: flex !important;
                 flex-direction: row !important;
                 justify-content: flex-start !important;
                 align-items: center !important;
-                min-height: 70px !important;
-                padding: 4px !important;
+                min-height: 50px !important;
+                max-height: 60px !important;
+                padding: 2px !important;
                 min-width: 0 !important; max-width: 100% !important;
             }
             .hand-fan .game-card-mini {
@@ -3547,7 +3550,7 @@
             .life-hud { width: 40px !important; height: 40px !important; border-radius: 50% !important; }
             .life-hud span { font-size: 20px !important; }
             .life-hud em { font-size: 10px !important; }
-            .energy-hud { width: 80px !important; height: 36px !important; font-size: 20px !important; gap: 3px !important; clip-path: none !important; border-radius: 6px !important; position: relative !important; }
+            .energy-hud { width: 70px !important; height: 28px !important; font-size: 16px !important; gap: 2px !important; clip-path: none !important; border-radius: 4px !important; position: relative !important; overflow: hidden !important; }
             .energy-hud em { font-size: 10px !important; margin-left: 2px !important; }
             .energy-hud b { font-size: 12px !important; }
             .mana-view-btn { width: 24px !important; height: 24px !important; font-size: 11px !important; }
