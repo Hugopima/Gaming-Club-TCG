@@ -3279,7 +3279,7 @@
             .db-board {
                 display: grid !important;
                 grid-template-columns: repeat(6, 1fr) !important;
-                grid-template-rows: 30px 44px 70px 70px 44px 70px 32px !important;
+                grid-template-rows: 30px 44px 1fr 1fr 44px 1fr 32px !important;
                 width: 100vw !important;
                 height: 100vh !important;
                 max-width: 100vw !important;
@@ -3382,7 +3382,8 @@
                 align-items: center !important;
                 justify-content: center !important;
                 gap: 4px !important;
-                min-height: 80px !important;
+                min-height: 60px !important;
+                max-height: 90px !important;
                 border: 2px solid rgba(88,247,255,0.76) !important;
                 border-radius: 8px !important;
                 padding: 4px !important;
@@ -3395,8 +3396,7 @@
                 grid-column: 1; grid-row: 4;
                 overflow: hidden !important;
                 width: 100% !important; max-width: 50px !important;
-                max-height: 70px !important;
-                height: 70px !important;
+                max-height: 90px !important;
                 align-self: start !important;
                 font-size: 8px !important;
                 z-index: 30 !important;
@@ -3404,6 +3404,7 @@
             }
             .player-battle-zone {
                 grid-column: 2 / 5; grid-row: 4;
+                max-height: 90px !important;
                 display: flex !important;
                 flex-direction: row !important;
                 align-items: center !important;
@@ -3444,7 +3445,6 @@
                 overflow-x: auto !important;
                 overflow-y: hidden !important;
                 min-height: 60px !important;
-                max-height: 70px !important;
                 padding-bottom: 4px !important;
                 overflow-x: auto !important; overflow-y: visible !important;
                 -webkit-overflow-scrolling: touch;
@@ -10397,7 +10397,7 @@
         }
 
         function irAColeccion() {
-            transicionarPantalla('main-menu', 'collection-wrapper');
+            transicionarPantalla('main-menu', 'collection-wrapper'); document.getElementById('info-panel').classList.remove('open');
             // BUG FIX: al entrar a la colección, resetear filtros y scroll arriba.
             // Antes el scroll se mantenía donde se dejó la última vez.
             resetFiltros('collection');
