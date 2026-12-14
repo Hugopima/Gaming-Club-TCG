@@ -1209,11 +1209,10 @@
             0%, 100% { box-shadow: inset 0 0 30px rgba(94,231,255,0.3), 0 0 25px rgba(94,231,255,0.5); }
             50% { box-shadow: inset 0 0 40px rgba(94,231,255,0.5), 0 0 40px rgba(94,231,255,0.8); }
         }
-        /* BUG FIX: área de combo más grande y con feedback visual al arrastrar.
-           Se aumenta el padding interno y se añade un glow dorado cuando se arrastra
-           una carta por encima, para indicar que es una zona de drop válida. */
+        /* Combo zone: padding reducido para que NO sea más grande que la del rival.
+           El dragover glow se mantiene para feedback visual. */
         .player-combo-zone {
-            padding: 14px 8px;
+            padding: 4px 8px;
             border: 2px dashed rgba(255,215,0,0.35);
             transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
         }
@@ -1222,6 +1221,29 @@
             border-style: solid !important;
             background: linear-gradient(180deg, rgba(255,240,124,0.18), rgba(255,200,40,0.08)) !important;
             box-shadow: inset 0 0 35px rgba(255,240,124,0.35), 0 0 30px rgba(255,215,0,0.55) !important;
+        }
+        /* === Drag-over feedback para battle area, maná y campo (PC) ===
+           Mismo glow dorado que el combo area al arrastrar una carta
+           por encima, para indicar que es una zona de drop válida. */
+        .player-battle-zone, .energy-hud.player-energy, .player-campo-area {
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+        .player-battle-zone.zone-dragover {
+            border-color: #fff07c !important;
+            border-style: solid !important;
+            background: linear-gradient(180deg, rgba(255,240,124,0.18), rgba(255,200,40,0.08)) !important;
+            box-shadow: inset 0 0 35px rgba(255,240,124,0.35), 0 0 30px rgba(255,215,0,0.55) !important;
+        }
+        .energy-hud.player-energy.zone-dragover {
+            border-color: #fff07c !important;
+            background: linear-gradient(180deg, rgba(255,240,124,0.25), rgba(255,200,40,0.12)) !important;
+            box-shadow: inset 0 0 25px rgba(255,240,124,0.4), 0 0 25px rgba(255,215,0,0.6) !important;
+        }
+        .player-campo-area.zone-dragover {
+            border-color: #fff07c !important;
+            border-style: solid !important;
+            background: linear-gradient(180deg, rgba(255,240,124,0.18), rgba(255,200,40,0.08)) !important;
+            box-shadow: inset 0 0 25px rgba(255,240,124,0.35), 0 0 25px rgba(255,215,0,0.5) !important;
         }
         .energy-hud {
             position: absolute; z-index: 12; width: 255px; height: 86px; display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -1294,8 +1316,15 @@
         .op-battle-zone .mat-cards:has(> :nth-child(8)) .game-card-mini.rested { margin: 0 18px; }
         .op-combo-zone { left: 430px; top: 102px; width: 730px; height: 112px; transform: rotate(180deg); }
         .op-battle-zone { left: 520px; top: 238px; width: 720px; height: 150px; transform: rotate(180deg); }
-        .player-battle-zone { left: 520px; top: 420px; width: 720px; height: 160px; }
-        .player-combo-zone { left: 410px; top: 585px; width: 770px; height: 156px; }
+        .player-battle-zone { left: 520px; top: 420px; width: 720px; height: 160px; z-index: 6; }
+        /* z-index:6 en player-battle-zone para que las cartas que se envuelven
+           a una segunda fila (y sus botones de habilidad) queden POR ENCIMA
+           del player-combo-zone (z-index:4). Antes el combo los solapaba. */
+        /* Combo zone del jugador: mismo tamaño que la del rival.
+           Antes era width:770 height:156 (demasiado grande).
+           Ahora width:730 height:112 = idéntico a op-combo-zone.
+           Top ajustado para dejar el mismo gap (24px) que el rival. */
+        .player-combo-zone { left: 430px; top: 604px; width: 730px; height: 112px; }
         .leader-lane { position: absolute; left: -142px; top: 14px; width: 118px; height: 132px; z-index: 5; display: flex; align-items: center; justify-content: center; overflow: visible; }
         /* ÁREA DEDICADA PARA LA CARTA DE CAMPO — separada del área de batalla.
            Posicionada a la derecha del playmat-zone, con su propio borde y etiqueta.
@@ -1377,9 +1406,9 @@
         @keyframes lifeLossFloat { 0%{transform:translateY(0) scale(.4);opacity:0} 20%{transform:translateY(-10px) scale(1.2);opacity:1} 100%{transform:translateY(-140px) scale(1);opacity:0} }
 
         /* --- Botón activable sobre carta --- */
-        .activable-btn-overlay { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); z-index: 55; white-space: nowrap; border: 2px solid #fff07c; border-radius: 999px; background: rgba(255,80,24,.94); color: white; font-weight: 900; padding: 5px 10px; font-size: 11px; cursor: pointer; box-shadow: 0 0 14px rgba(255,80,24,.7); text-shadow: 0 1px 2px #000; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+        .activable-btn-overlay { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); z-index: 100; white-space: nowrap; border: 2px solid #fff07c; border-radius: 999px; background: rgba(255,80,24,.94); color: white; font-weight: 900; padding: 5px 10px; font-size: 11px; cursor: pointer; box-shadow: 0 0 14px rgba(255,80,24,.7); text-shadow: 0 1px 2px #000; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
         .activable-btn-overlay:hover { background: rgba(255,140,40,1); transform: translateX(-50%) scale(1.06); }
-        .combar-btn-overlay { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); z-index: 55; white-space: nowrap; border: 2px solid #5ee7ff; border-radius: 999px; background: rgba(10,90,125,.94); color: white; font-weight: 900; padding: 5px 12px; font-size: 12px; cursor: pointer; box-shadow: 0 0 14px rgba(94,231,255,.7); text-shadow: 0 1px 2px #000; }
+        .combar-btn-overlay { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); z-index: 100; white-space: nowrap; border: 2px solid #5ee7ff; border-radius: 999px; background: rgba(10,90,125,.94); color: white; font-weight: 900; padding: 5px 12px; font-size: 12px; cursor: pointer; box-shadow: 0 0 14px rgba(94,231,255,.7); text-shadow: 0 1px 2px #000; }
         .combar-btn-overlay:hover { background: rgba(20,140,180,1); transform: translateX(-50%) scale(1.08); }
         .activable-wrap { position: relative; }
 
@@ -1764,8 +1793,11 @@
             .grid-cartas { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
             .card { height: 160px; }
 
-            /* Panel de detalle (en móvil sale como overlay completo) */
-            #info-panel { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100% !important; height: 100%; z-index: 500; }
+            /* Panel de detalle: en móvil sale como overlay completo SOLO al abrir.
+               Antes width:100% !important lo mostraba SIEMPRE (incluso sin .open),
+               causando que apareciera un panel en negro al entrar a la colección.
+               Ahora width:0 por defecto, width:100% solo con .open. */
+            #info-panel { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 0 !important; height: 100%; z-index: 500; transition: width 0.3s ease; }
             #info-panel.open { width: 100% !important; }
             .panel-content { padding: 16px; min-width: unset; overflow-y: auto; }
             .panel-img-slot { width: 220px; height: 308px; margin: 0 auto 16px; }
@@ -3399,14 +3431,15 @@
         }
 
         /* ============================================================
-           MÓVIL Y TABLET UNIFICADO — DEFINITIVE v2
-           Convierte .db-board a CSS Grid: 6 columnas × 7 filas.
+           MÓVIL Y TABLET UNIFICADO — DEFINITIVE v3
+           Convierte .db-board a CSS Grid: 6 columnas × 6 filas.
            Resetea TODOS los position:absolute del escritorio.
-           Cubre tablets (769-1366px con táctil) y teléfonos (≤768).
-           Usa pointer:coarse para detectar táctil sin afectar a PC
-           con ratón. SIN display:contents. NO toca CSS de escritorio.
+           Cubre tablets (769-1366px táctil SIN hover) y teléfonos (≤768).
+           Usa pointer:coarse AND hover:none para detectar tablets/móviles
+           reales sin afectar a PCs táctiles (que tienen trackpad=hover).
+           SIN display:contents. NO toca CSS de escritorio.
            ============================================================ */
-        @media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
+        @media (max-width: 1024px), (pointer: coarse) and (hover: none) and (max-width: 1366px) {
             /* === Ocultar elementos decorativos (no afectan al juego) === */
             .phase-ribbon, .table-message, .defense-phase-banner, .attack-arrow,
             .player-name-tag, .rival-name-tag,
@@ -4582,7 +4615,7 @@
                 <button class="mana-view-btn" title="Ver maná rival" onclick="abrirMana('rival')">👁</button>
             </div>
             <div class="energy-hud-wrap player-energy-wrap">
-                <section class="energy-hud player-energy" ondragover="permitirDrop(event)" ondrop="soltarEnMana(event)"><em>MANÁ</em><span id="player-energy-active">0</span><b>/</b><span id="player-energy-total">0</span></section>
+                <section class="energy-hud player-energy" ondragover="permitirDrop(event)" ondragleave="zoneDragLeave(event)" ondrop="soltarEnMana(event)"><em>MANÁ</em><span id="player-energy-active">0</span><b>/</b><span id="player-energy-total">0</span></section>
                 <button class="mana-view-btn" title="Ver tu maná" onclick="abrirMana('jugador')">👁</button>
             </div>
             <section class="life-hud enemy-life"><span id="op-life-count">8</span><em>VIDAS</em></section>
@@ -4595,11 +4628,11 @@
 
             <section class="playmat-zone op-combo-zone"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="op-combo-zone"></div></section>
             <section class="playmat-zone op-battle-zone"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="op-leader-zone"></div><div class="field-lane op-field-lane" id="op-field-zone" style="display:none"></div><div class="mat-cards" id="op-battle-zone"></div></section>
-            <section class="playmat-zone player-battle-zone" ondragover="permitirDrop(event)" ondrop="soltarEnBatalla(event)"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="player-leader-zone"></div><div class="field-lane" id="player-field-zone" style="display:none"></div><div class="mat-cards" id="player-battle-zone"></div></section>
+            <section class="playmat-zone player-battle-zone" ondragover="permitirDrop(event)" ondragleave="zoneDragLeave(event)" ondrop="soltarEnBatalla(event)"><div class="mat-label">BATTLE AREA</div><div class="leader-lane" id="player-leader-zone"></div><div class="field-lane" id="player-field-zone" style="display:none"></div><div class="mat-cards" id="player-battle-zone"></div></section>
 
             <!-- Áreas dedicadas para la carta de Campo (separadas del área de batalla) -->
             <section class="campo-area op-campo-area" id="op-campo-area"><span class="campo-label">CAMPO</span><div class="campo-empty" id="op-campo-empty">Sin campo</div></section>
-            <section class="campo-area player-campo-area" id="player-campo-area" ondragover="permitirDrop(event)" ondrop="soltarEnCampo(event)" title="Arrastra aquí Omori/Kel/Aubrey/Hero si tienes RELEASE ENERGY en juego"><span class="campo-label">CAMPO</span><div class="campo-empty" id="player-campo-empty">Sin campo</div></section>
+            <section class="campo-area player-campo-area" id="player-campo-area" ondragover="permitirDrop(event)" ondragleave="zoneDragLeave(event)" ondrop="soltarEnCampo(event)" title="Arrastra aquí Omori/Kel/Aubrey/Hero si tienes RELEASE ENERGY en juego"><span class="campo-label">CAMPO</span><div class="campo-empty" id="player-campo-empty">Sin campo</div></section>
             <section class="playmat-zone player-combo-zone" ondragover="permitirDropCombo(event)" ondragenter="comboDragEnter(event)" ondragleave="comboDragLeave(event)" ondrop="soltarEnCombo(event)"><div class="mat-label">COMBO AREA</div><div class="mat-cards" id="player-combo-zone"></div></section>
 
             <section class="hand-fan" id="player-hand-zone"></section>
@@ -17853,7 +17886,26 @@
             setTimeout(() => fly.remove(), 650);
         }
 
-        function permitirDrop(event) { event.preventDefault(); }
+        function permitirDrop(event) {
+            event.preventDefault();
+            // Feedback visual: añadir clase zone-dragover a la zona de drop
+            var zone = event.currentTarget;
+            if (zone && !zone.classList.contains('zone-dragover')) {
+                zone.classList.add('zone-dragover');
+            }
+        }
+        // Quitar el glow cuando el drag sale de la zona
+        function zoneDragLeave(event) {
+            var zone = event.currentTarget;
+            if (!zone) return;
+            var related = event.relatedTarget;
+            if (related && zone.contains(related)) return;
+            zone.classList.remove('zone-dragover');
+        }
+        // Limpiar todas las clases zone-dragover al terminar el drag
+        document.addEventListener('dragend', function() {
+            document.querySelectorAll('.zone-dragover').forEach(function(el) { el.classList.remove('zone-dragover'); });
+        });
         // BUG FIX: área de combo más permisiva. Ampliamos la zona efectiva de drop usando
         // un bounding box ampliado (padding virtual) para que arrastrar cartas al combo sea
         // más fácil. También añadimos feedback visual (clase drag-over) al arrastrar cerca.
@@ -20186,7 +20238,11 @@
             const c = datosCartas[i];
             c.esEvo = false;
             actualizarPanel(c);
-            document.getElementById('info-panel').classList.add('open');
+            // Limpiar inline width que irAColeccion() pone a '0' — sin esto,
+            // el style="width:0" inline bloquea el CSS #info-panel.open { width:550px }
+            var ip = document.getElementById('info-panel');
+            if (ip) ip.style.width = '';
+            ip.classList.add('open');
         }
 
         function actualizarPanel(c) {
