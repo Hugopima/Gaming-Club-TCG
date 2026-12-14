@@ -3431,15 +3431,14 @@
         }
 
         /* ============================================================
-           MÓVIL Y TABLET UNIFICADO — DEFINITIVE v3
+           MÓVIL Y TABLET UNIFICADO — DEFINITIVE v4
            Convierte .db-board a CSS Grid: 6 columnas × 6 filas.
            Resetea TODOS los position:absolute del escritorio.
-           Cubre tablets (769-1366px táctil SIN hover) y teléfonos (≤768).
-           Usa pointer:coarse AND hover:none para detectar tablets/móviles
-           reales sin afectar a PCs táctiles (que tienen trackpad=hover).
-           SIN display:contents. NO toca CSS de escritorio.
+           Solo max-width:1024px (original) — SIN pointer:coarse ni
+           hover:none, porque esos detectaban PCs táctiles como móviles
+           y hacían los badges/puntitos pequeñitos en PC.
            ============================================================ */
-        @media (max-width: 1024px), (pointer: coarse) and (hover: none) and (max-width: 1366px) {
+        @media (max-width: 1024px) {
             /* === Ocultar elementos decorativos (no afectan al juego) === */
             .phase-ribbon, .table-message, .defense-phase-banner, .attack-arrow,
             .player-name-tag, .rival-name-tag,
@@ -7738,7 +7737,7 @@
       if (perdedor) {
         const opts = opcionesUnidades(perdedor).map(o => ({ ...o, cardId: zonaJugador(perdedor).batalla[o.value]?.id }));
         if (opts.length) {
-          const idx = await elegirConModal('Hasnan (Brawl Stars): el perdedor (' + (perdedor === 'jugador' ? 'tú' : 'rival') + ') destruye una de sus unidades', opts.concat([{ label: 'No destruir', value: -1 }]));
+          const idx = await elegirConModal('Hasnan (Brawl Stars): el perdedor (' + (perdedor === 'jugador' ? 'tú' : 'rival') + ') destruye una de sus unidades', opts, { noCancelable: true });
           if (idx != null && idx >= 0) {
             const u = zonaJugador(perdedor).batalla[idx];
             const cardId = u?.id;
