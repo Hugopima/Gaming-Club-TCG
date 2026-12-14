@@ -3256,13 +3256,99 @@
         }
 
         /* ============================================================
-           MÓVIL Y TABLET UNIFICADO (≤1024px) — DEFINITIVE v1
+           MÓVIL EN HORIZONTAL (landscape, poca altura) — MENÚ PRINCIPAL
+           En móvil horizontal (ej: iPhone 844×390) el menú principal
+           no cabe con el layout por defecto (3 columnas × 2 filas de
+           145px = 290px + cabecera 65px + barra 60px > 390px).
+           Esta regla compacta TODO para que quepa entero en pantalla
+           sin scroll. Solo activa en orientación landscape con altura
+           reducida — NO afecta a PC ni a tablet en vertical.
+           ============================================================ */
+        @media (max-height: 500px) and (orientation: landscape) {
+            #main-menu {
+                padding: 8px 0 0 !important;
+                overflow: hidden !important;
+                justify-content: flex-start !important;
+                height: 100dvh !important;
+                box-sizing: border-box !important;
+                gap: 0 !important;
+            }
+            /* Cabecera minimal */
+            .menu-header-banner {
+                padding: 3px 12px !important;
+                margin-bottom: 4px !important;
+                clip-path: none !important;
+                border-top-width: 2px !important;
+                border-bottom-width: 2px !important;
+                gap: 8px !important;
+            }
+            .menu-header-title { font-size: 14px !important; letter-spacing: 1px !important; }
+            .menu-header-logo { width: 22px !important; height: 22px !important; }
+
+            /* Rejilla de tarjetas: 3 columnas × 2 filas compactas */
+            .menu-card-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                grid-auto-rows: 72px !important;
+                gap: 6px !important;
+                padding: 0 10px !important;
+                margin-top: 4px !important;
+                margin-bottom: 4px !important;
+                perspective: none !important;
+                flex: 1 !important;
+            }
+            .menu-card { border-width: 2px !important; border-radius: 10px !important; }
+            .menu-card-icon { font-size: 22px !important; }
+            .menu-card-title { font-size: 12px !important; letter-spacing: 0.5px !important; }
+            .menu-card-sub { font-size: 7px !important; }
+            .menu-card-label { padding: 3px 6px 5px !important; }
+
+            /* Barra inferior: una sola fila horizontal compacta */
+            .menu-bottom-bar {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 6px !important;
+                padding: 4px 10px !important;
+                flex-wrap: nowrap !important;
+                flex-shrink: 0 !important;
+            }
+            .mbb-left, .mbb-center, .mbb-right {
+                width: auto !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                flex-wrap: nowrap !important;
+            }
+            .mbb-desc { display: none !important; }
+            .mbb-util-btn { padding: 3px 6px !important; min-width: 40px !important; }
+            .mbb-util-icon { font-size: 14px !important; }
+            .mbb-util-label { font-size: 6px !important; }
+            #main-menu #player-name-input { width: 90px !important; font-size: 10px !important; padding: 3px 6px !important; }
+
+            /* Ocultar logos decorativos y partículas para ganar espacio */
+            .menu-bg-logo-left, .menu-bg-logo-right { display: none !important; }
+            .menu-particles { display: none !important; }
+
+            /* Evento y currency: más compactos en landscape */
+            .event-notification { right: 130px !important; top: 6px !important; padding: 3px 6px !important; }
+            .event-title { font-size: 9px !important; }
+            .event-sub { font-size: 8px !important; }
+            .event-badge { width: 20px !important; height: 20px !important; font-size: 14px !important; }
+            .currency-bar { top: 6px !important; right: 8px !important; gap: 6px !important; }
+            .currency-pill { padding: 3px 10px 3px 6px !important; font-size: 11px !important; }
+            .currency-pill img { width: 16px !important; height: 16px !important; }
+            .discord-login-btn { top: 6px !important; left: 8px !important; padding: 4px 10px !important; font-size: 11px !important; }
+            .discord-login-btn img { width: 16px !important; height: 16px !important; }
+        }
+
+        /* ============================================================
+           MÓVIL Y TABLET UNIFICADO — DEFINITIVE v2
            Convierte .db-board a CSS Grid: 6 columnas × 7 filas.
            Resetea TODOS los position:absolute del escritorio.
-           Cubre tablets (769-1024) y teléfonos (≤768) en una sola
-           regla. SIN display:contents. NO toca CSS de escritorio.
+           Cubre tablets (769-1366px con táctil) y teléfonos (≤768).
+           Usa pointer:coarse para detectar táctil sin afectar a PC
+           con ratón. SIN display:contents. NO toca CSS de escritorio.
            ============================================================ */
-        @media (max-width: 1024px) {
+        @media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
             /* === Ocultar elementos decorativos (no afectan al juego) === */
             .phase-ribbon, .table-message, .defense-phase-banner, .attack-arrow,
             .player-name-tag, .rival-name-tag,
@@ -3279,18 +3365,25 @@
                 height: 100% !important;
             }
 
-            /* === A) Tablero: CSS Grid 6 columnas × 7 filas === */
+            /* === A) Tablero: CSS Grid 6 columnas × 6 filas ===
+                  Filas con 1fr para zonas de batalla (absorben espacio),
+                  auto para mano/maná (se ajustan al contenido).
+                  La barra de control es position:fixed (siempre visible).
+                  100dvh = dynamic viewport height (evita problemas con
+                  barras de URL en móviles). padding-bottom reserva
+                  espacio para la barra fija. */
             .db-board {
                 display: grid !important;
                 grid-template-columns: repeat(6, 1fr) !important;
-                grid-template-rows: 28px 42px auto auto 42px auto 30px !important;
+                grid-template-rows: 30px 38px minmax(48px, 1fr) minmax(48px, 1fr) 38px auto !important;
                 width: 100vw !important;
                 height: 100vh !important;
+                height: 100dvh !important;
                 max-width: 100vw !important;
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
-                padding: 4px !important;
-                gap: 1px !important;
+                padding: 4px 4px 40px 4px !important;
+                gap: 2px !important;
                 position: relative !important;
                 margin: 0 !important;
                 border: none !important;
@@ -3438,13 +3531,16 @@
                 display: flex !important; align-items: center !important; justify-content: center !important;
             }
 
-            /* Row 6: Player mana | hand */
+            /* Row 6: Player mana | hand
+                  El maná se reduce para que su hitbox de drag sea más
+                  pequeña y NO empuje la barra de control fuera de pantalla. */
             .player-energy-wrap {
                 grid-column: 1 / 3; grid-row: 6;
                 display: flex !important; align-items: center !important; justify-content: center !important;
                 gap: 2px !important; flex-wrap: nowrap !important;
-                max-height: 32px !important;
+                max-height: 28px !important;
                 overflow: hidden !important;
+                align-self: center !important;
             }
             .hand-fan {
                 grid-column: 3 / -1; grid-row: 6;
@@ -3456,7 +3552,7 @@
                 justify-content: flex-start !important;
                 align-items: center !important;
                 min-height: 50px !important;
-                max-height: 60px !important;
+                max-height: 64px !important;
                 padding: 2px !important;
                 min-width: 0 !important; max-width: 100% !important;
             }
@@ -3467,22 +3563,25 @@
             .hand-fan::-webkit-scrollbar { height: 4px; }
             .hand-fan::-webkit-scrollbar-thumb { background: rgba(255,215,0,.5); border-radius: 2px; }
 
-            /* Row 7 (bottom bar): Combat | Siguiente | Turn/Exit */
+            /* Row 7 (bottom bar): SIEMPRE visible, fija al fondo de pantalla.
+                  position:fixed garantiza que la barra de "fin de turno / salir"
+                  nunca quede oculta debajo de las cartas de mano. */
             .game-control-dock {
                 grid-column: 1 / -1; grid-row: 7;
-                align-self: end !important;
-                position: sticky !important;
+                position: fixed !important;
                 bottom: 0 !important;
-                z-index: 20 !important;
+                left: 0 !important;
+                right: 0 !important;
+                z-index: 50 !important;
                 display: flex !important;
                 flex-direction: row !important;
                 justify-content: space-around !important;
                 align-items: center !important;
                 padding: 4px !important;
                 gap: 6px !important;
-                background: rgba(0,0,0,.55) !important;
-                border-radius: 6px !important;
-                border: 1px solid rgba(255,255,255,.2) !important;
+                background: rgba(0,0,0,.85) !important;
+                border-radius: 0 !important;
+                border-top: 1px solid rgba(255,255,255,.2) !important;
             }
             .game-control-dock span { font-size: 9px !important; line-height: 1.2 !important; text-align: center !important; }
             .game-control-dock button { padding: 4px 6px !important; font-size: 10px !important; min-width: 48px !important; border-radius: 5px !important; }
@@ -3550,10 +3649,11 @@
             .life-hud { width: 40px !important; height: 40px !important; border-radius: 50% !important; }
             .life-hud span { font-size: 20px !important; }
             .life-hud em { font-size: 10px !important; }
-            .energy-hud { width: 70px !important; height: 28px !important; font-size: 16px !important; gap: 2px !important; clip-path: none !important; border-radius: 4px !important; position: relative !important; overflow: hidden !important; }
-            .energy-hud em { font-size: 10px !important; margin-left: 2px !important; }
-            .energy-hud b { font-size: 12px !important; }
-            .mana-view-btn { width: 24px !important; height: 24px !important; font-size: 11px !important; }
+            /* Energy-hud más pequeño para reducir la hitbox de drag del maná */
+            .energy-hud { width: 58px !important; height: 24px !important; font-size: 14px !important; gap: 1px !important; clip-path: none !important; border-radius: 4px !important; position: relative !important; overflow: hidden !important; }
+            .energy-hud em { font-size: 8px !important; margin-left: 1px !important; }
+            .energy-hud b { font-size: 10px !important; }
+            .mana-view-btn { width: 22px !important; height: 22px !important; font-size: 10px !important; }
             .hand-count-pill { height: 14px !important; min-width: 16px !important; font-size: 9px !important; padding: 0 4px !important; margin-left: 3px !important; }
 
             /* === H) Stacks (deck/discard) === */
