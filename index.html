@@ -3737,6 +3737,15 @@
             .mana-zone .game-card-mini, .mana-option .game-card-mini { width: 36px !important; height: 50px !important; }
             .game-card-mini.rested { margin: 0 6px !important; }
 
+            /* === E2) Badges y mana-dots más pequeños SOLO EN MÓVIL/TABLET ===
+                  En PC los badges son 18px font, 28px size (copiados del original).
+                  En móvil las cartas son 44px wide (vs 96px en PC), así que los
+                  badges se escalan proporcionalmente para que no ocupen toda la carta. */
+            .card-cost-badge { top: -4px !important; min-width: 16px !important; height: 16px !important; border-radius: 4px !important; font-size: 10px !important; }
+            .card-power-badge { right: -2px !important; bottom: -4px !important; padding: 2px 4px !important; border-radius: 4px !important; font-size: 10px !important; }
+            .mana-dots { top: -6px !important; left: 16px !important; gap: 1px !important; }
+            .mana-dot { width: 6px !important; height: 6px !important; }
+
             /* === F) Combo zones === */
             .op-combo-zone, .player-combo-zone {
                 min-height: 56px !important;
@@ -3886,6 +3895,10 @@
             .card-pile { width: 32px !important; height: 46px !important; }
             .leader-lane { width: 36px !important; height: 50px !important; }
             .field-lane { width: 32px !important; height: 46px !important; }
+            /* Badges aún más pequeños en pantallas muy pequeñas */
+            .card-cost-badge { min-width: 14px !important; height: 14px !important; font-size: 9px !important; }
+            .card-power-badge { padding: 1px 3px !important; font-size: 9px !important; }
+            .mana-dot { width: 5px !important; height: 5px !important; }
         }
 
     </style>
