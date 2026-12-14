@@ -3351,6 +3351,51 @@
             .currency-pill img { width: 14px !important; height: 14px !important; }
             .discord-login-btn { top: 4px !important; left: 6px !important; padding: 3px 8px !important; font-size: 10px !important; }
             .discord-login-btn img { width: 14px !important; height: 14px !important; }
+
+            /* ===== DECK BUILDER: cabecera compacta horizontal =====
+               En móvil horizontal, la cabecera del editor de mazos
+               (nombre, contador, banquillo, guardar, volver) ocupaba
+               media pantalla porque apilaba todo en vertical.
+               Ahora es una sola fila horizontal, compacta y pegada arriba. */
+            .deck-header {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                padding: 3px 8px !important;
+                min-height: 38px !important;
+                height: 38px !important;
+                gap: 4px !important;
+                overflow: hidden !important;
+            }
+            .deck-header-left, .deck-header-right {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 4px !important;
+                justify-content: center !important;
+            }
+            #deck-name {
+                min-width: 80px !important;
+                max-width: 130px !important;
+                width: auto !important;
+                padding: 3px 8px !important;
+                font-size: 11px !important;
+            }
+            .deck-status {
+                padding: 2px 8px !important;
+                font-size: 9px !important;
+                letter-spacing: 0.5px !important;
+                white-space: nowrap !important;
+            }
+            .deck-header .plate-btn {
+                min-width: auto !important;
+                padding: 3px 8px !important;
+                font-size: 10px !important;
+                border-radius: 6px !important;
+            }
+            .deck-header .plate-btn span { font-size: 10px !important; }
+            .deck-builder-main { padding: 8px 12px 60px !important; }
         }
 
         /* ============================================================
@@ -3369,9 +3414,12 @@
                 display: none !important;
             }
 
-            /* === Scroll vertical del tablero === */
-            #info-panel { width: 0 !important; transition: none !important; }
-            #info-panel.open { width: 100% !important; transform: none !important; }
+            /* === Scroll vertical del tablero ===
+               NOTA: NO se override el #info-panel aqui. El media query
+               combinado (pointer:coarse) tambien afecta a laptops tactiles,
+               donde el panel de info debe seguir como sidebar (550px),
+               no como overlay full-screen. El comportamiento mobile del
+               panel se maneja en @media(max-width:768px) mas arriba. */
             #game-screen:not(.hidden) {
                 overflow-y: auto !important;
                 overflow-x: hidden !important;
