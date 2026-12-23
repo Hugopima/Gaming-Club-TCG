@@ -318,6 +318,13 @@ app.post('/api/cargar-inventario', async (req, res) => {
 
 const colaEspera = [];          // Jugadores buscando partida aleatoria
 const salasPrivadas = new Map(); // codigo -> { host, invitado, roomId }
+const solicitudesPendientes = new Map(); // discordId -> [{ de: {id, username}, ts }]
+const solicitudesEnviadas = new Map();   // discordId -> Set<discordId>
+const retosPendientes = new Map();       // discordId receptor -> { hostId, modo: 'normal'|'mega' }
+const intercambiosPendientes = new Map();// "idA|idB" -> { idA, idB, cartaA, cartaB, verificados: {idA:false,idB:false}, timeout }
+function getSocketsDe(discordId) {
+    return usuariosConectados.get(discordId) || new Set();
+}
 const partidasActivas = new Map(); // roomId -> { jugador1, jugador2 }
 
 // === SISTEMA DE AMIGOS Y PERFIL ===
@@ -445,6 +452,8 @@ io.on('connection', (socket) => {
     socket.on('registrar-usuario', (data) => {
         if (data && data.discord_id) {
             socket.discordId = data.discord_id;
+            socket.dataDiscordId = data.discord_id;       // usado por solicitudes/retos/intercambio
+            socket.dataInfoUsuario = { id: data.discord_id, username: data.username || '' };
             registrarUsuarioConectado(data.discord_id, socket);
             console.log(`👤 ${socket.id} registrado como ${data.discord_id}`);
         }
@@ -598,6 +607,211 @@ io.on('connection', (socket) => {
         const roomId = socket.dataRoomId;
         if (!roomId) return;
         socket.to(roomId).emit('accion-rival', data);
+    });
+
+    // ===== MODO MEGAELECCIÓN: relay de las acciones del draft =====
+    // (elección de líderes y paquetes antes de empezar la partida)
+    socket.on('mega-accion', (data) => {
+        const roomId = socket.dataRoomId;
+        if (!roomId) return;
+        socket.to(roomId).emit('mega-accion-rival', data);
+    });
+
+    // ===== AMIGOS: solicitudes de amistad =====
+    // A pide amistad a B. Se guarda en memoria (pendiente hasta que B acepte o rechace).
+    socket.on('solicitud-amistad', (data) => {
+        const de = data && data.de;      // { id, username } del que envía
+        const paraId = data && data.para; // discord_id del destinatario
+        if (!de || !paraId) return;
+        if (!solicitudesPendientes.has(paraId)) solicitudesPendientes.set(paraId, []);
+        const lista = solicitudesPendientes.get(paraId);
+        // Evitar duplicados
+        if (lista.some(s => s.de.id === de.id)) return;
+        lista.push({ de: de, ts: Date.now() });
+        if (!solicitudesEnviadas.has(de.id)) solicitudesEnviadas.set(de.id, new Set());
+        solicitudesEnviadas.get(de.id).add(paraId);
+        // Si B está online, avisar en vivo
+        getSocketsDe(paraId).forEach(sid => {
+            io.to(sid).emit('solicitud-amistad-recibida', { de: de });
+        });
+    });
+
+    // B consulta sus solicitudes pendientes (recibidas y enviadas)
+    socket.on('consultar-solicitudes', (data) => {
+        const miId = data && data.discord_id;
+        if (!miId) return;
+        const recibidas = solicitudesPendientes.get(miId) || [];
+        const enviadas = Array.from((solicitudesEnviadas.get(miId) || new Set()));
+        socket.emit('solicitudes-resultado', { recibidas: recibidas, enviadas: enviadas });
+    });
+
+    // B responde a una solicitud de A
+    socket.on('respuesta-amistad', (data) => {
+        const deId = data && data.de;          // discord_id del que pidió
+        const aceptada = data && data.aceptada;
+        const de = data && data.deInfo;        // info de B para A
+        if (!deId) return;
+        // Quitar la solicitud
+        if (solicitudesPendientes.has(socket.dataDiscordId)) {
+            const arr = solicitudesPendientes.get(socket.dataDiscordId).filter(s => s.de.id !== deId);
+            solicitudesPendientes.set(socket.dataDiscordId, arr);
+        }
+        if (solicitudesEnviadas.has(deId)) {
+            solicitudesEnviadas.get(deId).delete(socket.dataDiscordId);
+        }
+        getSocketsDe(deId).forEach(sid => {
+            if (aceptada) io.to(sid).emit('amistad-aceptada', { de: de });
+            else io.to(sid).emit('amistad-rechazada', { de: de });
+        });
+    });
+
+    // ===== AMIGOS: retos a combate (con modo: normal o MegaElección) =====
+    socket.on('retar-amigo', (data) => {
+        const de = data && data.de;
+        const paraId = data && data.para;
+        const modo = (data && data.modo === 'mega') ? 'mega' : 'normal';
+        if (!de || !paraId) return;
+        if (!estaOnline(paraId)) {
+            socket.emit('reto-error', { msg: 'Tu amigo no está conectado ahora mismo.' });
+            return;
+        }
+        getSocketsDe(paraId).forEach(sid => {
+            io.to(sid).emit('reto-recibido', { de: de, modo: modo });
+        });
+        retosPendientes.set(paraId, { hostId: socket.dataDiscordId, modo: modo });
+        // El reto expira en 60s
+        setTimeout(() => { if (retosPendientes.get(paraId)?.hostId === socket.dataDiscordId) retosPendientes.delete(paraId); }, 60000);
+    });
+
+    socket.on('aceptar-reto', () => {
+        const pendiente = retosPendientes.get(socket.dataDiscordId);
+        retosPendientes.delete(socket.dataDiscordId);
+        const hostId = pendiente && pendiente.hostId;
+        const modo = (pendiente && pendiente.modo) || 'normal';
+        const socketsHost = hostId ? getSocketsDe(hostId) : new Set();
+        if (!socketsHost.size) {
+            socket.emit('reto-error', { msg: 'El rival ya no está disponible.' });
+            return;
+        }
+        const hostSid = Array.from(socketsHost)[0];
+        const host = io.sockets.sockets.get(hostSid);
+        if (!host) { socket.emit('reto-error', { msg: 'El rival ya no está disponible.' }); return; }
+        const roomId = `reto_${Date.now()}`;
+        partidasActivas.set(roomId, { jugador1: host, jugador2: socket, tipo: 'privada', codigo: 'RETO' });
+        host.join(roomId);
+        socket.join(roomId);
+        host.dataRoomId = roomId; host.dataPlayerNum = 1;
+        socket.dataRoomId = roomId; socket.dataPlayerNum = 2;
+        const empiezaJugador1 = Math.random() < 0.5;
+        io.to(host.id).emit('partida-lista', { roomId, playerNum: 1, modo: modo });
+        io.to(socket.id).emit('partida-lista', { roomId, playerNum: 2, modo: modo });
+        setTimeout(() => {
+            io.to(host.id).emit('moneda-resultado', { empiezaJugador1 });
+            io.to(socket.id).emit('moneda-resultado', { empiezaJugador1 });
+        }, 500);
+    });
+
+    socket.on('rechazar-reto', () => {
+        const hostId = retosPendientes.get(socket.dataDiscordId);
+        retosPendientes.delete(socket.dataDiscordId);
+        if (hostId) {
+            getSocketsDe(hostId).forEach(sid => io.to(sid).emit('reto-rechazado', {}));
+        }
+    });
+
+    // ===== AMIGOS: intercambio de cartas (misma rareza, nunca promos) =====
+    // Flujo anti-scam: A propone cartaA -> B elige cartaB -> los DOS deben pulsar
+    // VERIFICAR -> solo entonces el servidor confirma el intercambio a ambos.
+    function claveIntercambio(idA, idB) { return [idA, idB].sort().join('|'); }
+
+    socket.on('proponer-intercambio', (data) => {
+        const de = data && data.de;
+        const paraId = data && data.para;
+        const carta = data && data.carta;
+        if (!de || !paraId || !carta) return;
+        if (!estaOnline(paraId)) {
+            socket.emit('intercambio-error', { msg: 'Tu amigo no está conectado ahora mismo.' });
+            return;
+        }
+        // Registrar el intercambio pendiente con la carta de A
+        const key = claveIntercambio(socket.dataDiscordId, paraId);
+        const previo = intercambiosPendientes.get(key);
+        if (previo && previo.timeout) clearTimeout(previo.timeout);
+        intercambiosPendientes.set(key, {
+            idA: socket.dataDiscordId,
+            idB: paraId,
+            cartaA: carta,
+            cartaB: null,
+            verificados: {},
+            timeout: setTimeout(() => {
+                const p = intercambiosPendientes.get(key);
+                if (!p) return;
+                getSocketsDe(p.idA).forEach(sid => io.to(sid).emit('intercambio-cancelado', {}));
+                getSocketsDe(p.idB).forEach(sid => io.to(sid).emit('intercambio-cancelado', {}));
+                intercambiosPendientes.delete(key);
+            }, 180000)
+        });
+        getSocketsDe(paraId).forEach(sid => {
+            io.to(sid).emit('intercambio-recibido', { de: de, carta: carta });
+        });
+    });
+
+    socket.on('responder-intercambio', (data) => {
+        const paraId = data && data.para;
+        const carta = data && data.carta; // la carta que B ofrece a cambio
+        if (!paraId || !carta) return;
+        // Guardar la carta de B en el intercambio pendiente
+        const key = claveIntercambio(socket.dataDiscordId, paraId);
+        const pendiente = intercambiosPendientes.get(key);
+        if (pendiente) {
+            pendiente.cartaB = carta;
+            pendiente.verificados = {};
+        }
+        getSocketsDe(paraId).forEach(sid => {
+            io.to(sid).emit('intercambio-respuesta', { de: socket.dataInfoUsuario, carta: carta });
+        });
+    });
+
+    // Un jugador pulsa VERIFICAR. Se completa solo cuando los dos han verificado.
+    socket.on('verificar-intercambio', (data) => {
+        const paraId = data && data.para;
+        if (!paraId || !socket.dataDiscordId) return;
+        const key = claveIntercambio(socket.dataDiscordId, paraId);
+        const pendiente = intercambiosPendientes.get(key);
+        if (!pendiente || !pendiente.cartaA || !pendiente.cartaB) {
+            socket.emit('intercambio-cancelado', {});
+            return;
+        }
+        pendiente.verificados[socket.dataDiscordId] = true;
+        const otroId = socket.dataDiscordId === pendiente.idA ? pendiente.idB : pendiente.idA;
+        if (pendiente.verificados[otroId]) {
+            // Los DOS verificaron: completar. Cada lado recibe sus cartas correctas.
+            getSocketsDe(pendiente.idA).forEach(sid => {
+                io.to(sid).emit('intercambio-completado', { tuCarta: pendiente.cartaA, cartaRival: pendiente.cartaB });
+            });
+            getSocketsDe(pendiente.idB).forEach(sid => {
+                io.to(sid).emit('intercambio-completado', { tuCarta: pendiente.cartaB, cartaRival: pendiente.cartaA });
+            });
+            if (pendiente.timeout) clearTimeout(pendiente.timeout);
+            intercambiosPendientes.delete(key);
+        } else {
+            // Avisar al otro jugador de que este ya verificó
+            getSocketsDe(otroId).forEach(sid => {
+                io.to(sid).emit('intercambio-rival-verifico', {});
+            });
+        }
+    });
+
+    socket.on('cancelar-intercambio', (data) => {
+        const paraId = data && data.para;
+        if (!paraId) return;
+        const key = claveIntercambio(socket.dataDiscordId, paraId);
+        const pendiente = intercambiosPendientes.get(key);
+        if (pendiente && pendiente.timeout) clearTimeout(pendiente.timeout);
+        intercambiosPendientes.delete(key);
+        getSocketsDe(paraId).forEach(sid => {
+            io.to(sid).emit('intercambio-cancelado', {});
+        });
     });
 
     // Petición al rival: el emisor necesita que el rival decida algo
