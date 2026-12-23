@@ -4363,6 +4363,11 @@
             0% { transform: scale(1) rotate(-4deg); }
             100% { transform: scale(1.12) rotate(3deg); }
         }
+        /* FIX: el cartelito ¡NUEVO! NO debe verse mientras la carta está boca abajo
+           (arruina la sorpresa del sobre). Solo aparece al revelar la carta,
+           cuando el flip añade la clase .revealed a .stacked-card. */
+        .stacked-card .nuevo-badge { display: none; }
+        .stacked-card.revealed .nuevo-badge { display: block; }
         .summary-card { position: relative; }
         .summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 10px; padding: 2px 8px; }
         .mega-summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 9px; padding: 2px 7px; animation: none; }
@@ -4374,8 +4379,14 @@
         #camino-trofeos-overlay.active { padding: 0; }
         #camino-trofeos-overlay .ct-panel {
             width: 100vw; height: 100vh; max-height: none; border-radius: 0;
-            border: none; padding: 18px 30px 70px; overflow-y: auto;
+            border: none; padding: 30px 30px 46px; overflow-y: auto;
+            /* FIX PC: sin border-box el padding se SUMA a los 100vh y el panel
+               sale más alto que la pantalla; el centrado flexbox lo empuja ~45px
+               por encima del borde superior y se tapan las copas y la X. */
+            box-sizing: border-box;
         }
+        /* Bajar un poco la zona superior (cabecera de copas + botón X) */
+        #camino-trofeos-overlay .ct-close { top: 16px; right: 18px; }
         #camino-trofeos-overlay .ct-header h2 { font-size: clamp(20px, 3.4vw, 32px); }
         #camino-trofeos-overlay .ct-copas-actual { font-size: clamp(15px, 2.2vw, 21px); }
         #camino-trofeos-overlay .ct-rank-stage { padding: 20px 0 14px; margin-bottom: 22px; }
@@ -4456,8 +4467,19 @@
         .ctd-desc { color: #fff; font-weight: 900; font-size: 15px; margin-top: 12px; }
         .ctd-sub { color: #9a9ab0; font-size: 12.5px; margin-top: 4px; }
         .ctd-accion { margin-top: 14px; display: flex; justify-content: center; }
+        /* Pantallas de PC bajas (portátiles ~768p): compactar para que quepa todo
+           sin scroll y sin tapar la cabecera */
+        @media (max-height: 840px) {
+            #camino-trofeos-overlay .ct-panel { padding: 24px 30px 38px; }
+            #camino-trofeos-overlay .ct-header { margin-bottom: 10px; }
+            #camino-trofeos-overlay .ct-rank-stage { padding: 12px 0 10px; margin-bottom: 12px; }
+            #camino-trofeos-overlay .ct-shield-wrap { width: clamp(120px, 17vh, 180px); height: clamp(120px, 17vh, 180px); }
+            #camino-trofeos-overlay .ct-shield-emoji { font-size: 84px; }
+            .ct-rank-sub { margin-bottom: 6px; }
+            .ct-line-zone { margin: 16px 4vw 12px; }
+        }
         @media (max-width: 700px) {
-            #camino-trofeos-overlay .ct-panel { padding: 14px 14px 76px; }
+            #camino-trofeos-overlay .ct-panel { padding: 24px 14px 76px; }
             #camino-trofeos-overlay .ct-shield-wrap { width: 120px; height: 120px; }
             .ct-marker { width: 36px; height: 36px; margin-top: -28px; border-radius: 10px; }
             .ct-marker-icon { font-size: 17px; }
@@ -5055,10 +5077,10 @@
                             <div class="pack-desc">6 cartas por sobre.<br>Garantía mínima: 1 Rara o superior.</div>
                             <div class="pack-actions">
                                 <button class="pack-buy-btn" onclick="abrirSobre(1)">
-                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="display:none"> 100 — Abrir 1 sobre</span>
+                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="this.style.display='none'"> 100 — Abrir 1 sobre</span>
                                 </button>
                                 <button class="pack-buy-btn ten" onclick="abrirSobre(10)">
-                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="display:none"> 900 — Abrir 10 sobres</span>
+                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="this.style.display='none'"> 900 — Abrir 10 sobres</span>
                                 </button>
                             </div>
                         </div>
@@ -5077,7 +5099,7 @@
                             <div class="pack-desc">14 cartas: 1 copia de cada carta nueva.<br>Solo 1 sobre por compra · 500 monedas.</div>
                             <div class="pack-actions">
                                 <button class="pack-buy-btn spain-btn" id="btn-comprar-espana" onclick="abrirSobreEspana()">
-                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="display:none"> 500 — Abrir 1 sobre</span>
+                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="this.style.display='none'"> 500 — Abrir 1 sobre</span>
                                 </button>
                             </div>
                         </div>
@@ -5096,10 +5118,10 @@
                             <div class="pack-desc">6 cartas por sobre.<br>Garantía mínima: 1 Rara o superior.<br>Se puede sacar <b style="color:#ff5050;">ULTRA RARA</b>.</div>
                             <div class="pack-actions">
                                 <button class="pack-buy-btn" onclick="abrirSobreNF(1)">
-                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="display:none"> 100 — Abrir 1 sobre</span>
+                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="this.style.display='none'"> 100 — Abrir 1 sobre</span>
                                 </button>
                                 <button class="pack-buy-btn ten" onclick="abrirSobreNF(10)">
-                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="display:none"> 900 — Abrir 10 sobres</span>
+                                    <span class="price-tag"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:16px;height:16px;vertical-align:middle" onerror="this.style.display='none'"> 900 — Abrir 10 sobres</span>
                                 </button>
                             </div>
                         </div>
@@ -17193,7 +17215,7 @@
                     } else if (l.esTitulo) {
                         rewardHtml = '<span style="color:#ff60ff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;">🏷️ TÍTULO</span>';
                     } else {
-                        rewardHtml = `<img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="display:none"> ${l.reward}`;
+                        rewardHtml = `<img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="this.style.display='none'"> ${l.reward}`;
                     }
                     const tituloStyle = l.especial
                         ? 'border-color: #ff6b6b; background: linear-gradient(135deg, rgba(255,107,107,.08), rgba(167,139,250,.08), rgba(78,205,196,.08)); box-shadow: 0 0 15px rgba(255,107,107,.3);'
@@ -17225,7 +17247,7 @@
                             <div class="ach-name">${escapeHtml(m.nombre)}</div>
                             <div class="ach-progress">${m.progreso}/${m.objetivo}</div>
                         </div>
-                        <div class="ach-reward"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="display:none"> ${m.reward}</div>
+                        <div class="ach-reward"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="this.style.display='none'"> ${m.reward}</div>
                         ${accion}
                     </div>`;
                 });
@@ -17242,7 +17264,7 @@
                             <div class="ach-name">${escapeHtml(m.nombre)}</div>
                             <div class="ach-progress">${m.progreso}/${m.objetivo}</div>
                         </div>
-                        <div class="ach-reward"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="display:none"> ${m.reward}</div>
+                        <div class="ach-reward"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" style="width:14px;height:14px" onerror="this.style.display='none'"> ${m.reward}</div>
                         ${accion}
                     </div>`;
                 });
@@ -17729,6 +17751,9 @@
             _poolPorRarezaNF = { comun: [], infrecuente: [], rara: [], 'super rara': [], 'ultra rara': [] };
             (datosCartas || []).forEach(c => {
                 if (!c || esToken(c)) return;
+                // BUG FIX: las Mega evoluciones y Morpeko (dada la vuelta) son estados
+                // de flip EN PARTIDA, no cartas coleccionables: nunca deben salir en sobres.
+                if (esFormaEspecial(c)) return;
                 // BUG FIX: las cartas de rareza "Promo" (las 8 promos de Nuevos Frentes,
                 // premio exclusivo del Camino de Trofeos) NUNCA salen en sobres.
                 const rawR = String(c.rareza || '').toLowerCase().trim();
