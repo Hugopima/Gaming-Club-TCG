@@ -735,11 +735,12 @@
         .tag-desafio { background: #2ecc71; color: #000; font-weight: 900; }
         .tag-doble, .tag-triple, .tag-ataque, .tag-critico, .tag-bloqueo, .tag-venganza, .tag-evolucion { background: #a93226; color: white; }
         /* NUEVOS FRENTES: tags de habilidades nuevas */
-        .tag-vampirico { background: #c0392b; color: white; }
-        .tag-debilidad { background: #d35400; color: white; }
-        .tag-tipos { background: #16a085; color: white; }
-        .tag-sinergia { background: #8e44ad; color: white; }
-        .tag-equipable { background: #2c3e50; color: white; }
+        .tag-vampirico { background: #a93226; color: white; }
+        /* Debilidad = mismo color que Permanente; Equipable/Tipos/Sinergia = mismo color que Campo */
+        .tag-debilidad { background: #8e44ad; color: white; }
+        .tag-tipos { background: #0b4526; color: white; }
+        .tag-sinergia { background: #0b4526; color: white; }
+        .tag-equipable { background: #0b4526; color: white; }
         .tag-doble-ataque { background: #a93226; color: white; }
 
         .skill-desc { font-size: 15px; line-height: 1.5; color: #ddd; }
@@ -1536,8 +1537,8 @@
         }
         .equip-indic img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .equip-indic:hover { transform: scale(1.15); border-color: #fff07c; }
-        .ability-badge.badge-vampirico { background: #c0392b; }
-        .ability-badge.badge-debilidad { background: #d35400; }
+        .ability-badge.badge-vampirico { background: #a93226; }
+        .ability-badge.badge-debilidad { background: #8e44ad; }
         .ability-badge.badge-hipercarga { background: #e67e22; }
 
         /* ===== ANIMACIÓN DE CARTAS JUGADAS Y VOLTEADAS (.txt: que se vea la carta
@@ -4264,6 +4265,7 @@
         .plate-btn {
             background: linear-gradient(145deg, #2e1f56, #1a1030) !important;
             border: 1.5px solid rgba(255,215,0,.6) !important;
+            color: #fff07c !important;
             box-shadow: 0 4px 0 rgba(10,6,2,.9), 0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1) !important;
         }
         .plate-btn:hover { border-color: #ffe27a !important; box-shadow: 0 4px 0 rgba(10,6,2,.9), 0 8px 22px rgba(0,0,0,.55), 0 0 18px rgba(255,215,0,.3), inset 0 1px 0 rgba(255,255,255,.14) !important; }
@@ -4330,54 +4332,141 @@
             border: 2px solid rgba(255,215,0,.4); border-radius: 99px;
         }
 
+        /* ===== ESCALADO DE LA ZONA DE BATALLA (JUGADOR Y RIVAL/IA) =====
+           Clases mc-N añadidas por renderZona según nº de cartas. Con !important y
+           al final de la hoja ganan a cualquier regla anterior (escritorio y móvil). */
+        .mat-cards.mc-6 .game-card-mini { width: 80px !important; height: 112px !important; }
+        .mat-cards.mc-7 .game-card-mini { width: 74px !important; height: 104px !important; }
+        .mat-cards.mc-8 .game-card-mini { width: 68px !important; height: 96px !important; }
+        .mat-cards.mc-9 .game-card-mini { width: 60px !important; height: 86px !important; }
+        .mat-cards.mc-10 .game-card-mini { width: 53px !important; height: 76px !important; }
+        .mat-cards.mc-11 .game-card-mini { width: 46px !important; height: 66px !important; }
+        .mat-cards.mc-12 .game-card-mini { width: 40px !important; height: 58px !important; }
+        @media (max-width: 1024px) {
+            .mat-cards.mc-5 .game-card-mini, .mat-cards.mc-6 .game-card-mini { width: 34px !important; height: 48px !important; }
+            .mat-cards.mc-7 .game-card-mini, .mat-cards.mc-8 .game-card-mini { width: 28px !important; height: 40px !important; }
+            .mat-cards.mc-9 .game-card-mini, .mat-cards.mc-10 .game-card-mini { width: 24px !important; height: 34px !important; }
+            .mat-cards.mc-11 .game-card-mini, .mat-cards.mc-12 .game-card-mini { width: 20px !important; height: 28px !important; }
+        }
+
+        /* ===== CARTELITO "NUEVO" al abrir sobres (carta que no tenías antes) ===== */
+        .nuevo-badge {
+            position: absolute; top: -10px; left: -8px; z-index: 12;
+            background: linear-gradient(135deg, #ff3b3b, #c81e5b);
+            color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 1.5px;
+            padding: 4px 12px; border-radius: 999px; border: 2px solid #fff07c;
+            box-shadow: 0 0 16px rgba(255,60,60,.75), 0 3px 10px rgba(0,0,0,.5);
+            animation: nuevoPulse 1.1s ease-in-out infinite alternate;
+            pointer-events: none; text-transform: uppercase;
+        }
+        @keyframes nuevoPulse {
+            0% { transform: scale(1) rotate(-4deg); }
+            100% { transform: scale(1.12) rotate(3deg); }
+        }
+        .summary-card { position: relative; }
+        .summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 10px; padding: 2px 8px; }
+        .mega-summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 9px; padding: 2px 7px; animation: none; }
+        .summary-card .nuevo-badge, .mega-summary-card .nuevo-badge { transform: none; }
+
+        /* ===== REWORK FINAL: CAMINO DE TROFEOS EN PANTALLA COMPLETA =====
+           Escudo en grande + línea recta con los 7 indicadores de recompensas del
+           rango + fila de tiles clicables. Al pulsar una carta PROMO se ve en grande. */
+        #camino-trofeos-overlay.active { padding: 0; }
+        #camino-trofeos-overlay .ct-panel {
+            width: 100vw; height: 100vh; max-height: none; border-radius: 0;
+            border: none; padding: 18px 30px 70px; overflow-y: auto;
+        }
+        #camino-trofeos-overlay .ct-header h2 { font-size: clamp(20px, 3.4vw, 32px); }
+        #camino-trofeos-overlay .ct-copas-actual { font-size: clamp(15px, 2.2vw, 21px); }
+        #camino-trofeos-overlay .ct-rank-stage { padding: 20px 0 14px; margin-bottom: 22px; }
+        #camino-trofeos-overlay .ct-shield-wrap { width: clamp(150px, 22vh, 250px); height: clamp(150px, 22vh, 250px); }
+        #camino-trofeos-overlay .ct-shield-emoji { font-size: 120px; }
+        #camino-trofeos-overlay .ct-rank-name { font-size: clamp(24px, 3.6vw, 42px); }
+        .ct-rank-sub { color: #b9b9d4; font-size: clamp(12px, 1.6vw, 15px); margin-bottom: 10px; }
+        .ct-line-zone { margin: 34px 4vw 26px; }
+        .ct-line-track { position: relative; height: 8px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,215,0,.35); border-radius: 999px; }
+        .ct-line-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; box-shadow: 0 0 14px rgba(255,215,0,.5); transition: width .5s ease; }
+        .ct-marker {
+            position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 4;
+            width: 46px; height: 46px; margin-top: -34px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(6,3,14,.9); border: 2px solid rgba(255,255,255,.25); border-radius: 12px;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+        .ct-marker:hover { transform: translate(-50%, -50%) scale(1.14); border-color: #ffd700; box-shadow: 0 0 18px rgba(255,215,0,.5); z-index: 6; }
+        .ct-marker.reached { border-color: #ffd700; box-shadow: 0 0 14px rgba(255,215,0,.45); }
+        .ct-marker.claimed { opacity: .55; border-color: #4ee06a; }
+        .ct-marker.is-card { border-color: rgba(255,215,0,.85); }
+        .ct-marker-icon { font-size: 22px; }
+        .ct-marker-card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; pointer-events: none; }
+        .ct-marker-num {
+            position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%);
+            font-size: 10px; font-weight: 900; color: #fff07c; background: rgba(0,0,0,.8);
+            padding: 1px 7px; border-radius: 999px; border: 1px solid rgba(255,215,0,.4); pointer-events: none;
+        }
+        .ct-you-dot {
+            position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 5; margin-top: 40px;
+            width: 17px; height: 17px; border-radius: 50%;
+            background: radial-gradient(circle, #fff6bc 0%, #ff9d2e 60%, #ff5e2e 100%);
+            border: 2px solid #fff; box-shadow: 0 0 14px rgba(255,150,40,.9);
+            pointer-events: none;
+        }
+        .ct-you-dot span {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            font-size: 10.5px; font-weight: 900; color: #fff; background: rgba(255,110,30,.92);
+            padding: 2px 9px; border-radius: 999px; white-space: nowrap; letter-spacing: .5px;
+        }
+        .ct-line-labels { display: flex; justify-content: space-between; color: #8f8fa6; font-size: 11.5px; margin-top: 34px; }
+        .ct-rewards-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin: 0 2vw; }
+        .ct-tile {
+            position: relative; cursor: pointer; text-align: center;
+            background: rgba(0,0,0,.42); border: 1.5px solid rgba(255,255,255,.14); border-radius: 14px;
+            padding: 12px 8px 10px; transition: all .22s;
+        }
+        .ct-tile:hover { border-color: #ffd700; box-shadow: 0 0 16px rgba(255,215,0,.28); transform: translateY(-3px); }
+        .ct-tile.done { border-color: rgba(255,215,0,.6); box-shadow: 0 0 14px rgba(255,215,0,.2); }
+        .ct-tile.claimed { opacity: .6; }
+        .ct-tile.is-card { border-color: rgba(255,215,0,.5); }
+        .ct-tile-icon { font-size: 27px; }
+        .ct-tile-name { color: #fff; font-weight: 900; font-size: 12.5px; margin: 7px 0 5px; line-height: 1.3; }
+        .ct-tile-estado { color: #8f8fa6; font-size: 11px; font-weight: 800; }
+        .ct-tile-estado.ok { color: #4ee06a; }
+        .ct-tile-estado.ready { color: #fff07c; }
+        .ct-line-hint { text-align: center; color: #8f8fa6; font-size: 12px; margin-top: 16px; }
+        /* Popup de detalle (carta promo en grande) */
+        .ct-detail {
+            position: fixed; inset: 0; z-index: 40; display: none;
+            background: rgba(4,2,10,.86); backdrop-filter: blur(4px);
+            align-items: center; justify-content: center; padding: 24px;
+        }
+        .ct-detail.open { display: flex; }
+        .ct-detail-box {
+            position: relative; width: min(430px, 94vw); max-height: 88vh; overflow-y: auto;
+            background: linear-gradient(160deg, rgba(34,20,58,.97), rgba(16,9,30,.97));
+            border: 2px solid var(--gold); border-radius: 22px;
+            box-shadow: 0 0 60px rgba(255,215,0,.3), inset 0 0 40px rgba(90,40,140,.25);
+            padding: 22px 20px 18px; text-align: center;
+        }
+        .ctd-close { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,215,0,.4); color: #fff07c; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        .ctd-card { width: min(230px, 60vw); aspect-ratio: 2/3; margin: 6px auto 12px; border-radius: 14px; border: 3px solid rgba(255,215,0,.75); overflow: hidden; background: #060606; box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 26px rgba(255,215,0,.3); }
+        .ctd-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ctd-noimg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 84px; }
+        .ctd-card-name { color: #fff07c; font-weight: 900; font-size: 19px; }
+        .ctd-card-lore { color: #b9b9d4; font-size: 12.5px; line-height: 1.45; margin-top: 8px; max-height: 110px; overflow-y: auto; }
+        .ctd-desc { color: #fff; font-weight: 900; font-size: 15px; margin-top: 12px; }
+        .ctd-sub { color: #9a9ab0; font-size: 12.5px; margin-top: 4px; }
+        .ctd-accion { margin-top: 14px; display: flex; justify-content: center; }
+        @media (max-width: 700px) {
+            #camino-trofeos-overlay .ct-panel { padding: 14px 14px 76px; }
+            #camino-trofeos-overlay .ct-shield-wrap { width: 120px; height: 120px; }
+            .ct-marker { width: 36px; height: 36px; margin-top: -28px; border-radius: 10px; }
+            .ct-marker-icon { font-size: 17px; }
+            .ct-rewards-strip { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+        }
+
     </style>
 </head>
 <body>
-
-    <!-- ===== NUEVOS FRENTES: PANTALLA DE MANTENIMIENTO =====
-         Contraseña: noeshasnanxd. Superficial: solo bloquea la entrada a la web
-         mientras dure el mantenimiento. Se guarda en sessionStorage para no
-         pedir la contraseña en cada recarga dentro de la misma sesión. -->
-    <div id="mantenimiento-overlay" style="position:fixed;inset:0;z-index:999999;background:linear-gradient(160deg,#141425 0%,#1e1633 55%,#2a1440 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;">
-        <div style="font-size:56px;line-height:1;">🛠️</div>
-        <h1 style="color:#fff07c;font-size:clamp(22px,4vw,34px);font-weight:900;margin:0;text-align:center;letter-spacing:1px;">Juego en Mantenimiento</h1>
-        <p style="color:#c9c9dd;font-size:clamp(13px,2.4vw,16px);margin:0;text-align:center;max-width:420px;">Introduce la contraseña para entrar</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-            <input id="mantenimiento-pass" type="password" placeholder="Contraseña" autocomplete="off"
-                style="padding:12px 16px;border-radius:12px;border:2px solid #ff735e;background:#0f0f1d;color:#fff;font-size:16px;outline:none;min-width:220px;text-align:center;"
-                onkeydown="if(event.key==='Enter') intentarEntrarMantenimiento()">
-            <button onclick="intentarEntrarMantenimiento()"
-                style="padding:12px 22px;border-radius:12px;border:2px solid #fff07c;background:linear-gradient(135deg,#ff735e,#e04a7f);color:#fff;font-weight:900;font-size:15px;cursor:pointer;">Entrar</button>
-        </div>
-        <p id="mantenimiento-error" style="color:#ff6b6b;font-size:13px;margin:0;min-height:18px;"></p>
-    </div>
-    <script>
-        function intentarEntrarMantenimiento() {
-            var inp = document.getElementById('mantenimiento-pass');
-            var err = document.getElementById('mantenimiento-error');
-            if (!inp) return;
-            if (String(inp.value) === 'noeshasnanxd') {
-                try { sessionStorage.setItem('gc_mantenimiento_ok', '1'); } catch (e) {}
-                var ov = document.getElementById('mantenimiento-overlay');
-                if (ov) ov.style.display = 'none';
-            } else {
-                if (err) err.textContent = 'Contraseña incorrecta.';
-                inp.value = '';
-                inp.focus();
-            }
-        }
-        (function () {
-            var ok = false;
-            try { ok = sessionStorage.getItem('gc_mantenimiento_ok') === '1'; } catch (e) {}
-            if (ok) {
-                var ov = document.getElementById('mantenimiento-overlay');
-                if (ov) ov.style.display = 'none';
-            } else {
-                var inp = document.getElementById('mantenimiento-pass');
-                if (inp) inp.focus();
-            }
-        })();
-    </script>
 
     <div id="zoom-modal" onclick="cerrarZoom()">
         <div id="zoom-container">
@@ -4577,31 +4666,6 @@
             <div class="credits-contact">
                 <a href="mailto:gmclub.clips@gmail.com">gmclub.clips@gmail.com</a>
             </div>
-            <h3>Titulares de Propiedad Intelectual</h3>
-            <ul>
-                <li>Bandai Namco Entertainment Inc. <span style="color:#aaa;font-size:12px;">(Especialmente por inspiración en Dragon Ball Super TCG)</span></li>
-                <li>Microsoft Corporation / Mojang Studios</li>
-                <li>Supercell</li>
-                <li>InnerSloth LLC</li>
-                <li>Omocat, LLC</li>
-                <li>Scott Games / Clickteam</li>
-                <li>DaFuq!?Boom! y Invisible Narratives</li>
-                <li>tinyBuild</li>
-                <li>8-4, Ltd.</li>
-                <li>Re-Logic</li>
-                <li>Roblox Corporation</li>
-                <li>Netflix, Inc.</li>
-                <li>Nintendo Co., Ltd.</li>
-                <li>Sony Group Corporation</li>
-                <li>Epic Games</li>
-                <li>Editorial Susaeta</li>
-                <li>Mob Entertainment</li>
-                <li>Snail Games</li>
-                <li>Oleg-Mazur <span style="color:#aaa;font-size:12px;">(Música)</span></li>
-                <li>Real Federación Española de Fútbol (RFEF)</li>
-            </ul>
-            <h3>Figuras Públicas</h3>
-            <p>Las representaciones de personalidades reales se utilizan bajo el derecho a la sátira y el homenaje creativo.</p>
         </div>
     </div>
 
@@ -4641,7 +4705,7 @@
                 <h1 class="main-title">Biblioteca de Cartas <span class="collection-counter" id="collection-counter">0/0</span></h1>
                 <div class="sort-filter-bar">
                     <label>🔎 Buscar:</label>
-                    <input type="text" class="sort-filter-input" id="collection-search" placeholder="Nombre, habilidad, tipo, personaje, origen..." oninput="renderizarBiblioteca()">
+                    <input type="text" class="sort-filter-input" id="collection-search" placeholder="Nombre, habilidad, tipo, personaje, origen..." oninput="buscarConDebounce('collection')">
                     <label>Ordenar por:</label>
                     <select class="sort-filter-select" id="collection-sort" onchange="renderizarBiblioteca()">
                         <option value="color">Color (predeterminado)</option>
@@ -4689,6 +4753,11 @@
                         <option value="desafio">Desafío</option>
                         <option value="transformacion">Transformación</option>
                         <option value="activar">Activar</option>
+                        <option value="debilidad">Debilidad</option>
+                        <option value="vampirico">Vampírico</option>
+                        <option value="tipos">Tipos</option>
+                        <option value="sinergia">Sinergia</option>
+                        <option value="equipable">Equipable</option>
                     </select>
                     <label>Tipo:</label>
                     <select class="sort-filter-select" id="collection-filter-tipo" onchange="renderizarBiblioteca()">
@@ -4710,6 +4779,7 @@
                     <select class="sort-filter-select" id="collection-filter-expansion" onchange="renderizarBiblioteca()">
                         <option value="">Todas</option>
                         <option value="Mundos Cruzados">Mundos Cruzados</option>
+                        <option value="Nuevos Frentes">Nuevos Frentes</option>
                         <option value="Promo">Promo</option>
                     </select>
                     <button class="auto-recycle-btn" onclick="reciclarSobraAutomatico()">♻️ Auto-reciclar sobras</button>
@@ -4817,7 +4887,7 @@
                 <h2 class="section-title">Biblioteca</h2>
                 <div class="sort-filter-bar">
                     <label>🔎 Buscar:</label>
-                    <input type="text" class="sort-filter-input" id="deck-search" placeholder="Nombre, habilidad, tipo, personaje, origen..." oninput="renderizarEditor()">
+                    <input type="text" class="sort-filter-input" id="deck-search" placeholder="Nombre, habilidad, tipo, personaje, origen..." oninput="buscarConDebounce('deck')">
                     <label>Ordenar por:</label>
                     <select class="sort-filter-select" id="deck-sort" onchange="renderizarEditor()">
                         <option value="color">Color (predeterminado)</option>
@@ -4864,6 +4934,11 @@
                         <option value="desafio">Desafío</option>
                         <option value="transformacion">Transformación</option>
                         <option value="activar">Activar</option>
+                        <option value="debilidad">Debilidad</option>
+                        <option value="vampirico">Vampírico</option>
+                        <option value="tipos">Tipos</option>
+                        <option value="sinergia">Sinergia</option>
+                        <option value="equipable">Equipable</option>
                     </select>
                     <label>Tipo:</label>
                     <select class="sort-filter-select" id="deck-filter-tipo" onchange="renderizarEditor()">
@@ -4885,6 +4960,7 @@
                     <select class="sort-filter-select" id="deck-filter-expansion" onchange="renderizarEditor()">
                         <option value="">Todas</option>
                         <option value="Mundos Cruzados">Mundos Cruzados</option>
+                        <option value="Nuevos Frentes">Nuevos Frentes</option>
                         <option value="Promo">Promo</option>
                     </select>
                     <button class="auto-recycle-btn" onclick="reciclarSobraAutomatico()">♻️ Auto-reciclar sobras</button>
@@ -5826,6 +5902,23 @@
     for (let i = 0; i < dano; i++) quitarVida(quienRecibe, critico);
     if (typeof mostrarPerdidaVida === 'function') mostrarPerdidaVida(quienRecibe, dano);
     log(`${getCardById(atacanteId)?.nombre || 'Atacante'} inflige ${dano} de daño al líder ${quienRecibe === 'jugador' ? 'propio' : 'rival'}.`);
+    // ===== STATS: daño con Crítico / Doble Golpe / Vampírico (solo jugador local) =====
+    // Cuenta los puntos de daño que el jugador local inflige a LÍDERES con cartas
+    // que tienen esas habilidades (o con la flag temporal de doble golpe).
+    try {
+      const _duenoAtk = rivalDe(quienRecibe);
+      if (_duenoAtk === 'jugador' && atacanteId && typeof _statsJugador !== 'undefined' && _statsJugador) {
+        const _cAtk = getCardById(atacanteId);
+        const _zJ = zonaJugador('jugador');
+        const _zAtk = (_zJ?.batalla || []).find(u => u && u.id === atacanteId) || ((_zJ?.liderZona && _zJ.liderZona.id === atacanteId) ? _zJ.liderZona : null);
+        const _sil = (_zAtk?.silenciado || 0) > 0;
+        if (critico) _statsJugador.danosCritico = (_statsJugador.danosCritico || 0) + dano;
+        if (!_sil && (_zAtk?.flags?.dobleGolpe || tieneTag(_cAtk, 'doble golpe') || tieneTag(_cAtk, 'triple golpe'))) {
+          _statsJugador.danosDobleGolpe = (_statsJugador.danosDobleGolpe || 0) + dano;
+        }
+        guardarStats();
+      }
+    } catch (e) {}
     // NUEVOS FRENTES: Vampírico (tras infligir daño al líder)
     try { procesarVampirico(quienRecibe, atacanteId); } catch (e) { console.error('[Vampirico]', e); }
     // Hook maestría: si el jugador local inflige daño al líder rival, contar para M2.
@@ -6419,6 +6512,10 @@
       // 2. Mover la carta de counter play al descarte de la IA.
       r.mano.splice(cp.i, 1);
       r.descarte.push(cp.id);
+      // ANIMACIÓN (.txt): el counter de la IA se ve girando en pantalla.
+      if (typeof window.mostrarOverlayCartaJugada === 'function') {
+        try { window.mostrarOverlayCartaJugada(cp.id, 'La IA juega'); } catch (e) {}
+      }
       // 3. La carta del jugador va al descarte (no al campo de batalla).
       //    El maná ya se gastó.
       if (typeof log === 'function') {
@@ -7219,6 +7316,11 @@
   // —— LÍDERES ——
   R('red_lider_01', {
     async alAtacarLider(quien) {
+      // FIX (.txt): Adivina YA NO roba carta al atacar en su forma base.
+      // Solo la forma transformada conserva el robo (y con él el mirar la superior).
+      const zA = zonaJugador(quien);
+      const esEvoA = !!(zA.liderDespierto && liderCarta(quien)?.esEvo);
+      if (!esEvoA) return;
       robar(quien, 1);
       const top = mirarTop(quien, 1)[0];
       if (!top) return;
@@ -7285,7 +7387,11 @@
   });
 
   R('red_lider_02', {
-    alAtacarLider(quien) { robar(quien, 1); },
+    // FIX (.txt): Trump YA NO roba carta al atacar sin transformar.
+    alAtacarLider(quien) {
+      const zT = zonaJugador(quien);
+      if (zT.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
+    },
     activablesLider(quien) {
       if (liderCarta(quien)?.esEvo) return [];
       if (habilidadUsada(claveTurno(quien, 'rl2_act'))) return [];
@@ -7362,7 +7468,11 @@
   });
 
   R('blue_lider_02', {
-    alAtacarLider(quien) { robar(quien, 1); },
+    // FIX (.txt): Hugopima el Maestro YA NO roba carta al atacar sin transformar.
+    alAtacarLider(quien) {
+      const zH = zonaJugador(quien);
+      if (zH.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
+    },
     activablesLider(quien) {
       const z = zonaJugador(quien);
       const esEvo = !!(z.liderDespierto && liderCarta(quien)?.esEvo);
@@ -7429,7 +7539,11 @@
   });
 
   R('green_lider_01', {
-    alAtacarLider(quien) { robar(quien, 1); },
+    // FIX (.txt): Toñi YA NO roba carta al atacar sin transformar.
+    alAtacarLider(quien) {
+      const zTo = zonaJugador(quien);
+      if (zTo.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
+    },
     activablesLider(quien) {
       const z = zonaJugador(quien);
       const esEvo = !!(z.liderDespierto && liderCarta(quien)?.esEvo);
@@ -7500,7 +7614,11 @@
   });
 
   R('green_lider_02', {
-    alAtacarLider(quien) { robar(quien, 1); },
+    // FIX (.txt): Xiao YA NO roba carta al atacar sin transformar.
+    alAtacarLider(quien) {
+      const zX = zonaJugador(quien);
+      if (zX.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
+    },
     activablesLider(quien) {
       if (liderCarta(quien)?.esEvo || habilidadUsada(claveTurno(quien, 'gl2_act'))) return [];
       // FIX: solo mostrar el botón si hay unidades verdes en el campo propio.
@@ -7527,7 +7645,10 @@
 
   R('black_lider_01', {
     alAtacarLider(quien) {
-      robar(quien, 1);
+      // FIX (.txt): Iniciador YA NO roba carta al atacar sin transformar
+      // (solo la forma transformada). El bono por Desafío se mantiene en ambas formas.
+      const zI = zonaJugador(quien);
+      if (zI.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
       // Base y evo: si se jugó un Desafío, +5000 a unidad o líder.
       // Evo (Iniciador, el headmaster): además gana [Crítico] durante este turno.
       // Rework: si el Desafío se juega en turno del rival, el bono permanece hasta el final
@@ -7594,7 +7715,11 @@
   });
 
   R('black_lider_02', {
-    alAtacarLider(quien) { robar(quien, 1); },
+    // FIX (.txt): Mari YA NO roba carta al atacar sin transformar.
+    alAtacarLider(quien) {
+      const zM = zonaJugador(quien);
+      if (zM.liderDespierto && liderCarta(quien)?.esEvo) robar(quien, 1);
+    },
     async alAtacarLiderEvo(quien) {
       // SOMETHING (rework): cuando ataca, elige una unidad rival.
       // Esa unidad no podrá usarse para combar ni bloquear durante este turno.
@@ -8984,9 +9109,8 @@
     async alJugar(quien) {
       // Patroclo: al entrar, el rival descarta 3 cartas de su mano (si tiene menos de 3, descarta las que tenga).
       // Solo se aplica al JUGAR Patroclo, no al ser derrotado ni en turnos posteriores.
-      if (String(liderCarta(quien)?.origen || '').toLowerCase().includes('minecraft') || liderNombre(quien).toLowerCase().includes('minecraft')) {
-        await patrocloDescarteMano(rivalDe(quien));
-      }
+      // BUFF del .txt: eliminada la condición "si tu líder es de origen Minecraft".
+      await patrocloDescarteMano(rivalDe(quien));
     }
   });
   async function patrocloDescarteMano(riv) {
@@ -10191,6 +10315,11 @@
     if ((zonaAtacante.silenciado || 0) > 0) return;
     zonaAtacante.flags = zonaAtacante.flags || {};
     zonaAtacante.flags.vampiricoUsado = true;
+    // STAT: Vampírico activado por el jugador local (logro "Sed de sangre")
+    if (dueno === 'jugador' && typeof _statsJugador !== 'undefined' && _statsJugador) {
+      _statsJugador.danosVampirico = (_statsJugador.danosVampirico || 0) + 1;
+      guardarStats();
+    }
     // Gana 1 vida (máximo 8)
     if ((z.vida?.length || 0) < 8) {
       const nueva = (z.mazo && z.mazo.length) ? z.mazo.pop() : 'desconocida';
@@ -10291,8 +10420,9 @@
       const def = zonaJugador(rivalDe(quien)).batalla[objetivo.index];
       const defReg = def && REGISTRO_EFECTOS[def.id];
       if (def && !def.rested) {
-        // FIX: cualquier carta con puedeSerAtacadoActivo (Kirk, Foxy) puede ser atacada en modo activo.
-        if (defReg?.puedeSerAtacadoActivo || def.id === 'kirk') return true;
+        // FIX: cualquier carta con puedeSerAtacadoActivo (Kirk, Foxy) o con el flag
+        // _debilidad (derivado de Level Up / permanente) puede ser atacada en modo activo.
+        if (defReg?.puedeSerAtacadoActivo || def.id === 'kirk' || def.flags?._debilidad) return true;
         // NUEVOS FRENTES: el líder Azul/Rojo (green_lider_04) puede atacar unidades en activo
         if (atacanteId === 'green_lider_04' && atacanteId === zonaJugador(quien).liderId) return true;
         // NUEVOS FRENTES: Lycanroc puede atacar unidades en activo si tu líder es Rojo o Verde
@@ -10424,8 +10554,22 @@
               const nuevoObj = crearUnidadCampo(nuevo.id, { rested: u.rested });
               nuevoObj.flags = nuevoObj.flags || {};
               nuevoObj.flags._levelUp = true;
+              // FIX: la carta transformada MANTIENE la habilidad Debilidad
+              // (puede ser atacada en modo activo) y sus equipados.
+              nuevoObj.flags._debilidad = true;
+              if (Array.isArray(u.equipados) && u.equipados.length) nuevoObj.equipados = u.equipados.slice();
               nuevoObj._agustinRobadas = u._agustinRobadas;
               z.batalla[i] = nuevoObj;
+              // FIX: el efecto Automático de la nueva carta se dispara
+              // "como si estuviera entrando al campo" (alJugar del motor).
+              // No cuenta como jugada para Sinergia (no se ha "jugado", entra transformada).
+              try {
+                const regNU = REGISTRO_EFECTOS[nuevo.id];
+                if (regNU?.alJugar) {
+                  const rNU = dispatch(nuevo.id, 'alJugar', [quien, nuevo.id, nuevoObj]);
+                  if (rNU && typeof rNU.then === 'function') await rNU;
+                }
+              } catch (eNU) { console.error('[Level Up alJugar]', eNU); }
             }
           }
           // Rico: con carta de Campo en juego gana Doble Ataque (2 ataques por turno)
@@ -11189,6 +11333,11 @@
     log(`${getCardById(pick)?.nombre} niega el ataque.`);
     // Notificación visual de counter
     mostrarNotificacionCounter(getCardById(pick)?.nombre || 'Counter');
+    // ANIMACIÓN (.txt): el counter ataque se ve girando en pantalla
+    // (el tuyo y también el de la IA/rival en su pantalla vía snapshot/efecto).
+    if (typeof window.mostrarOverlayCartaJugada === 'function') {
+      try { window.mostrarOverlayCartaJugada(pick, quien === 'jugador' ? 'Counter Ataque' : 'El rival juega'); } catch (e) {}
+    }
     // Renderizar inmediatamente para que se vea en el descarte
     if (typeof renderizarPartida === 'function') renderizarPartida();
     // En online, sincronizar
@@ -11508,26 +11657,9 @@
 
   // —— 8) MIKEL MERINO —— Activar: Batalla: descartar 1 para +5000 en el combate
   // Lo implementamos como alAtacar (al declarar ataque, preguntar si quiere descartar)
-  R('merino', {
-    async alAtacar(quien, ref, zona) {
-      if (!zona) return;
-      // Una vez por batalla
-      if (habilidadUsada(claveTurno(quien, 'merino_' + (zona._uid || (zona._uid = 'm_' + Date.now() + '_' + Math.random()))))) return;
-      const z = zonaJugador(quien);
-      if (!z.mano.length) return;
-      const ok = await elegirConModal('Mikel Merino: ¿Descartar 1 carta para +5000 esta batalla?', [
-        { label: 'Sí, descartar 1 y ganar +5000', value: true, cardId: 'merino' },
-        { label: 'No', value: false, cardId: 'merino' }
-      ]);
-      if (ok) {
-        await elegirDescarteObligatorio(quien, 'Mikel Merino: elige una carta para descartar');
-        addBuff(zona, 'batalla', 5000);
-        marcarHabilidadUsada(claveTurno(quien, 'merino_' + zona._uid));
-        log('Mikel Merino gana +5000 de poder en esta batalla.');
-        if (typeof renderizarPartida === 'function') renderizarPartida();
-      }
-    }
-  });
+  // FIX: Mikel Merino ya no pregunta automáticamente al atacar. Su "Activar: Batalla"
+  // ahora es un BOTÓN (registro más abajo, junto a los demás activables del motor).
+  R('merino', {});
 
   // —— 9) LAMINE YAMAL —— Doble Ataque (tag auto, ya gestiona el motor)
   R('lamine_yamal', {});
@@ -12885,6 +13017,20 @@
     }
   });
 
+  // FIX: botón de MEGAEVOLUCIÓN para las 4 bases mega (Garchomp, Scizor, Gardevoir y Mawile).
+  // Antes nfActivarMega/nfEjecutarMega existían pero no estaban registradas: al cumplir los
+  // requisitos (Megapiedra equipada, 2 vidas o menos y 2 de maná) NO aparecía el botón.
+  ['garchomp', 'scizor', 'gardevoir', 'mawile'].forEach(_megaBaseId => {
+    R(_megaBaseId, {
+      activables(quien, u) {
+        return nfActivarMega(quien, u);
+      },
+      async ejecutarActivar(key, quien, extra) {
+        await nfEjecutarMega(key, quien, extra);
+      }
+    });
+  });
+
   R('pokeball', {
     async alJugar(quien) {
       const z = zonaJugador(quien);
@@ -13341,6 +13487,111 @@
     }
   });
 
+  // ======================================================================
+  // FIX: cartas de CAMPO con "Activar Principal" — ahora tienen su BOTÓN.
+  // Antes (Squid Games: Clubs Edition, Fuente de Sergio, Happiest Day) su
+  // habilidad no estaba registrada en el motor y no se podía usar nunca.
+  // ======================================================================
+  R('squid_clubs', {
+    activables(quien) {
+      if (estadoPartida?.faseIndex !== 1) return [];
+      if (habilidadUsada(claveTurno(quien, 'squid_clubs_act'))) return [];
+      return [{ key: 'squid_disc', label: 'Squid Games: ambos descartan una unidad y robas 1' }];
+    },
+    async ejecutarActivar(key, quien) {
+      if (key !== 'squid_disc') return;
+      // "Ambos jugadores deberán descartar una unidad o carta de campo en juego"
+      await destruirUnidadPropia(quien, 'Squid Games: elige una unidad propia para descartar');
+      await destruirUnidadPropia(rivalDe(quien), 'Squid Games: el rival descarta una unidad propia');
+      robar(quien, 1);
+      log('Squid Games: Clubs Edition — robas 1 carta.');
+      marcarHabilidadUsada(claveTurno(quien, 'squid_clubs_act'));
+      nfSync();
+    }
+  });
+
+  R('fuente_sergio', {
+    activables(quien) {
+      if (estadoPartida?.faseIndex !== 1) return [];
+      if (habilidadUsada(claveTurno(quien, 'fuente_sergio_act'))) return [];
+      const z = zonaJugador(quien);
+      const grupos = unidadesEnCampo(quien, (u, i, c) => nfNorm(c?.origen || '').includes('grupo') && Number(c?.costeTotal || 0) >= 3);
+      if (grupos.length < 3) return [];
+      return [{ key: 'fuente_bounce', label: 'Fuente de Sergio: devuelve una unidad rival a su mano y roba 1' }];
+    },
+    async ejecutarActivar(key, quien) {
+      if (key !== 'fuente_bounce') return;
+      const riv = rivalDe(quien);
+      const rivOpts = opcionesUnidades(riv);
+      if (!rivOpts.length) { log('Fuente de Sergio: el rival no tiene unidades.'); return; }
+      const idx = await elegirConModal('Fuente de Sergio: elige una unidad rival para devolverla a la mano de su dueño', rivOpts);
+      if (idx != null) {
+        const uB = zonaJugador(riv).batalla[idx];
+        if (uB) {
+          devolverAMano(riv, idx);
+          nfEfectoRival({ tipo: 'devolver-a-mano', index: idx, cardId: uB.id, nombre: 'Fuente de Sergio' });
+          robar(quien, 1);
+          log('Fuente de Sergio: la unidad vuelve a la mano de su dueño y robas 1 carta.');
+        }
+      }
+      marcarHabilidadUsada(claveTurno(quien, 'fuente_sergio_act'));
+      nfSync();
+    }
+  });
+
+  R('happiest_day', {
+    activables(quien) {
+      if (estadoPartida?.faseIndex !== 1) return [];
+      if (habilidadUsada(claveTurno(quien, 'happiest_day_act'))) return [];
+      const z = zonaJugador(quien);
+      if (!(z.descarte || []).length) return [];
+      return [{ key: 'happiest_rec', label: 'Happiest Day: 2 del descarte al mazo y roba 1' }];
+    },
+    async ejecutarActivar(key, quien) {
+      if (key !== 'happiest_rec') return;
+      const z = zonaJugador(quien);
+      const n = Math.min(2, z.descarte.length);
+      for (let k = 0; k < n; k++) {
+        const pick = await elegirConModal(`Happiest Day: elige una carta del descarte para ponerla al fondo de tu mazo (${k + 1}/2)`,
+          z.descarte.map((id, i) => ({ label: getCardById(id)?.nombre || id, value: i, cardId: id })), {});
+        if (pick == null) break;
+        const [idRec] = z.descarte.splice(pick, 1);
+        z.mazo.unshift(idRec);
+      }
+      barajar(quien);
+      robar(quien, 1);
+      log('Happiest Day: cartas de vuelta al mazo y robas 1 carta.');
+      marcarHabilidadUsada(claveTurno(quien, 'happiest_day_act'));
+      nfSync();
+    }
+  });
+
+  // FIX: Mikel Merino — su "Activar: Batalla" pasa a ser un BOTÓN en fase de combate
+  // (antes se preguntaba automáticamente al atacar, sin botón).
+  R('merino', {
+    activables(quien, u, i) {
+      if (estadoPartida?.faseIndex !== 2) return [];
+      if (!u) return [];
+      // Una vez por batalla (misma clave que usaba alAtacar)
+      if (!u._uid) u._uid = `mer_${Date.now()}_${Math.random()}`;
+      if (habilidadUsada(claveTurno(quien, 'merino_' + u._uid))) return [];
+      if (!zonaJugador(quien).mano.length) return [];
+      return [{ key: 'merino_buff', label: 'Mikel Merino: descarta 1 → +5000 esta batalla' }];
+    },
+    async ejecutarActivar(key, quien, extra) {
+      if (key !== 'merino_buff') return;
+      const z = zonaJugador(quien);
+      const u = extra?.index != null ? z.batalla[extra.index] : z.batalla.find(x => x && x.id === 'merino');
+      if (!u) return;
+      if (!u._uid) u._uid = `mer_${Date.now()}_${Math.random()}`;
+      await elegirDescarteObligatorio(quien, 'Mikel Merino: elige una carta para descartar');
+      addBuff(u, 'batalla', 5000);
+      marcarHabilidadUsada(claveTurno(quien, 'merino_' + u._uid));
+      log('Mikel Merino gana +5000 de poder en esta batalla.');
+      nfSync();
+    }
+  });
+
   window.MotorEfectos = {
     init, alJugar, alInicioPrincipal, alAtacar, alDeclararAtaque, alResolverCombate,
     alCombo, alFinTurno, poderCarta, danoDeCarta, costeEfectivo, puedeJugar, puedePagarCosteMana,
@@ -13422,7 +13673,26 @@
             });
         }
         function getCardId(carta) { return carta ? (carta.id || carta.nombre) : null; }
-        function getCardById(id) { return datosCartas.find(c => getCardId(c) === id); }
+        // RENDIMIENTO: lookup por id con Map (O(1)) en vez de find O(n) por carta.
+        // renderizarPartida llama a getCardById decenas de veces por render.
+        let _cardByIdMap = null;
+        function getCardById(id) {
+            if (!_cardByIdMap || _cardByIdMap.size !== datosCartas.length) {
+                _cardByIdMap = new Map();
+                datosCartas.forEach(c => _cardByIdMap.set(getCardId(c), c));
+            }
+            return _cardByIdMap.get(id);
+        }
+        // RENDIMIENTO: mapa id → índice para no hacer datosCartas.indexOf(c) (O(n)) por carta
+        let _cardIndexMap = null;
+        function cardIndexOf(c) {
+            if (!_cardIndexMap || _cardIndexMap.size !== datosCartas.length) {
+                _cardIndexMap = new Map();
+                datosCartas.forEach((cc, ii) => _cardIndexMap.set(cc, ii));
+            }
+            const i = _cardIndexMap.get(c);
+            return i !== undefined ? i : datosCartas.indexOf(c);
+        }
         function totalCartasMazo() { return Object.values(miMazo.cartas).reduce((sum, n) => sum + n, 0); }
         function copiasEnMazo(id) { return miMazo.cartas[id] || 0; }
 
@@ -13467,6 +13737,14 @@
 
         function irAlMenu() {
             cerrarPanel();
+            // Si se sale de la colección a mano en plena selección de carta para el
+            // intercambio, cancelar el modo en silencio (sin reabrir amigos).
+            if (_intercambioSeleccion) {
+                const cb = _intercambioSeleccion.callback;
+                _intercambioSeleccion = null;
+                document.getElementById('intercambio-card-aviso')?.remove();
+                if (cb) cb(null);
+            }
             // BUG FIX: al salir de la colección, resetear todos los filtros y hacer scroll arriba.
             resetFiltros('collection');
             scrollArribaPantalla('collection-wrapper');
@@ -13716,7 +13994,8 @@
         }
 
         function abrirEditorMazo() {
-            limpiarTokensDelMazo();
+            // RENDIMIENTO: limpiarTokensDelMazo ya se llama en editarMazo/crearMazoNuevo;
+            // aquí era redundante (segunda pasada sobre 60 cartas antes de pintar).
             document.getElementById('deck-menu-screen').classList.add('hidden');
             document.getElementById('deck-builder-screen').classList.remove('hidden');
             document.getElementById('deck-name').value = miMazo.nombre || "";
@@ -13780,7 +14059,8 @@
                     });
                     break;
                 case 'origen':
-                    sorted.sort((a, b) => (a.origen || '').localeCompare(b.origen || '') || (a.nombre || '').localeCompare(b.nombre || ''));
+                    // Origen múltiple (ej: Bonnie & Bonnie & Clyde = ["FNAF","Brawl Stars"]): se ordena por su texto unido
+                    sorted.sort((a, b) => origenTextoCarta(a).localeCompare(origenTextoCarta(b)) || (a.nombre || '').localeCompare(b.nombre || ''));
                     break;
                 case 'copias_asc':
                     sorted.sort((a, b) => copiasDe(a) - copiasDe(b) || (a.nombre || '').localeCompare(b.nombre || ''));
@@ -13810,6 +14090,20 @@
         // se tratan como múltiples tipos. La carta pertenece a AMBOS tipos a la vez,
         // así que el filtro de "Animal" muestra las cartas con tipo "Animal", "Animal / Zombie"
         // y "Enderman / Animal". Lo mismo para las sinergias (Lucas cuenta todos los animales).
+        // ===== ORIGEN MÚLTIPLE =====
+        // Una carta puede pertenecer a VARIOS orígenes a la vez (origen como array).
+        // Ej: "Bonnie & Bonnie & Clyde" → origen: ["FNAF", "Brawl Stars"].
+        // Devuelve SIEMPRE un array de strings (aunque el JSON lo guarde como string).
+        function origenListaCarta(carta) {
+            const o = carta?.origen;
+            if (Array.isArray(o)) return o.map(x => String(x || '').trim()).filter(Boolean);
+            const s = String(o || '').trim();
+            return s ? [s] : [];
+        }
+        // Texto del origen para mostrar/ordenar: "FNAF y Brawl Stars"
+        function origenTextoCarta(carta) {
+            return origenListaCarta(carta).join(' y ');
+        }
         function getTiposCarta(carta) {
             // Devuelve un array de tipos individuales (split por "/").
             // Ej: "Zombie / Animal" → ["Zombie", "Animal"]
@@ -13844,8 +14138,9 @@
             if (coste && Number(carta.costeTotal) !== Number(coste)) return false;
             // BUG FIX (v8): filtro de poder (comparación numérica)
             if (poder && Number(carta.poder) !== Number(poder)) return false;
-            // Filtro de origen
-            if (origen && String(carta.origen || '').toLowerCase() !== String(origen).toLowerCase()) return false;
+            // Filtro de origen (soporta orígenes múltiples: la carta pasa si el origen
+            // elegido es CUALQUIERA de los que tiene)
+            if (origen && !origenListaCarta(carta).some(o => o.toLowerCase() === String(origen).toLowerCase())) return false;
             // Filtro de expansión
             if (expansion && String(carta.expansion || '').toLowerCase() !== String(expansion).toLowerCase()) return false;
             // Búsqueda de texto: busca en nombre, habilidades (tag + desc), tipo, personaje, origen
@@ -13913,7 +14208,10 @@
             }
             if (selOri) {
                 const origenes = new Set();
-                datosCartas.forEach(c => { if (c.origen) origenes.add(c.origen); });
+                datosCartas.forEach(c => {
+                    // Orígenes múltiples: cada origen de la carta es una opción propia
+                    origenListaCarta(c).forEach(o => origenes.add(o));
+                });
                 const currentOri = selOri.value;
                 selOri.innerHTML = '<option value="">Todos</option>' +
                     [...origenes].sort((a, b) => a.localeCompare(b)).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
@@ -13943,6 +14241,17 @@
                 origen: oriEl?.value || '',
                 expansion: expEl?.value || ''
             };
+        }
+
+        // RENDIMIENTO: debounce para los buscadores — antes cada tecla reconstruía
+        // TODA la biblioteca (~250 cartas), por eso las letras "iban con retraso".
+        let _debounceBusquedaTimer = null;
+        function buscarConDebounce(prefix) {
+            clearTimeout(_debounceBusquedaTimer);
+            _debounceBusquedaTimer = setTimeout(() => {
+                if (prefix === 'collection') renderizarBiblioteca();
+                else renderizarEditor();
+            }, 160);
         }
 
         function renderizarBiblioteca() {
@@ -13982,7 +14291,7 @@
             const hayFiltros = f.busqueda || f.clase || f.color || f.habilidad || f.tipo || f.coste || f.poder || f.origen || f.expansion;
 
             const renderCard = (c) => {
-                const i = datosCartas.indexOf(c);
+                const i = cardIndexOf(c);
                 const id = getCardId(c);
                 const cantidad = getCantidadCarta(id);
                 const cantidadHtml = esToken(c) ? '' : `<span class="owned-count ${cantidad === 0 ? 'zero' : ''}">${cantidad}</span>`;
@@ -14008,7 +14317,8 @@
                 gu.innerHTML = '';
                 ge.innerHTML = '';
                 gt.innerHTML = '';
-                sortedFiltradas.forEach(c => gl.innerHTML += renderCard(c));
+                // RENDIMIENTO: una sola asignación de innerHTML (antes += por carta = O(n²))
+                gl.innerHTML = sortedFiltradas.map(renderCard).join('');
                 if (sortedFiltradas.length === 0) {
                     gl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#aaa;padding:40px;font-size:14px;">No se encontraron cartas con esos criterios.</div>';
                 }
@@ -14027,10 +14337,11 @@
                 const sortedUnidades = ordenarCartas(unidades, criterio);
                 const sortedExtras = ordenarCartas(extras, criterio);
                 const sortedTokens = ordenarCartas(tokens, criterio);
-                sortedLideres.forEach(c => gl.innerHTML += renderCard(c));
-                sortedUnidades.forEach(c => gu.innerHTML += renderCard(c));
-                sortedExtras.forEach(c => ge.innerHTML += renderCard(c));
-                sortedTokens.forEach(c => gt.innerHTML += renderCard(c));
+                // RENDIMIENTO: una sola asignación de innerHTML por grid (antes += por carta = O(n²))
+                gl.innerHTML = sortedLideres.map(renderCard).join('');
+                gu.innerHTML = sortedUnidades.map(renderCard).join('');
+                ge.innerHTML = sortedExtras.map(renderCard).join('');
+                gt.innerHTML = sortedTokens.map(renderCard).join('');
             }
         }
 
@@ -14071,8 +14382,12 @@
                 libContainer.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#aaa;padding:40px;font-size:14px;">No se encontraron cartas con esos criterios.</div>';
                 return;
             }
+            // RENDIMIENTO: acumular TODO el HTML y asignarlo UNA sola vez
+            // (antes libContainer.innerHTML += por carta = re-parseo O(n²),
+            //  la causa del "parón de 1 segundo" al añadir/quitar cartas).
+            const libHtml = [];
             sortedCartas.forEach(c => {
-                const i = datosCartas.indexOf(c);
+                const i = cardIndexOf(c);
                 const id = getCardId(c);
                 const copiasMazo = copiasEnMazo(id);
                 const copiasBanq = (miMazo.banquillo && miMazo.banquillo[id]) || 0;
@@ -14108,7 +14423,7 @@
                         btnDerecho = `<button class="mini-btn" disabled style="opacity:0.3;">Quitar</button>`;
                     }
                 }
-                libContainer.innerHTML += `
+                libHtml.push(`
                     <div class="deck-card" style="border-color: ${obtenerColorBorde(c.color)}">
                         <div class="deck-card-img" onclick="abrirDetalleMazo(${i})">
                             ${c.img ? `<img src="${c.img}" alt="${escapeHtml(c.nombre)}" style="${bwStyle}">` : ''}
@@ -14120,8 +14435,9 @@
                             ${btnIzquierdo}
                             ${btnDerecho}
                         </div>
-                    </div>`;
+                    </div>`);
             });
+            libContainer.innerHTML = libHtml.join('');
         }
 
         function seleccionarLider(id) {
@@ -14182,10 +14498,11 @@
                 deckContainer.innerHTML = `<div class="deck-empty">Añade entre 50 y 60 cartas. Maximo 4 copias de cada una.</div>`;
             } else {
                 ids.sort((a, b) => (getCardById(a)?.nombre || a).localeCompare(getCardById(b)?.nombre || b));
-                ids.forEach(id => {
+                // RENDIMIENTO: una sola asignación (antes += por carta = re-parseo O(n²))
+                deckContainer.innerHTML = ids.map(id => {
                     const carta = getCardById(id);
-                    if (carta) deckContainer.innerHTML += crearCartaMazo(carta, miMazo.cartas[id], false);
-                });
+                    return carta ? crearCartaMazo(carta, miMazo.cartas[id], false) : '';
+                }).join('');
             }
 
             const valido = lider && total >= 50 && total <= 60;
@@ -14376,7 +14693,7 @@
                         <div class="info-box"><span class="info-label">Clase</span><span class="info-value">${escapeHtml(c.clase || '-')}</span></div>
                         <div class="info-box"><span class="info-label">Personaje</span><span class="info-value">${escapeHtml(c.personaje || 'Desconocido')}</span></div>
                         <div class="info-box"><span class="info-label">Tipo</span><span class="info-value">${escapeHtml(c.tipo || 'Ninguno')}</span></div>
-                        ${c.origen ? `<div class="info-box"><span class="info-label">Origen</span><span class="info-value">${escapeHtml(c.origen)}</span></div>` : ''}
+                        ${origenTextoCarta(c) ? `<div class="info-box"><span class="info-label">Origen</span><span class="info-value">${escapeHtml(origenTextoCarta(c))}</span></div>` : ''}
                         <div class="info-box"><span class="info-label">Poder</span><span class="info-value">${escapeHtml(poder)}</span></div>
                         ${lider ? '' : `<div class="info-box"><span class="info-label">Coste</span><span class="info-value">${escapeHtml(c.costeTotal ?? '-')}</span></div>`}
                         <div class="info-box" style="grid-column: span 2;"><span class="info-label">Rareza</span><span class="info-value rarity-val">${escapeHtml(c.rareza || 'Comun')}</span></div>
@@ -14511,6 +14828,8 @@
 
         // ===== PERFIL =====
         let _cartaFavoritaSeleccion = false;
+        // Selección de carta para INTERCAMBIO desde la colección: { callback, partner }
+        let _intercambioSeleccion = null;
         function abrirPerfil() {
             document.getElementById('profile-overlay').classList.add('active');
             renderizarPerfilPropio();
@@ -14596,6 +14915,9 @@
                         <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
                         <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
                         <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
+                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
+                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
+                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
                     </div>
                 </div>
                 <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
@@ -14843,37 +15165,42 @@
                 mostrarNotificacionReward('Oferta enviada. Esperando respuesta...', 0, '🔄');
             });
         }
-        // Selector de carta propia (excluye tokens y promos)
+        // Selector de carta propia para el intercambio: abre la COLECCIÓN (con buscador
+        // y filtros) y la carta se elige haciendo click en ella, igual que al elegir la
+        // carta favorita. Las promos y los tokens NO se pueden intercambiar.
+        function puedeSerIntercambiada(c) {
+            if (!c || esToken(c)) return false;
+            if (String(c.expansion || '') === 'Promo') return false;
+            // Las promos de Nuevos Frentes (rareza "Promo") tampoco se intercambian
+            if (String(c.rareza || '').toLowerCase().trim() === 'promo') return false;
+            return true;
+        }
         function elegirCartaPropia(titulo, callback) {
             if (!datosCartas || !_inventario) return;
-            const disponibles = datosCartas.filter(c => {
-                if (!c || esToken(c)) return false;
-                if (String(c.expansion || '') === 'Promo') return false;
-                // Las promos de Nuevos Frentes (rareza "Promo") tampoco se intercambian
-                if (String(c.rareza || '').toLowerCase().trim() === 'promo') return false;
-                return (_inventario.cartas[getCardId(c)] || 0) > 0;
-            });
-            if (!disponibles.length) return alert('No tienes cartas intercambiables.');
-            const overlay = document.createElement('div');
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:3450;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:20px;';
-            overlay.innerHTML = `<div style="width:min(900px,96vw);max-height:88vh;overflow:auto;border:2px solid var(--gold);border-radius:20px;background:var(--dark-panel);padding:24px;">
-                <h3 style="color:#fff07c;margin:0 0 6px;font-size:18px;text-transform:uppercase;">${titulo}</h3>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0;">
-                    ${disponibles.map(c => `<img src="${c.img || ''}" title="${escapeHtml(c.nombre || '')} (${c.rareza || ''})" data-cid="${getCardId(c)}" class="int-opt" style="width:72px;height:102px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,.25);cursor:pointer;" onerror="this.style.visibility='hidden'">`).join('')}
-                </div>
-                <div style="text-align:center;">
-                    <button class="plate-btn" id="int-cancel-btn" style="border-color:#ff735e;color:#ff735e;">Cancelar</button>
-                </div>
-            </div>`;
-            document.body.appendChild(overlay);
-            overlay.querySelector('#int-cancel-btn').onclick = () => { overlay.remove(); callback(null); };
-            overlay.querySelectorAll('.int-opt').forEach(img => {
-                img.onclick = () => {
-                    const c = getCardById(img.dataset.cid);
-                    overlay.remove();
-                    callback(c ? { id: img.dataset.cid, nombre: c.nombre, img: c.img, rareza: normalizarRareza(c.rareza), rarezaTexto: c.rareza } : null);
-                };
-            });
+            _intercambioSeleccion = { callback: callback, partner: (_intercambioCon?.username || '') };
+            // Cerrar amigos y abrir la colección
+            cerrarAmigos();
+            irAColeccion();
+            // Banner superior con botón de cancelar
+            const aviso = document.createElement('div');
+            aviso.id = 'intercambio-card-aviso';
+            aviso.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:4000;background:linear-gradient(145deg,#1b7fb8,#0d4a70);color:#eaf7ff;padding:10px 14px 10px 28px;border-radius:999px;font-weight:900;font-size:13.5px;box-shadow:0 0 25px rgba(94,231,255,.55);border:2px solid #5ee7ff;display:flex;align-items:center;gap:14px;max-width:92vw;text-align:center;';
+            aviso.innerHTML = '<span style="flex:1;">🔄 ' + escapeHtml(titulo) + ' — busca la carta y haz click en ella. Las promos no se pueden intercambiar.</span>' +
+                '<button id="intercambio-aviso-cancel" style="background:rgba(0,0,0,.35);border:1px solid #ff735e;color:#ff735e;border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:900;font-size:12px;">Cancelar</button>';
+            document.body.appendChild(aviso);
+            document.getElementById('intercambio-aviso-cancel').onclick = () => cancelarSeleccionIntercambio();
+        }
+        // Cancela el modo de selección de carta para el intercambio
+        function cancelarSeleccionIntercambio() {
+            if (!_intercambioSeleccion) return;
+            const cb = _intercambioSeleccion.callback;
+            _intercambioSeleccion = null;
+            document.getElementById('intercambio-card-aviso')?.remove();
+            if (cb) cb(null);
+            // Volver al menú y reabrir amigos en la pestaña de intercambio
+            if (!document.getElementById('collection-wrapper')?.classList.contains('hidden')) irAlMenu();
+            abrirAmigos();
+            cambiarTabAmigos('intercambio');
         }
         function rechazarIntercambio() {
             document.getElementById('intercambio-recibido-overlay').classList.add('hidden');
@@ -15067,6 +15394,9 @@
                     <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
                     <div class="profile-stat"><div class="profile-stat-label">Counter plays</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
                     <div class="profile-stat"><div class="profile-stat-label">Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
                     <div class="profile-stat" style="background:linear-gradient(145deg,rgba(80,60,0,.5),rgba(40,30,0,.6));border-color:rgba(255,215,0,.4);"><div class="profile-stat-label">🏆 Copas</div><div class="profile-stat-value" style="color:#ffd700;font-size:22px;">${s.copas || 0}</div></div>
                     <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
                     <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
@@ -15354,8 +15684,13 @@
                     rarasUnicas: maxNum(statsLocal.rarasUnicas, statsSupa.rarasUnicas),
                     superRarasUnicas: maxNum(statsLocal.superRarasUnicas, statsSupa.superRarasUnicas),
                     victoriasIADificil: maxNum(statsLocal.victoriasIADificil || 0, statsSupa.victoriasIADificil || 0),
-                    // Logros reclamados: unión de ambos arrays
-                    logrosReclamados: Array.from(new Set([...(statsLocal.logrosReclamados || []), ...(statsSupa.logrosReclamados || [])])),
+                    // Daño especial (Crítico / Doble Golpe / Vampírico)
+                    danosCritico: maxNum(statsLocal.danosCritico || 0, statsSupa.danosCritico || 0),
+                    danosDobleGolpe: maxNum(statsLocal.danosDobleGolpe || 0, statsSupa.danosDobleGolpe || 0),
+                    danosVampirico: maxNum(statsLocal.danosVampirico || 0, statsSupa.danosVampirico || 0),
+                    // Logros reclamados: unión de ambos arrays, SIN los logros de rareza
+                    // reseteados (para que el reset valga también con datos de Supabase)
+                    logrosReclamados: Array.from(new Set([...(statsLocal.logrosReclamados || []), ...(statsSupa.logrosReclamados || [])])).filter(id => !idsLogrosRarezaOcultos().has(id)),
                     // Login: usar el de Supabase (más reciente)
                     ultimoLogin: statsSupa.ultimoLogin ?? statsLocal.ultimoLogin ?? null,
                     loginClaimedHoy: statsSupa.loginClaimedHoy ?? statsLocal.loginClaimedHoy ?? false,
@@ -15974,7 +16309,11 @@
             let n = 0;
             datosCartas.forEach(c => {
                 if (!c || esToken(c)) return;
-                if (String(c.expansion || '') !== 'Promo') return;
+                // FIX: contar TODAS las promos: por expansión "Promo" (Selección Española)
+                // y por rareza "Promo" (las 8 cartas del Camino de Trofeos de NF).
+                const esPromo = String(c.expansion || '') === 'Promo'
+                    || String(c.rareza || '').toLowerCase().trim() === 'promo';
+                if (!esPromo) return;
                 const id = getCardId(c);
                 if ((_inventario.cartas[id] || 0) > 0) n++;
             });
@@ -16005,8 +16344,9 @@
                 const r = contarMaestriasCompletadas('Mundos Cruzados');
                 return r.completadas >= r.total && r.total > 0;
             } },
-            // Título nuevo: todas las maestrías de Nuevos Frentes
-            { id: 'maestro_nuevos_frentes', nombre: 'Maestro de Nuevos Frentes', desc: 'Completa todas las maestrías de Nuevos Frentes', color: '#5ee7ff', check: s => {
+            // Título nuevo: todas las maestrías de Nuevos Frentes — IGUAL DE ESPECIAL que
+            // el de Mundos Cruzados: estrella multicolor arcoíris girando.
+            { id: 'maestro_nuevos_frentes', nombre: 'Maestro de Nuevos Frentes', icon: '🌟', desc: 'Completa todas las maestrías de Nuevos Frentes', color: 'rainbow', especial: true, brillante: true, check: s => {
                 const r = contarMaestriasCompletadas('Nuevos Frentes');
                 return r.completadas >= r.total && r.total > 0;
             } },
@@ -16099,6 +16439,10 @@
             { id: 'reciclar', icon: '♻️', nombre: 'Reciclador', desc: 'Recicla 1 carta', reward: 50, check: s => s.cartasRecicladas >= 1, progress: s => `${Math.min(s.cartasRecicladas,1)}/1` },
             { id: 'counter_master', icon: '🛡️', nombre: 'Counter Master', desc: 'Usa 10 Counter Ataques con éxito', reward: 200, check: s => s.counterPlays >= 10, progress: s => `${Math.min(s.counterPlays,10)}/10` },
             { id: 'bloqueador_experto', icon: '🚧', nombre: 'Bloqueador experto', desc: 'Usa 10 Bloqueadores con éxito', reward: 150, check: s => s.bloqueadores >= 10, progress: s => `${Math.min(s.bloqueadores,10)}/10` },
+            // ===== LOGROS DE DAÑO ESPECIAL: Crítico / Doble Golpe / Vampírico =====
+            { id: 'danio_critico', icon: '🎯', nombre: 'Francotirador', desc: 'Inflige 10 de daño a Líderes con cartas que tengan [Crítico]', reward: 150, check: s => (s.danosCritico || 0) >= 10, progress: s => `${Math.min(s.danosCritico || 0,10)}/10` },
+            { id: 'danio_doble', icon: '⚔️', nombre: 'Doble o nada', desc: 'Inflige 15 de daño a Líderes con cartas que tengan [Doble Golpe] (Triple Golpe también cuenta)', reward: 150, check: s => (s.danosDobleGolpe || 0) >= 15, progress: s => `${Math.min(s.danosDobleGolpe || 0,15)}/15` },
+            { id: 'danio_vampirico', icon: '🩸', nombre: 'Sed de sangre', desc: 'Activa [Vampírico] 3 veces dañando al Líder rival (te robas vidas)', reward: 150, check: s => (s.danosVampirico || 0) >= 3, progress: s => `${Math.min(s.danosVampirico || 0,3)}/3` },
             // Bug fix: el logro 'tutorial_completado' NO da monedas (reward: 0).
             // Las 500 monedas se dan SOLO desde completarTutorial con flag doble.
             { id: 'tutorial_completado', icon: '🎓', nombre: 'Graduado', desc: 'Completa todos los tutoriales (la recompensa de 500 GamingCoins se da automáticamente al completarlos)', reward: 0, check: s => {
@@ -16123,8 +16467,8 @@
                 const r = contarMaestriasCompletadas('Mundos Cruzados');
                 return `${r.completadas}/${r.total}`;
             } },
-            // ===== LOGRO: título de Nuevos Frentes =====
-            { id: 'titulo_maestro_nuevos_frentes', icon: '🔷', nombre: 'Título: Maestro de Nuevos Frentes', desc: 'Completa TODAS las maestrías de Nuevos Frentes para desbloquear el título "Maestro de Nuevos Frentes"', reward: 0, esTitulo: true, tituloId: 'maestro_nuevos_frentes', check: s => {
+            // ===== LOGRO: título de Nuevos Frentes — ESPECIAL (multicolor, estrella girando) =====
+            { id: 'titulo_maestro_nuevos_frentes', icon: '🌟', nombre: 'Título: Maestro de Nuevos Frentes', desc: 'Completa TODAS las maestrías de Nuevos Frentes para desbloquear el título especial "Maestro de Nuevos Frentes" (estrella arcoíris)', reward: 0, esTitulo: true, tituloId: 'maestro_nuevos_frentes', especial: true, check: s => {
                 const r = contarMaestriasCompletadas('Nuevos Frentes');
                 return r.completadas >= r.total && r.total > 0;
             }, progress: s => {
@@ -16161,6 +16505,43 @@
         let _statsJugador = null;
         let _misionesState = null;
 
+        // ===== RESET DE LOGROS DE RAREZAS (una sola vez) =====
+        // Los logros "todas las X" de rareza (comunes, infrecuentes, raras, súper raras,
+        // ultra raras) que ya estuvieran reclamados vuelven a estar SIN RECLAMAR para
+        // poder volver a hacerlos. Si el jugador vuelve a reclamar uno, se quita de la
+        // lista de ocultos y ya no se resetea más.
+        const IDS_LOGROS_RAREZA_RESET = ['todas_comunes', 'todas_infrecuentes', 'todas_raras', 'todas_super_raras', 'todas_ultra_raras'];
+        function idsLogrosRarezaOcultos() {
+            try {
+                const arr = JSON.parse(localStorage.getItem('gc_logros_rareza_reset_v1') || '[]');
+                return new Set(Array.isArray(arr) ? arr : []);
+            } catch (e) { return new Set(); }
+        }
+        function iniciarResetLogrosRareza() {
+            try {
+                if (!localStorage.getItem('gc_logros_rareza_reset_v1')) {
+                    localStorage.setItem('gc_logros_rareza_reset_v1', JSON.stringify(IDS_LOGROS_RAREZA_RESET));
+                }
+            } catch (e) { return; }
+            if (_statsJugador && Array.isArray(_statsJugador.logrosReclamados)) {
+                const ocultos = idsLogrosRarezaOcultos();
+                if (_statsJugador.logrosReclamados.some(id => ocultos.has(id))) {
+                    _statsJugador.logrosReclamados = _statsJugador.logrosReclamados.filter(id => !ocultos.has(id));
+                    guardarStats();
+                }
+            }
+        }
+        // Al reclamar de nuevo un logro de rareza reseteado, dejar de ocultarlo
+        function desocultarLogroRareza(id) {
+            try {
+                const ocultos = idsLogrosRarezaOcultos();
+                if (ocultos.has(id)) {
+                    ocultos.delete(id);
+                    localStorage.setItem('gc_logros_rareza_reset_v1', JSON.stringify([...ocultos]));
+                }
+            } catch (e) {}
+        }
+
         function cargarStats() {
             try {
                 const data = localStorage.getItem('gc_tcg_stats');
@@ -16184,7 +16565,7 @@
                 _statsJugador = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, copas: 0, partidasCompetitivas: 0, logrosReclamados: [], ultimoLogin: null, loginClaimedHoy: false, primeraVictoriaHoy: false, tutorialRewardClaimed: false };
             }
             // Migración: asegurar que todos los campos numéricos existen (evita NaN en logros)
-            const _defaultsStats = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, ultraRarasUnicas: 0, victoriasIADificil: 0, victoriasCompetitivas: 0, copas: 0, partidasCompetitivas: 0, transformaciones: 0, recompensasCopasReclamadas: [], tutorialRewardClaimed: false };
+            const _defaultsStats = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, danosCritico: 0, danosDobleGolpe: 0, danosVampirico: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, ultraRarasUnicas: 0, victoriasIADificil: 0, victoriasCompetitivas: 0, copas: 0, partidasCompetitivas: 0, transformaciones: 0, recompensasCopasReclamadas: [], tutorialRewardClaimed: false };
             let _statsCambiados = false;
             for (const k in _defaultsStats) {
                 if (_statsJugador[k] === undefined || _statsJugador[k] === null || (typeof _statsJugador[k] === 'number' && isNaN(_statsJugador[k]))) {
@@ -16198,6 +16579,10 @@
             // Bug fix: migrar tutorialCompletadoRecompensa (doble flag para evitar repetción de recompensa)
             if (_statsJugador.tutorialCompletadoRecompensa === undefined) { _statsJugador.tutorialCompletadoRecompensa = _statsJugador.tutorialRewardClaimed || false; _statsCambiados = true; }
             if (_statsCambiados) guardarStats();
+            // RESET DE LOGROS DE RAREZAS (una sola vez): los logros "Todas las comunes,
+            // infrecuentes, raras, súper raras y ultra raras" que ya estuvieran
+            // reclamados vuelven a estar SIN RECLAMAR para poder volver a hacerlos.
+            iniciarResetLogrosRareza();
             // Cargar misiones
             try {
                 const mdata = localStorage.getItem('gc_tcg_misiones');
@@ -16334,30 +16719,59 @@
         // Rango por índice para navegar el camino de trofeos
         function obtenerRangoPorIndice(i) { return RANGOS_COPAS[Math.max(0, Math.min(RANGOS_COPAS.length - 1, i))]; }
 
-        // Recompensas del camino de trofeos (umbral de copas -> premio)
-        // Las 8 cartas PROMO nuevas se reparten entre los rangos (4 copias de cada,
-        // y no se pueden fabricar ni reciclar). También hay sobres, GamingCoins y Club Energy.
+        // Recompensas del camino de trofeos (umbral de copas -> premio).
+        // REWORK: 7 recompensas POR RANGO (6 rangos = 42 hitos). Las 8 cartas PROMO
+        // nuevas se reparten entre los rangos (4 copias de cada, ni se fabrican ni se
+        // reciclan). También hay sobres de ambas expansiones, GamingCoins y Club Energy.
         const RECOMPENSAS_COPAS = [
-            { copas: 10,  tipo: 'coins', cantidad: 150,  desc: '150 GamingCoins' },
-            { copas: 20,  tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
-            { copas: 35,  tipo: 'energy', cantidad: 150, desc: '150 Club Energy' },
-            { copas: 50,  tipo: 'carta', id: 'dee_dee', copias: 4, desc: 'Dee Dee ×4 (PROMO)' },
-            { copas: 80,  tipo: 'carta', id: 'cientificos', copias: 4, desc: 'Científicos ×4 (PROMO)' },
-            { copas: 100, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
-            { copas: 120, tipo: 'coins', cantidad: 300,  desc: '300 GamingCoins' },
-            { copas: 145, tipo: 'carta', id: 'netanyahu', copias: 4, desc: 'Netanyahu ×4 (PROMO)' },
-            { copas: 170, tipo: 'carta', id: 'el_viejo', copias: 4, desc: 'El viejo ×4 (PROMO)' },
-            { copas: 200, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
-            { copas: 235, tipo: 'energy', cantidad: 300, desc: '300 Club Energy' },
-            { copas: 270, tipo: 'carta', id: 'caza_codigos', copias: 4, desc: 'Caza de Códigos ×4 (PROMO)' },
-            { copas: 310, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
-            { copas: 350, tipo: 'coins', cantidad: 500,  desc: '500 GamingCoins' },
-            { copas: 380, tipo: 'carta', id: 'manuel_aleman', copias: 4, desc: 'Manuel Alemán ×4 (PROMO)' },
-            { copas: 440, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
-            { copas: 499, tipo: 'carta', id: 'hooligans', copias: 4, desc: 'Hooligans ×4 (PROMO)' },
-            { copas: 500, tipo: 'carta', id: 'television', copias: 4, desc: 'Televisión ×4 (PROMO)' },
-            { copas: 550, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
-            { copas: 600, tipo: 'coins', cantidad: 1000, desc: '1000 GamingCoins' }
+            // ===== BRONCE (0-79) =====
+            { copas: 5,   tipo: 'coins', cantidad: 100,  desc: '100 GamingCoins' },
+            { copas: 15,  tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 25,  tipo: 'energy', cantidad: 100, desc: '100 Club Energy' },
+            { copas: 35,  tipo: 'coins', cantidad: 200,  desc: '200 GamingCoins' },
+            { copas: 45,  tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 60,  tipo: 'energy', cantidad: 150, desc: '150 Club Energy' },
+            { copas: 75,  tipo: 'carta', id: 'dee_dee', copias: 4, desc: 'Dee Dee ×4 (PROMO)' },
+            // ===== PLATA (80-169) =====
+            { copas: 85,  tipo: 'coins', cantidad: 250,  desc: '250 GamingCoins' },
+            { copas: 95,  tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
+            { copas: 105, tipo: 'energy', cantidad: 150, desc: '150 Club Energy' },
+            { copas: 120, tipo: 'carta', id: 'cientificos', copias: 4, desc: 'Científicos ×4 (PROMO)' },
+            { copas: 135, tipo: 'coins', cantidad: 350,  desc: '350 GamingCoins' },
+            { copas: 150, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 168, tipo: 'carta', id: 'netanyahu', copias: 4, desc: 'Netanyahu ×4 (PROMO)' },
+            // ===== ORO (170-269) =====
+            { copas: 175, tipo: 'coins', cantidad: 400,  desc: '400 GamingCoins' },
+            { copas: 190, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 205, tipo: 'energy', cantidad: 200, desc: '200 Club Energy' },
+            { copas: 220, tipo: 'carta', id: 'el_viejo', copias: 4, desc: 'El viejo ×4 (PROMO)' },
+            { copas: 240, tipo: 'coins', cantidad: 500,  desc: '500 GamingCoins' },
+            { copas: 255, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
+            { copas: 268, tipo: 'energy', cantidad: 300, desc: '300 Club Energy' },
+            // ===== PLATINO (270-379) =====
+            { copas: 272, tipo: 'coins', cantidad: 500,  desc: '500 GamingCoins' },
+            { copas: 285, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
+            { copas: 300, tipo: 'energy', cantidad: 250, desc: '250 Club Energy' },
+            { copas: 315, tipo: 'carta', id: 'caza_codigos', copias: 4, desc: 'Caza de Códigos ×4 (PROMO)' },
+            { copas: 335, tipo: 'coins', cantidad: 600,  desc: '600 GamingCoins' },
+            { copas: 355, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 378, tipo: 'energy', cantidad: 400, desc: '400 Club Energy' },
+            // ===== DIAMANTE (380-499) =====
+            { copas: 382, tipo: 'coins', cantidad: 600,  desc: '600 GamingCoins' },
+            { copas: 395, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
+            { copas: 410, tipo: 'energy', cantidad: 300, desc: '300 Club Energy' },
+            { copas: 425, tipo: 'carta', id: 'manuel_aleman', copias: 4, desc: 'Manuel Alemán ×4 (PROMO)' },
+            { copas: 445, tipo: 'coins', cantidad: 750,  desc: '750 GamingCoins' },
+            { copas: 465, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 495, tipo: 'carta', id: 'hooligans', copias: 4, desc: 'Hooligans ×4 (PROMO)' },
+            // ===== OBSIDIANA (500+) =====
+            { copas: 505, tipo: 'carta', id: 'television', copias: 4, desc: 'Televisión ×4 (PROMO)' },
+            { copas: 525, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' },
+            { copas: 550, tipo: 'coins', cantidad: 800,  desc: '800 GamingCoins' },
+            { copas: 575, tipo: 'energy', cantidad: 500, desc: '500 Club Energy' },
+            { copas: 600, tipo: 'sobre', expansion: 'mundos', desc: 'Sobre de Mundos Cruzados' },
+            { copas: 650, tipo: 'coins', cantidad: 1000, desc: '1000 GamingCoins' },
+            { copas: 700, tipo: 'sobre', expansion: 'nf', desc: 'Sobre de Nuevos Frentes' }
         ];
 
         // Aplica una variación de copas y muestra notificación si se cambia de rango
@@ -16471,44 +16885,65 @@
             const prevAlcanzado = copas >= rango.min;
             const proxMin = rango.max === Infinity ? rango.min : (rango.max + 1);
             const siguienteRango = obtenerRangoPorIndice(_caminoTrofeosIdx + 1);
-            const progreso = rango.max === Infinity ? Math.max(0, copas - rango.min)
-                : Math.min(100, Math.round(((copas - rango.min) / Math.max(1, (Math.min(rango.max, copas >= rango.min ? rango.max : rango.min) - rango.min))) * 100));
-            const pct = rango.max === Infinity ? 100 : Math.max(0, Math.min(100, Math.round(((copas - rango.min) / (rango.max + 1 - rango.min)) * 100)));
+            const pct = rango.max === Infinity ? Math.max(0, Math.min(100, Math.round(((copas - rango.min) / 200) * 100))) : Math.max(0, Math.min(100, Math.round(((copas - rango.min) / (rango.max + 1 - rango.min)) * 100)));
             const reclamadas = (_statsJugador && _statsJugador.recompensasCopasReclamadas) || [];
-            // Recompensas que pertenecen a ESTE rango
+            // Recompensas que pertenecen a ESTE rango (7 por rango)
             const recs = RECOMPENSAS_COPAS.filter(r => r.copas >= rango.min && r.copas <= rango.max);
             const iconoUrl = 'https://hugopima.github.io/gctcg-assets/imagenes/' + rango.img;
+            // ===== LÍNEA DE RECOMPENSAS: posición proporcional de cada hito dentro del rango =====
+            const spanMin = rango.min;
+            const spanMax = rango.max === Infinity ? (rango.min + 200) : (rango.max + 1);
+            const posPct = (umbral) => Math.max(0, Math.min(96.5, ((umbral - spanMin) / (spanMax - spanMin)) * 100));
+            const iconoDe = (r) => r.tipo === 'coins' ? '🪙' : (r.tipo === 'energy' ? '⚡' : (r.tipo === 'carta' ? '🃏' : '📦'));
+            const lineaMarkers = recs.map(r => {
+                const conseguido = copas >= r.copas;
+                const reclamada = reclamadas.includes(r.copas);
+                const esCarta = r.tipo === 'carta';
+                const cDatos = esCarta ? getCardById(r.id) : null;
+                return `<div class="ct-marker ${conseguido ? 'reached' : ''} ${reclamada ? 'claimed' : ''} ${esCarta ? 'is-card' : ''}"
+                        style="left:${posPct(r.copas)}%;"
+                        onclick="abrirDetalleRecompensaCopas(${r.copas})"
+                        title="${r.desc} — a las ${r.copas} copas">
+                        ${esCarta && cDatos ? `<img class="ct-marker-card-img" src="${cDatos.img || ''}" alt="${escapeHtml(cDatos.nombre || '')}" onerror="this.style.display='none'">` : `<span class="ct-marker-icon">${iconoDe(r)}</span>`}
+                        <span class="ct-marker-num">${r.copas}</span>
+                    </div>`;
+            }).join('');
+            // ===== FILA DE RECOMPENSAS (clickables, con estado) =====
             const recHtml = recs.map(r => {
                 const conseguido = copas >= r.copas;
                 const reclamada = reclamadas.includes(r.copas);
-                let icono = r.tipo === 'coins' ? '🪙' : (r.tipo === 'energy' ? '⚡' : (r.tipo === 'carta' ? '🃏' : '📦'));
-                let estado = '';
-                if (reclamada) estado = '<span style="color:#4ee06a;font-weight:900;">✓ Reclamada</span>';
-                else if (conseguido) estado = `<button class="plate-btn" style="padding:8px 18px;font-size:13px;" onclick="reclamarRecompensaCopas(${r.copas})">Reclamar</button>`;
-                else estado = `<span style="color:#888;font-size:12px;">🔒 ${r.copas} copas</span>`;
-                return `<div class="ct-reward ${conseguido ? 'done' : ''} ${reclamada ? 'claimed' : ''}">
-                    <div class="ct-reward-icon">${icono}</div>
-                    <div class="ct-reward-info"><div class="ct-reward-name">${r.desc}</div><div class="ct-reward-sub">A las ${r.copas} copas</div></div>
-                    <div class="ct-reward-action">${estado}</div>
-                </div>`;
+                const estado = reclamada ? '<span class="ct-tile-estado ok">✓ Reclamada</span>'
+                    : (conseguido ? '<span class="ct-tile-estado ready">¡Disponible!</span>'
+                    : `<span class="ct-tile-estado">🔒 ${r.copas} copas</span>`);
+                return `<div class="ct-tile ${conseguido ? 'done' : ''} ${reclamada ? 'claimed' : ''} ${r.tipo === 'carta' ? 'is-card' : ''}"
+                        onclick="abrirDetalleRecompensaCopas(${r.copas})">
+                        <div class="ct-tile-icon">${iconoDe(r)}</div>
+                        <div class="ct-tile-name">${r.desc}</div>
+                        ${estado}
+                    </div>`;
             }).join('');
             ov.querySelector('.ct-body').innerHTML = `
-                <div class="ct-rank-stage ${rango.id}">
+                <div class="ct-rank-stage ${rango.id} ${esActual ? 'is-current' : ''}">
                     <div class="ct-shield-wrap ${esActual ? 'current' : ''} ${prevAlcanzado ? 'reached' : 'locked'}">
                         <img src="${iconoUrl}" alt="${rango.nombre}" class="ct-shield-img" onerror="this.style.display='none';this.parentElement.classList.add('emoji-fallback');">
                         <div class="ct-shield-emoji">${rango.icono}</div>
                         <div class="ct-shine"></div>
                     </div>
                     <div class="ct-rank-name" style="color:${rango.color};text-shadow:0 0 18px ${rango.color}66;">${rango.nombre.toUpperCase()}</div>
+                    <div class="ct-rank-sub">${rango.min === 0 ? '0' : rango.min}${rango.max === Infinity ? '+' : ' – ' + rango.max} copas ${esActual ? '· <b style="color:#fff07c">' + copas + ' copas ahora mismo</b>' : ''}</div>
                     ${esActual ? `<div class="ct-current-badge">TU RANGO ACTUAL</div>` : (prevAlcanzado ? `<div class="ct-reached-badge">Rango alcanzado</div>` : `<div class="ct-locked-badge">🔒 Bloqueado</div>`)}
                 </div>
-                <div class="ct-progress-wrap">
-                    <div class="ct-progress-bar"><div class="ct-progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${rango.color}88,${rango.color});"></div></div>
-                    <div class="ct-progress-text">${copas} copas ${rango.max === Infinity ? '· Sin límite' : '· Siguiente rango a ' + proxMin + ' copas (' + siguienteRango.nombre + ')'}</div>
+                <div class="ct-line-zone">
+                    <div class="ct-line-track">
+                        <div class="ct-line-fill" style="width:${pct}%;background:linear-gradient(90deg,${rango.color}55,${rango.color});"></div>
+                        ${lineaMarkers}
+                        <div class="ct-you-dot" style="left:${pct}%;" title="Tus copas: ${copas}"><span>TÚ ${copas}</span></div>
+                    </div>
+                    <div class="ct-line-labels"><span>${rango.min === 0 ? '0' : rango.min} copas</span><span>${rango.max === Infinity ? 'Sin límite' : rango.max + '+'}</span></div>
                 </div>
-                <div class="ct-rewards">${recHtml || '<div style="color:#888;text-align:center;padding:20px;">Sin recompensas en este rango</div>'}</div>
+                <div class="ct-rewards-strip">${recHtml || '<div style="color:#888;text-align:center;padding:20px;">Sin recompensas en este rango</div>'}</div>
+                <div class="ct-line-hint">👆 Pulsa una recompensa (o su indicador en la línea) para verla. Las cartas PROMO se muestran en grande al pulsarlas.</div>
             `;
-            ov.querySelector('.ct-rank-name').style.color = rango.color;
             // Contador de copas del header
             const copasNum = document.getElementById('ct-copas-num');
             if (copasNum) copasNum.textContent = copas;
@@ -16523,6 +16958,58 @@
                 dots.innerHTML = RANGOS_COPAS.map((r, i) => `<span class="${i === _caminoTrofeosIdx ? 'on' : ''}" onclick="_caminoTrofeosIdx=${i};pintarCaminoTrofeos()" title="${r.nombre}"></span>`).join('');
             }
         }
+
+        // ===== DETALLE DE UNA RECOMPENSA (popup sobre el camino de trofeos) =====
+        // Para las cartas PROMO se ve la carta en grande; para lo demás, su info.
+        // Desde el popup se puede reclamar si ya tienes las copas necesarias.
+        function abrirDetalleRecompensaCopas(umbral) {
+            const ov = document.getElementById('camino-trofeos-overlay');
+            if (!ov) return;
+            const rec = RECOMPENSAS_COPAS.find(r => r.copas === umbral);
+            if (!rec) return;
+            const copas = (_statsJugador && _statsJugador.copas) || 0;
+            const reclamadas = (_statsJugador && _statsJugador.recompensasCopasReclamadas) || [];
+            const conseguido = copas >= rec.copas;
+            const reclamada = reclamadas.includes(rec.copas);
+            let centro = '';
+            if (rec.tipo === 'carta') {
+                const c = getCardById(rec.id);
+                if (c) {
+                    centro = `
+                        <div class="ctd-card"><img src="${c.img || ''}" alt="${escapeHtml(c.nombre || '')}" onerror="this.style.display='none'"></div>
+                        <div class="ctd-card-name">${escapeHtml(c.nombre || rec.id)}</div>
+                        ${c.lore ? `<div class="ctd-card-lore">${escapeHtml(c.lore)}</div>` : ''}`;
+                } else {
+                    centro = `<div class="ctd-card"><div class="ctd-noimg">🃏</div></div>`;
+                }
+            } else if (rec.tipo === 'sobre') {
+                const img = rec.expansion === 'nf' ? 'pack3.png' : 'pack.png';
+                centro = `<div class="ctd-card"><img src="https://hugopima.github.io/gctcg-assets/imagenes/${img}" alt="Sobre" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=ctd-noimg>📦</div>';"></div>`;
+            } else {
+                const icono = rec.tipo === 'coins' ? '🪙' : '⚡';
+                centro = `<div class="ctd-card"><div class="ctd-noimg">${icono}</div></div>`;
+            }
+            const estado = reclamada ? '<span class="ct-tile-estado ok" style="font-size:15px;">✓ Reclamada</span>'
+                : (conseguido ? `<button class="plate-btn" style="padding:12px 30px;font-size:16px;" onclick="reclamarRecompensaCopas(${rec.copas});abrirDetalleRecompensaCopas(${rec.copas})">Reclamar ahora</button>`
+                : `<span class="ct-tile-estado" style="font-size:15px;">🔒 Consigue ${rec.copas} copas para reclamarla (tienes ${copas})</span>`);
+            let detail = ov.querySelector('.ct-detail');
+            if (!detail) {
+                detail = document.createElement('div');
+                detail.className = 'ct-detail';
+                detail.onclick = (e) => { if (e.target === detail) detail.classList.remove('open'); };
+                ov.querySelector('.ct-panel').appendChild(detail);
+            }
+            detail.innerHTML = `
+                <div class="ct-detail-box">
+                    <button class="ctd-close" onclick="this.closest('.ct-detail').classList.remove('open')">×</button>
+                    ${centro}
+                    <div class="ctd-desc">${rec.desc}</div>
+                    <div class="ctd-sub">Recompensa a las ${rec.copas} copas</div>
+                    <div class="ctd-accion">${estado}</div>
+                </div>`;
+            detail.classList.add('open');
+        }
+        window.abrirDetalleRecompensaCopas = abrirDetalleRecompensaCopas;
         function abrirPerfilDesdeCamino() { cerrarCaminoTrofeos(); abrirPerfil(); }
 
         // Modal del evento (al hacer click en la notificación)
@@ -16624,7 +17111,15 @@
                 if (!c || esToken(c)) return;
                 const id = getCardId(c);
                 if (_inventario.cartas[id] && _inventario.cartas[id] > 0) {
+                    // FIX: las PROMOS NO cuentan para los logros de rarezas
+                    // (Común/Infrecuente/Rara/Súper Rara/Ultra Rara). Ya se excluyen
+                    // también en contarRarezasTotales (lado de totales), así ambos
+                    // lados quedan consistentes. Sí cuentan para el total de cartas
+                    // únicas y para su propio logro de promos.
+                    const esPromo = String(c.expansion || '') === 'Promo'
+                        || String(c.rareza || '').toLowerCase().trim() === 'promo';
                     unicas++;
+                    if (esPromo) return;
                     const r = normalizarRareza(c.rareza);
                     if (r === 'comun') com++;
                     else if (r === 'infrecuente') inf++;
@@ -16759,6 +17254,7 @@
             const l = LOGROS.find(x => x.id === id);
             if (!l || !l.check(_statsJugador) || _statsJugador.logrosReclamados.includes(id)) return;
             _statsJugador.logrosReclamados.push(id);
+            desocultarLogroRareza(id); // si estaba oculto por el reset de rarezas, ya vale
             // Si es un logro de título, no dar monedas (reward=0), solo desbloquear el título.
             if (l.esTitulo) {
                 mostrarNotificacionReward('¡Título desbloqueado: ' + l.nombre.replace('Título: ', '') + '!', 0, '🏷️');
@@ -17381,7 +17877,12 @@
                 fase: 'pack',           // 'pack' | 'revelando' | 'resumen' | 'cambiar-sobre'
                 totalSobres: sobres.length,
                 todosLosSobres: JSON.parse(JSON.stringify(sobres)),  // copia para mega resumen
-                tipoSobre: tipoSobre || 'mundos'  // para elegir la imagen del pack
+                tipoSobre: tipoSobre || 'mundos',  // para elegir la imagen del pack
+                // CARTELITO NUEVO: instantánea del inventario ANTES de abrir nada.
+                // Una carta es "NUEVA" si no estaba aquí (las cartas se añaden al
+                // inventario en el resumen de CADA sobre, así que hay que mirar
+                // esta copia y no el inventario vivo).
+                poseidasAntes: Object.assign({}, _inventario ? _inventario.cartas : {})
             };
             const overlay = document.getElementById('pack-opening-overlay');
             overlay.classList.add('active');
@@ -17441,6 +17942,14 @@
         }
 
         // Mostrar la pila de cartas: la primera boca abajo, el resto detrás (desplazadas)
+        // CARTELITO NUEVO: ¿esta carta no estaba en el inventario antes de abrir la sesión de sobres?
+        function esCartaNuevaEnSobre(carta) {
+            if (!_packState || !_packState.poseidasAntes || !carta) return false;
+            const id = getCardId(carta);
+            if (!id) return false;
+            return !(_packState.poseidasAntes[id] > 0);
+        }
+
         function mostrarPilaCartas() {
             const stage = document.getElementById('pack-stage');
             const navBtn = document.getElementById('pack-nav-btn');
@@ -17476,6 +17985,7 @@
                     <div class="card-face card-front">
                         <img src="${carta.img || ''}" alt="${escapeHtml(carta.nombre || '')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22392%22><rect width=%22280%22 height=%22392%22 fill=%22%23333%22/><text x=%22140%22 y=%22196%22 fill=%22white%22 font-size=%2220%22 text-anchor=%22middle%22>${escapeHtml(carta.nombre || 'Carta')}</text></svg>'">
                     </div>
+                    ${esActual && esCartaNuevaEnSobre(carta) ? '<div class="nuevo-badge">¡NUEVO!</div>' : ''}
                     ${esActual ? `<div class="rarity-banner ${rarezaClase}" id="rarity-banner-${i}">${textoRareza(rareza)}</div>` : ''}
                 </div>`;
             }
@@ -17779,6 +18289,7 @@
                     <div class="card-face card-front">
                         <img src="${carta.img || ''}" alt="${escapeHtml(carta.nombre || '')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22392%22><rect width=%22280%22 height=%22392%22 fill=%22%23333%22/><text x=%22140%22 y=%22196%22 fill=%22white%22 font-size=%2220%22 text-anchor=%22middle%22>${escapeHtml(carta.nombre || 'Carta')}</text></svg>'">
                     </div>
+                    ${esActual && esCartaNuevaEnSobre(carta) ? '<div class="nuevo-badge">¡NUEVO!</div>' : ''}
                     ${esActual ? `<div class="rarity-banner ${rarezaClase}" id="rarity-banner-${i}">${textoRareza(rareza)}</div>` : ''}
                 </div>`;
             }
@@ -17847,6 +18358,7 @@
                 const clase = claseRareza(r);
                 const texto = r === 'ultra rara' ? 'Ultra Rara' : (r === 'super rara' ? 'Súper Rara' : (r.charAt(0).toUpperCase() + r.slice(1)));
                 return `<div class="summary-card ${clase}">
+                    ${esCartaNuevaEnSobre(item.carta) ? '<div class="nuevo-badge">¡NUEVO!</div>' : ''}
                     <img src="${item.carta.img || ''}" alt="${escapeHtml(item.carta.nombre || '')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22150%22><rect width=%22100%22 height=%22150%22 fill=%22%23333%22/></svg>'">
                     <div class="summary-rarity">${texto}</div>
                 </div>`;
@@ -17912,6 +18424,7 @@
                     const clase = claseRareza(r);
                     const texto = r === 'ultra rara' ? 'UR' : (r === 'super rara' ? 'SR' : (r === 'rara' ? 'R' : (r === 'infrecuente' ? 'I' : 'C')));
                     return `<div class="mega-summary-card ${clase}">
+                        ${esCartaNuevaEnSobre(item.carta) ? '<div class="nuevo-badge">¡NUEVO!</div>' : ''}
                         <img src="${item.carta.img || ''}" alt="${escapeHtml(item.carta.nombre || '')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22150%22><rect width=%22100%22 height=%22150%22 fill=%22%23333%22/></svg>'">
                         <div class="ms-rarity">${texto}</div>
                     </div>`;
@@ -18504,6 +19017,10 @@
                         if (manoIdx >= 0) estadoPartida.jugador.mano.splice(manoIdx, 1);
                         estadoPartida.jugador.descarte.push(data.cardIdNegada);
                         estadoPartida.log = `¡Counter Play del rival! Tu carta "${data.nombre || ''}" es negada y va al descarte.`;
+                        // ANIMACIÓN: se ve el counter del rival girando en pantalla.
+                        if (data.counterCardId && typeof mostrarOverlayCartaJugada === 'function') {
+                            try { mostrarOverlayCartaJugada(data.counterCardId, 'El rival juega'); } catch (e) {}
+                        }
                         renderizarPartida();
                     }
                 } else if (data.tipo === 'poner-mana' || data.tipo === 'combo' || data.tipo === 'cambiar-fase' || data.tipo === 'counter-play') {
@@ -20331,6 +20848,10 @@
                 estadoPartida.rival.descarte.push(cardIdNegada);
             }
             MotorEfectos.log(`¡Counter Play! La carta del rival "${cartaRival?.nombre || cardIdNegada}" es negada y va al descarte.`);
+            // ANIMACIÓN (.txt): tu counter play se ve girando en pantalla.
+            if (typeof mostrarOverlayCartaJugada === 'function') {
+                try { mostrarOverlayCartaJugada(id, 'Counter Play'); } catch (e) {}
+            }
             // La carta de counter play va al descarte
             estadoPartida.jugador.descarte.push(id);
             estadoPartida.jugador.mano.splice(currentHandIndex, 1);
@@ -20346,7 +20867,7 @@
             }
             // Notificar al rival para que envíe su carta al descarte
             if (estadoPartida.modo === 'online' && _socketOnline) {
-                _socketOnline.emit('accion-juego', { tipo: 'counter-play-descarte', cardIdNegada: cardIdNegada, nombre: cartaRival?.nombre || '' });
+                _socketOnline.emit('accion-juego', { tipo: 'counter-play-descarte', cardIdNegada: cardIdNegada, nombre: cartaRival?.nombre || '', counterCardId: id, counterNombre: getCardById(id)?.nombre || '' });
                 // Enviar snapshot con el maná actualizado y la mano actualizado
                 sincronizarEstadoOnline('counter-play');
             }
@@ -21480,6 +22001,24 @@
             }
 
             // === 4. RESOLUCIÓN ===
+            // FIX: recalcular el poder del DEFENSOR justo antes de resolver.
+            // Antes se calculaba ANTES de la fase de combo defensora, así que si el
+            // jugador DESPERTABA a su líder durante la defensa (botón Despertar en fase 4),
+            // el líder seguía combatiendo con su poder base (10000) en vez del evo (15000).
+            if (objetivo.tipo === 'lider') {
+                const lidR = getCardById(j.liderId);
+                const liderZonaR = j.liderZona || { id: j.liderId, rested: false, buffs: { poder: 0, combo: 0, batalla: 0 } };
+                poderDefensorBase = (window.MotorEfectos
+                    ? MotorEfectos.poderCarta(j.liderId, liderZonaR, { quien: 'jugador', defensorId: j.liderId, defensorZona: liderZonaR })
+                    : ((j.liderDespierto === true) ? Number(lidR?.poderEvo || 0) : Number(lidR?.poder || 0)) + (liderZonaR.buffs?.poder || 0) + (liderZonaR.buffs?.batalla || 0));
+            } else {
+                const defR = j.batalla[objetivo.index];
+                if (defR) {
+                    poderDefensorBase = (window.MotorEfectos
+                        ? MotorEfectos.poderCarta(defR.id, defR, { quien: 'jugador', defensorId: defR.id, defensorZona: defR, defensorIndex: objetivo.index })
+                        : Number(getCardById(defR.id)?.poder || 0) + (defR.buffs?.poder || 0) + (defR.buffs?.batalla || 0));
+                }
+            }
             // Bug fix: usar poderAtacanteTotal (base + combo IA) para la resolución
             const poderDefensorTotal = poderDefensorBase + defensorCombo;
             const ganaAtacante = poderAtacanteTotal >= poderDefensorTotal;
@@ -22169,8 +22708,10 @@
         function costoEvolucion(carta, jugador) {
             const id = getCardId(carta);
             if (id === 'clyde') {
-                const tieneBonnie = jugador.batalla.some(u => u.id === 'bonnie');
-                if (tieneBonnie) return { costeTotal: 5, costeColor: 3, esBonnieEvo: true };
+                // FIX (.txt): la evolución busca por PERSONAJE "Bonnie", no solo por la carta
+                // "Bonnie" — también valen Bonnie & Bonnie & Clyde y Withered Bonnie.
+                const bi = jugador.batalla.findIndex(u => String(getCardById(u?.id)?.personaje || '') === 'Bonnie');
+                if (bi >= 0) return { costeTotal: 5, costeColor: 3, esBonnieEvo: true };
             }
             if (id === 'patroclo') {
                 // BUG FIX: Patroclo puede evolucionar sobre CUALQUIER "Juan, bajo control de
@@ -22179,10 +22720,11 @@
                 const juan2 = jugador.batalla.find(u => u.id === 'juan2');
                 if (juan2) return { costeTotal: 6, costeColor: 3, esDymEvo: true };
             }
-            // NUEVOS FRENTES: Sergio, dedos griegos — evolución sobre un Sergio por 3 de maná y otros 2 azules
+            // NUEVOS FRENTES: Sergio, dedos griegos — evolución sobre un SERGIO (por PERSONAJE:
+            // valen Sergio el Saltarín, Sergifroki u otra copia) por 3 de maná y otros 2 azules
             if (id === 'sergio_griego') {
-                const sergio = jugador.batalla.find(u => u.id === 'sergio');
-                if (sergio) return { costeTotal: 5, costeColor: 2, esSergioEvo: true };
+                const biS = jugador.batalla.findIndex(u => String(getCardById(u?.id)?.personaje || '') === 'Sergio');
+                if (biS >= 0) return { costeTotal: 5, costeColor: 2, esSergioEvo: true };
             }
             return null;
         }
@@ -22241,8 +22783,9 @@
                 }
                 if (!confirm(`¿Evolucionar "${carta.nombre}" al coste reducido de ${evo.costeTotal} maná?`)) return;
                 if (evo.esBonnieEvo) {
-                    const bi = estadoPartida.jugador.batalla.findIndex(u => u.id === 'bonnie');
-                    if (bi >= 0) { estadoPartida.jugador.descarte.push('bonnie'); estadoPartida.jugador.batalla.splice(bi, 1); }
+                    // FIX: mandar al descarte la carta base encontrada por PERSONAJE "Bonnie"
+                    const biB = estadoPartida.jugador.batalla.findIndex(u => String(getCardById(u?.id)?.personaje || '') === 'Bonnie');
+                    if (biB >= 0) { estadoPartida.jugador.descarte.push(estadoPartida.jugador.batalla[biB].id); estadoPartida.jugador.batalla.splice(biB, 1); }
                 }
                 let resto = evo.costeTotal;
                 estadoPartida.jugador.mana.forEach(m => { if (resto > 0 && !m.rested) { m.rested = true; resto--; } });
@@ -22271,15 +22814,16 @@
                     }
                     // Si por algún motivo no encuentra Juan2, caer al flujo normal.
                 }
-                // NUEVOS FRENTES: Sergio, dedos griegos evoluciona sobre un Sergio
+                // NUEVOS FRENTES: Sergio, dedos griegos evoluciona sobre un Sergio (por PERSONAJE)
                 if (evo.esSergioEvo) {
-                    const idxSergio = estadoPartida.jugador.batalla.findIndex(u => u.id === 'sergio');
+                    const idxSergio = estadoPartida.jugador.batalla.findIndex(u => String(getCardById(u?.id)?.personaje || '') === 'Sergio');
                     if (idxSergio >= 0) {
                         const sergioZona = estadoPartida.jugador.batalla[idxSergio];
+                        const idBaseSergio = sergioZona.id;
                         const debajoSergio = Array.isArray(sergioZona.debajo) ? sergioZona.debajo.slice() : [];
-                        debajoSergio.push('sergio');
+                        debajoSergio.push(idBaseSergio);
                         u.debajo = debajoSergio;
-                        u.evolucionadaDe = 'sergio';
+                        u.evolucionadaDe = idBaseSergio;
                         estadoPartida.jugador.batalla[idxSergio] = u;
                         if (window.MotorEfectos) await MotorEfectos.alJugar('jugador', id, u);
                         estadoPartida.log = carta.nombre + ' evoluciona sobre Sergio.';
@@ -22335,7 +22879,10 @@
 
         function abrirPagoMana(pago) {
             estadoPartida.pagoPendiente = { ...pago, seleccion: [] };
-            document.getElementById('mana-pay-text').innerText = `Elige ${pago.coste} maná para pagar.`;
+            // MEGAELECCIÓN: sin coste de color
+            document.getElementById('mana-pay-text').innerText = (estadoPartida.mega && pago.tipo === 'jugar')
+                ? `Elige ${pago.coste} maná (MegaElección: sin coste de color).`
+                : `Elige ${pago.coste} maná para pagar.`;
             pintarOpcionesMana();
             document.getElementById('mana-pay-modal').classList.remove('hidden');
         }
@@ -22366,7 +22913,9 @@
             const p = estadoPartida.pagoPendiente;
             if (!p || p.seleccion.length < p.coste) return alert('Selecciona todos los manas necesarios.');
             const cartaPago = getCardById(p.cardId);
-            if (p.tipo === 'jugar' && !seleccionCumpleColor(cartaPago, p.seleccion)) return alert('No has pagado el coste de color necesario.');
+            // FIX MEGAELECCIÓN: en modo Mega (draft) NO hay coste de color —
+            // cualquier maná paga cualquier coste. Antes seguía exigiendo el coste de color.
+            if (p.tipo === 'jugar' && !estadoPartida.mega && !seleccionCumpleColor(cartaPago, p.seleccion)) return alert('No has pagado el coste de color necesario.');
             if (p.tipo === 'combo') resolverComboPendiente(p.seleccion);
             else if (p.tipo === 'activar') {
                 // Pagar maná y luego activar la habilidad (ej. Curriculum).
@@ -23913,7 +24462,7 @@
             const obj = typeof idOrObj === 'string' ? { id: idOrObj } : idOrObj;
             const carta = getCardById(obj.id);
             if (!carta) return `<div class="game-card-mini back"><img src="https://hugopima.github.io/gctcg-assets/imagenes/atras.png" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;" alt="Carta"></div>`;
-            const index = datosCartas.findIndex(c => getCardId(c) === obj.id);
+            const index = cardIndexOf(carta);
             const draggable = opts.handIndex !== undefined ? `draggable="true" ondragstart="arrastrarCartaMano(event, ${opts.handIndex})"` : '';
             const fieldDrag = opts.battleIndex !== undefined ? `draggable="true" ondragstart="arrastrarCartaCampo(event, ${opts.battleIndex})"` : '';
             // Aceptar drops sobre esta carta (para absorción)
@@ -24067,7 +24616,20 @@
             return `<div class="card-pile"><img src="https://hugopima.github.io/gctcg-assets/imagenes/atras.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Mazo"><span class="pile-back" style="display:none;">GC</span></div>`;
         }
 
-        function renderZona(id, contenido) { const el = document.getElementById(id); if (el) el.innerHTML = contenido || ''; }
+        function renderZona(id, contenido) { const el = document.getElementById(id); if (el) { el.innerHTML = contenido || ''; aplicarClaseEscalaMat(el); } }
+        // FIX: escalado agresivo de la zona de batalla cuando se acumulan muchas cartas
+        // (antes solo había umbrales en CSS que no llegaban a aplicarse bien en la zona
+        //  rival / pantallas grandes: las cartas de la IA no se hacían más pequeñas).
+        function aplicarClaseEscalaMat(el) {
+            if (!el || !el.classList || !el.classList.contains('mat-cards')) return;
+            const n = el.children.length;
+            let cls = '';
+            if (n >= 12) cls = 'mc-12'; else if (n >= 11) cls = 'mc-11'; else if (n >= 10) cls = 'mc-10';
+            else if (n >= 9) cls = 'mc-9'; else if (n >= 8) cls = 'mc-8'; else if (n >= 7) cls = 'mc-7';
+            else if (n >= 6) cls = 'mc-6'; else if (n >= 5) cls = 'mc-5';
+            ['mc-5','mc-6','mc-7','mc-8','mc-9','mc-10','mc-11','mc-12'].forEach(c => el.classList.remove(c));
+            if (cls) el.classList.add(cls);
+        }
 
         function renderizarPartida() {
             if (!estadoPartida) return;
@@ -24342,8 +24904,9 @@
                     // NUEVOS FRENTES: líder Azul/Rojo y Lycanroc atacan unidades en activo
                     || (_atacanteId === 'green_lider_04' && estadoPartida.jugador.liderId === 'green_lider_04')
                     || (_atacanteId === 'lycanroc' && ['rojo','verde'].includes(String(getCardById(estadoPartida.jugador.liderId)?.color || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
-                // NUEVOS FRENTES: Debilidad — unidades atacables en modo activo (kirk, foxy, mystic, level_up, aaron_peterson)
-                const _nfAtacableActiva = window.MotorEfectos && MotorEfectos.REGISTRO_EFECTOS[c.id]?.puedeSerAtacadoActivo;
+                // NUEVOS FRENTES: Debilidad — unidades atacables en modo activo
+                // (kirk, foxy, mystic, level_up, aaron_peterson + derivadas de Level Up con flag _debilidad)
+                const _nfAtacableActiva = (window.MotorEfectos && MotorEfectos.REGISTRO_EFECTOS[c.id]?.puedeSerAtacadoActivo) || c.flags?._debilidad;
                 if (estadoPartida.atacanteSeleccionado !== null && !_ataqueEnCurso && (c.rested || c.id === 'kirk' || _puedeAtacarActivas || _nfAtacableActiva)) extraCls += 'attackable ';
                 return miniCarta(cConCombo, extraCls, { onClick: `atacarUnidadRival(${i})` });
             }).join(''));
@@ -24448,6 +25011,30 @@
         }
 
         function abrirPanel(i) {
+            // Extra: si estamos en modo selección de carta para INTERCAMBIO:
+            // valida que la carta no sea promo/token y que el jugador la tenga.
+            if (_intercambioSeleccion) {
+                const sel = _intercambioSeleccion;
+                const c = datosCartas[i];
+                const id = getCardId(c);
+                if (!puedeSerIntercambiada(c)) {
+                    alert('Esa carta es PROMO o ficha y no se puede intercambiar. Elige otra.');
+                    return;
+                }
+                if (!(_inventario?.cartas?.[id] > 0)) {
+                    alert('No tienes esa carta en tu colección. Elige una que tengas.');
+                    return;
+                }
+                _intercambioSeleccion = null;
+                document.getElementById('intercambio-card-aviso')?.remove();
+                const cb = sel.callback;
+                if (cb) cb({ id: id, nombre: c.nombre, img: c.img, rareza: normalizarRareza(c.rareza), rarezaTexto: c.rareza });
+                // Volver al menú y reabrir amigos en la pestaña de intercambio
+                irAlMenu();
+                abrirAmigos();
+                cambiarTabAmigos('intercambio');
+                return;
+            }
             // Extra: si estamos en modo selección de carta favorita
             if (_cartaFavoritaSeleccion) {
                 _cartaFavoritaSeleccion = false;
@@ -24485,9 +25072,10 @@
             const boxOrigen = document.getElementById('box-origen');
             const pOrigen = document.getElementById('p-origen');
             if (boxOrigen && pOrigen) {
-                if (c.origen) {
+                const txtOrigen = origenTextoCarta(c);
+                if (txtOrigen) {
                     boxOrigen.style.display = 'block';
-                    pOrigen.innerText = c.origen;
+                    pOrigen.innerText = txtOrigen;
                 } else {
                     boxOrigen.style.display = 'none';
                 }
@@ -24539,7 +25127,9 @@
                     sc.innerHTML += `<div class="skill-box"><span class="skill-tag ${s.css}">${s.tag}</span><div class="skill-desc">${s.desc}</div></div>`;
                 });
             }
-            document.getElementById('flip-btn').style.display = (c.imgEvo || c.nombreEvo) ? "inline-block" : "none";
+            // FIX: el botón DAR LA VUELTA también sale en Morpeko y las bases mega
+            // (cualquier carta con socio de volteo, aunque no tenga imgEvo/nombreEvo).
+            document.getElementById('flip-btn').style.display = (c.imgEvo || c.nombreEvo || socioFlipDe(c)) ? "inline-block" : "none";
             // Momolac - mostrar botón revivir solo si hay un Momolac en el descarte
             // que proceda del Área de Batalla (derrotado o combado desde el campo)
             const momolacBtn = document.getElementById('momolac-revive-btn');
@@ -24605,8 +25195,27 @@
             }
         }
 
+        // Socio de volteo (Morpeko y Megas): enlace JSON directo o NF_FLIP_MAP del motor
+        function socioFlipDe(carta) {
+            if (!carta) return null;
+            if (carta.megaBase) { const s = getCardById(carta.megaBase); if (s) return s; }
+            if (carta.megaBaseId) { const s = getCardById(carta.megaBaseId); if (s) return s; }
+            const map = (window.MotorEfectos && window.MotorEfectos.NF_FLIP_MAP) || null;
+            if (map && map[carta.id]) { const s = getCardById(map[carta.id]); if (s) return s; }
+            return null;
+        }
+
         function toggleEvo() {
             const c = datosCartas[indexActual];
+            if (!c) return;
+            // FIX: Morpeko y las Megas NO tienen imgEvo/nombreEvo: su "vuelta" es la carta
+            // vinculada (megaBase / megaBaseId / NF_FLIP_MAP). Al pulsar DAR LA VUELTA se
+            // cambia a esa carta en el panel (así las megas ya salen en la colección).
+            const socio = socioFlipDe(c);
+            if (socio && !(c.imgEvo || c.nombreEvo)) {
+                const nuevoIdx = datosCartas.indexOf(socio);
+                if (nuevoIdx >= 0) { indexActual = nuevoIdx; actualizarPanel(socio); return; }
+            }
             c.esEvo = !c.esEvo;
             actualizarPanel(c);
         }
@@ -24766,6 +25375,10 @@
                                     if (manoIdx >= 0) estadoPartida.jugador.mano.splice(manoIdx, 1);
                                     estadoPartida.jugador.descarte.push(data.cardIdNegada);
                                     estadoPartida.log = `¡Counter Play del rival! Tu carta es negada.`;
+                                    // ANIMACIÓN: se ve el counter del rival girando en pantalla.
+                                    if (data.counterCardId && typeof mostrarOverlayCartaJugada === 'function') {
+                                        try { mostrarOverlayCartaJugada(data.counterCardId, 'El rival juega'); } catch (e) {}
+                                    }
                                     renderizarPartida();
                                 }
                             } else if (data.tipo === 'poner-mana' || data.tipo === 'combo' || data.tipo === 'cambiar-fase' || data.tipo === 'counter-play') {
@@ -26027,7 +26640,7 @@
                     return `<div class="mega-lider-card ${puedoElegir ? 'elegible' : ''} ${elegidoPorRival ? 'rival-pick' : ''}" ${puedoElegir ? `onclick="window.MegaEleccion.elegirLider('${id}')"` : ''}>
                         <img src="${c.img || ''}" alt="${(c.nombre || '').replace(/"/g, '')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22280%22><rect width=%22200%22 height=%22280%22 fill=%22%232a3a5a%22/></svg>'">
                         <div class="ml-nombre">${c.nombre || id}</div>
-                        <div class="ml-meta">Líder ${c.color || ''} · Origen: ${c.origen || '?'}</div>
+                        <div class="ml-meta">Líder ${c.color || ''} · Origen: ${Array.isArray(c.origen) ? c.origen.join(' y ') : (c.origen || '?')}</div>
                     </div>`;
                 }).join('');
                 // VS IA: si es el turno del rival y aún no ha elegido líder, la IA elige
