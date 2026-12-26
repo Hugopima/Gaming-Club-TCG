@@ -2860,13 +2860,27 @@
             text-transform: uppercase; letter-spacing: 1px;
             margin-bottom: 4px;
         }
-        /* Botón desplegable de stats de combate del perfil */
+        /* Botón desplegable azul de stats de combate del perfil */
         .profile-stats-toggle {
+            grid-column: span 2;
             width: 100%; background: rgba(94,231,255,.08); border: 1px dashed rgba(94,231,255,.4);
             color: #5ee7ff; font-weight: 900; font-size: 12px; padding: 8px 12px;
             border-radius: 10px; cursor: pointer; letter-spacing: 1px; text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(94,231,255,.5); text-align: center;
         }
         .profile-stats-toggle:hover { background: rgba(94,231,255,.18); }
+        /* Rejilla interna del desplegable: 3 stats por línea, tinte azul */
+        .stats-combate-grid {
+            display: none; grid-column: span 2;
+            grid-template-columns: repeat(3, 1fr); gap: 10px;
+        }
+        .stats-combate-grid .profile-stat {
+            background: linear-gradient(145deg, rgba(20,40,60,.6), rgba(10,20,35,.75));
+            border-color: rgba(94,231,255,.3);
+        }
+        .stats-combate-grid .profile-stat::before {
+            background: linear-gradient(180deg, #5ee7ff, transparent); opacity: .5;
+        }
         .profile-stat-value {
             color: var(--gold-light); font-size: 20px; font-weight: 900;
             text-shadow: 0 1px 2px rgba(0,0,0,0.6);
@@ -4738,8 +4752,8 @@
         <div class="achievements-modal">
             <button class="credits-close" onclick="cerrarLogros()">×</button>
             <div class="ach-tabs">
-                <button class="ach-tab active" onclick="cambiarTabLogros('logros')">🏆 Logros</button>
-                <button class="ach-tab" onclick="cambiarTabLogros('misiones')">📋 Misiones</button>
+                <button class="ach-tab active" onclick="cambiarTabLogros('logros', this)">🏆 Logros</button>
+                <button class="ach-tab" onclick="cambiarTabLogros('misiones', this)">📋 Misiones</button>
             </div>
             <div class="ach-content" id="ach-content"></div>
         </div>
@@ -15073,9 +15087,13 @@
             `;
             document.getElementById('profile-stats').innerHTML = statsHtml;
         }
-        // ===== PERFIL PLANO (revertido a como estaba antes): todas las stats en
-        // UNA sola rejilla, sin chips ni categorías. Lo usan el perfil propio y el
-        // perfil de amigo (ambos idénticos).
+        // ===== PERFIL CLÁSICO RESTAURADO: rejilla plana de stats + desplegable azul
+        // de STATS DE COMBATE (3 por línea) + cartas coleccionadas al final.
+        // Lo usan el perfil propio y el perfil de amigo (ambos idénticos).
+        // Orden exacto pedido: partidas, victorias IA, IA difícil, online, mejor racha,
+        // racha actual, sobres, fabricadas, recicladas, victorias MegaElección (en el
+        // hueco de partidas competitivas), victorias competitivas, títulos de maestría,
+        // desplegable de combate, cartas coleccionadas.
         function htmlStatsPerfil(s, cartasUnicas, totalCartas, maestriasCount) {
             return `
                 <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
@@ -15084,33 +15102,33 @@
                 <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">⚡ Victorias MegaElección</div><div class="profile-stat-value">${s.victoriasMegaEleccion || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
-                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">⚡ Victorias en MegaElección</div><div class="profile-stat-value">${s.victoriasMegaEleccion || 0}</div></div>
                 <div class="profile-stat"><div class="profile-stat-label">Victorias competitivas</div><div class="profile-stat-value" style="color:#ffd700;">${s.victoriasCompetitivas || 0}</div></div>
-                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">🏆 Copas totales</div><div class="profile-stat-value" style="color:#ffd700;">${s.copas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🔄 Intercambios</div><div class="profile-stat-value">${s.tradeos || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">👥 Amigos agregados</div><div class="profile-stat-value">${s.amigosAgregados || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">🔗 Mazos compartidos</div><div class="profile-stat-value">${s.mazosCompartidos || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
+                <button class="profile-stats-toggle" onclick="toggleStatsCombate(this)">📊 Stats de combate <span class="sc-arrow">▸</span></button>
+                <div class="stats-combate-grid" style="display:none;">
+                    <div class="profile-stat"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🩸 Daño [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
+                </div>
+                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
             `;
         }
-        // Desplegable de stats de combate (transformaciones, counters, bloqueadores)
-        function toggleStatsCombate() {
-            const el = document.getElementById('stats-combate-desplegable');
-            const arrow = document.getElementById('stats-combate-arrow');
-            if (!el) return;
-            const visible = el.style.display !== 'none';
-            el.style.display = visible ? 'none' : 'grid';
+        // Desplegable azul de stats de combate (transformaciones, counters, bloqueadores,
+        // daño crítico, doble golpe y vampírico). Funciona relativo al botón pulsado,
+        // así el mismo HTML sirve para el perfil propio y el de amigo a la vez.
+        function toggleStatsCombate(btn) {
+            const grid = btn && btn.nextElementSibling;
+            if (!grid) return;
+            const visible = grid.style.display !== 'none';
+            grid.style.display = visible ? 'none' : 'grid';
+            const arrow = btn.querySelector('.sc-arrow');
             if (arrow) arrow.textContent = visible ? '▸' : '▾';
         }
         function cambiarTituloActivo(tituloId) {
@@ -17461,10 +17479,13 @@
         function cerrarLogros() {
             cerrarModalAnim('achievements-overlay', 'active');
         }
-        function cambiarTabLogros(tab) {
+        function cambiarTabLogros(tab, btn) {
             _tabLogrosActual = tab;
             document.querySelectorAll('.ach-tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
+            // FIX: usar el botón pasado por onclick (this) en vez del event global
+            // implícito, que no existe si la función se llama desde código.
+            const b = btn || (typeof event !== 'undefined' && event ? event.target : null);
+            if (b) b.classList.add('active');
             renderizarTabLogros();
         }
         // A4 v2: los chips ya no filtran categorías; al pulsar uno, la vista hace
@@ -17953,11 +17974,8 @@
             const c = datosCartas[indexActual];
             if (!c) return;
             const id = getCardId(c);
-            // B2 FIX: las promos NUEVAS de NF (rareza "Promo") tampoco se reciclan.
-            if (esPromoSinCraft(c)) {
-                alert('Las cartas Promo no se pueden reciclar');
-                return;
-            }
+            // PROMO v2: las promos AHORA SÍ se pueden reciclar (solo la fabricación
+            // sigue bloqueada). El reciclaje paga según la rareza de la carta.
             const cantidad = getCantidadCarta(id);
             if (cantidad <= 0) {
                 alert('No tienes esta carta para reciclar.');
@@ -18012,11 +18030,7 @@
             if (!_inventario || !cartaDetalleMazo) return;
             const c = cartaDetalleMazo;
             const id = getCardId(c);
-            // B2 FIX: las promos (también las de rareza "Promo") no se reciclan
-            if (esPromoSinCraft(c)) {
-                alert('Las cartas Promo no se pueden reciclar');
-                return;
-            }
+            // PROMO v2: las promos también se reciclan desde el detalle de mazo.
             const cantidad = getCantidadCarta(id);
             if (cantidad <= 0) {
                 alert('No tienes esta carta para reciclar.');
@@ -18038,10 +18052,37 @@
 
         // HTML para los botones de fabricar/reciclar (reutilizable en colección y mazos)
         function htmlCraftRecycle(cardId, rareza, nombre) {
-            // B2 FIX: ocultar TODA la sección de fabricar/reciclar para promos y megas
             const _cCraft = getCardById(cardId);
-            if (_cCraft && (esPromoSinCraft(_cCraft) || esFormaEspecial(_cCraft))) {
-                return '<div class="craft-section"><div class="craft-title"><span>⭐ Carta PROMO: solo se obtiene como premio, no se fabrica ni recicla.</span></div></div>';
+            // Megas/formas flip: sin fabricar ni reciclar (no son coleccionables reales)
+            if (_cCraft && esFormaEspecial(_cCraft)) {
+                return '<div class="craft-section"><div class="craft-title"><span>⭐ Forma especial (Mega/Flip): no se fabrica ni recicla.</span></div></div>';
+            }
+            // PROMO v2 (fútbol Y nuevas de NF): candado de fabricación sobre el propio
+            // botón (igual que en la colección), pero el reciclaje YA está permitido.
+            if (_cCraft && esPromoSinCraft(_cCraft)) {
+                const costeP = getCosteTokens(rareza);
+                const cantidadP = getCantidadCarta(cardId);
+                const recFnP = typeof cartaDetalleMazo !== 'undefined' && cartaDetalleMazo ? 'reciclarCartaMazo()' : 'reciclarCarta()';
+                return `
+                <div class="craft-section">
+                    <div class="craft-title">
+                        <img src="https://hugopima.github.io/gctcg-assets/imagenes/energy.png" alt="energy" onerror="this.style.display='none'">
+                        <span>Club Energy — Posees: ${cantidadP}</span>
+                    </div>
+                    <div class="craft-buttons">
+                        <button class="craft-btn" disabled>
+                            <img src="https://hugopima.github.io/gctcg-assets/imagenes/energy.png" alt="" onerror="this.style.display='none'">
+                            <span>🔒 No fabricable (Promo)</span>
+                        </button>
+                        <button class="recycle-btn" ${cantidadP > 0 ? '' : 'disabled'} onclick="${recFnP}">
+                            <img src="https://hugopima.github.io/gctcg-assets/imagenes/energy.png" alt="" onerror="this.style.display='none'">
+                            <span>Reciclar (+${costeP.reciclar})</span>
+                        </button>
+                    </div>
+                    <p style="font-size:11px;color:#ff9d8a;text-align:center;margin-top:8px;">
+                        ⭐ Carta PROMO: solo se obtiene como premio y no se fabrica. Sí se puede reciclar.
+                    </p>
+                </div>`;
             }
             const coste = getCosteTokens(rareza);
             const cantidad = getCantidadCarta(cardId);
@@ -25645,13 +25686,14 @@
                     const id = getCardId(c);
                     const cantidad = getCantidadCarta(id);
                     const energia = _inventario ? _inventario.energy : 0;
-                    // PROMOS (fútbol Y nuevas de NF, por expansión o rareza): no se
-                    // fabrican NI reciclan — bloqueo sobre el propio botón.
+                    // PROMOS (fútbol Y nuevas de NF, por expansión o rareza): la
+                    // fabricación queda bloqueada con el candado sobre el botón,
+                    // pero el reciclaje ya está permitido.
                     const esPromo = esPromoSinCraft(c);
                     const puedeFabricar = !esPromo && energia >= coste.fabricar;
-                    const puedeReciclar = !esPromo && cantidad > 0;
-                    const fabLabel = esPromo ? 'No fabricable (Promo)' : `Fabricar (${coste.fabricar})`;
-                    const recLabel = esPromo ? 'No reciclable (Promo)' : `Reciclar (+${coste.reciclar})`;
+                    const puedeReciclar = cantidad > 0;
+                    const fabLabel = esPromo ? '🔒 No fabricable (Promo)' : `Fabricar (${coste.fabricar})`;
+                    const recLabel = `Reciclar (+${coste.reciclar})`;
                     const fabBtn = document.getElementById('btn-fabricar');
                     const recBtn = document.getElementById('btn-reciclar');
                     const fabLabelEl = document.getElementById('fabricar-label');
@@ -25663,7 +25705,7 @@
                     if (recLabelEl) recLabelEl.textContent = recLabel;
                     if (infoEl) {
                         if (esPromo) {
-                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. <span style="color:#ff735e">Las cartas PROMO no se pueden fabricar ni reciclar (solo se obtienen como premio).</span>`;
+                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. <span style="color:#ff735e">Carta PROMO: no se puede fabricar (solo premio).</span> <span style="color:#8dffab">Sí se puede reciclar (+${coste.reciclar} Energy).</span>`;
                         } else {
                             infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. ` +
                                 (puedeFabricar ? 'Puedes fabricar.' : `Te faltan ${coste.fabricar - energia} Club Energy.`);
