@@ -4392,6 +4392,28 @@
             border-color: #ffd700; color: #fff07c; box-shadow: 0 0 12px rgba(255,215,0,.25);
         }
         .ach-cat-count { opacity: .8; font-size: 11px; margin-left: 3px; }
+        /* A4 v2: secciones de categoría en UNA sola vista (los chips hacen scroll) */
+        .ach-cat-section { scroll-margin-top: 16px; }
+        .ach-cat-title {
+            color: var(--gold-light); font-size: 13px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 1px; margin: 16px 0 8px; padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,215,0,.28);
+        }
+
+        /* Botón "Conectarse al online" del menú de amigos */
+        .friends-connect-bar { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; flex-wrap: wrap; }
+        .friends-connect-btn {
+            background: linear-gradient(135deg, rgba(78,205,196,.18), rgba(78,205,196,.08));
+            border: 1.5px solid rgba(78,205,196,.5); color: #9ff5e6; font-weight: 900;
+            font-size: 12.5px; letter-spacing: .5px; padding: 8px 16px; border-radius: 999px;
+            cursor: pointer; transition: all .18s;
+        }
+        .friends-connect-btn:hover { border-color: #4ecdb4; color: #fff; transform: translateY(-1px); }
+        .friends-connect-btn.conectado {
+            background: linear-gradient(135deg, rgba(73,239,120,.2), rgba(73,239,120,.08));
+            border-color: rgba(73,239,120,.55); color: #8dffab; cursor: default; transform: none;
+        }
+        .friends-connect-hint { color: #8a8aa2; font-size: 11.5px; }
 
         /* ===== REWORK FINAL: CAMINO DE TROFEOS EN PANTALLA COMPLETA =====
            Escudo en grande + línea recta con los 7 indicadores de recompensas del
@@ -5214,6 +5236,10 @@
         <div class="friends-modal">
             <button class="profile-close" onclick="cerrarAmigos()">×</button>
             <div class="friends-title">👥 Amigos</div>
+            <div class="friends-connect-bar">
+                <button class="friends-connect-btn" id="btn-conexion-amigos" onclick="conectarOnlineDesdeAmigos()">🌐 Conectarse al online</button>
+                <span class="friends-connect-hint" id="friends-connect-hint">Aparece online para tus amigos</span>
+            </div>
             <div class="friends-tabs">
                 <button class="friends-tab active" id="ftab-amigos" onclick="cambiarTabAmigos('amigos')">Amigos</button>
                 <button class="friends-tab" id="ftab-solicitudes" onclick="cambiarTabAmigos('solicitudes')">Solicitudes <span id="solicitudes-badge" class="sol-badge" style="display:none;">0</span></button>
@@ -14837,8 +14863,48 @@
 
 
         // ===== AMIGOS =====
+        // BOTÓN "Conectarse al online" del menú de amigos: permite aparecer online
+        // ante los amigos sin entrar al lobby online (mismo registro que al abrirlo).
+        function actualizarBotonConexionAmigos() {
+            const btn = document.getElementById('btn-conexion-amigos');
+            if (!btn) return;
+            const conectado = !!(_socketOnline && _socketOnline.connected);
+            const hint = document.getElementById('friends-connect-hint');
+            if (conectado) {
+                btn.classList.add('conectado');
+                btn.textContent = '🟢 Conectado';
+                if (hint) hint.textContent = 'Tus amigos ya te ven conectado';
+            } else {
+                btn.classList.remove('conectado');
+                btn.textContent = '🌐 Conectarse al online';
+                if (hint) hint.textContent = 'Aparece online para tus amigos';
+            }
+        }
+        function conectarOnlineDesdeAmigos() {
+            const user = getDiscordUser();
+            if (!user || !user.id) {
+                alert('Inicia sesión con Discord para aparecer online ante tus amigos.');
+                return;
+            }
+            if (_socketOnline && _socketOnline.connected) {
+                // Ya conectado: re-emitir el registro (por si cambió de cuenta) y refrescar
+                _socketOnline.emit('registrar-usuario', { discord_id: user.id, username: user.global_name || user.username || '' });
+                actualizarBotonConexionAmigos();
+                renderizarListaAmigos();
+                return;
+            }
+            // Conectar (o reconectar si el socket existía pero estaba caído)
+            conectarAlServidorSilencioso();
+            try { if (_socketOnline && !_socketOnline.connected) _socketOnline.connect(); } catch (e) {}
+            const btn = document.getElementById('btn-conexion-amigos');
+            if (btn) { btn.textContent = '⏳ Conectando...'; }
+            // Al completarse la conexión, el listener 'connect' marca el botón como
+            // Conectado y registra el usuario (aparecer online ante los amigos).
+        }
         function abrirAmigos() {
             document.getElementById('friends-overlay').classList.add('active');
+            // Estado del botón de conexión (Conectarse / Conectado)
+            actualizarBotonConexionAmigos();
             // BUG FIX: re-registrar el discord_id al abrir la lista de amigos.
             // Si el socket se conectó antes de que el usuario se logueara con
             // Discord (por ejemplo, abrió el lobby online sin login y luego se
@@ -15003,73 +15069,40 @@
                         ${rango.nombre} · ${s.copas || 0} 🏆
                     </div>
                 </div>
-                ${htmlCategoriasPerfil(s, cartasUnicas, totalCartas, maestriasCount)}
+                ${htmlStatsPerfil(s, cartasUnicas, totalCartas, maestriasCount)}
             `;
             document.getElementById('profile-stats').innerHTML = statsHtml;
         }
-        // ===== A5: PERFIL POR CATEGORÍAS (chips para saltar entre secciones) =====
-        const CATEGORIAS_PERFIL = [
-            { id: 'partidas',    nombre: '🎮 Partidas' },
-            { id: 'coleccion',   nombre: '📚 Colección' },
-            { id: 'combate',     nombre: '⚔️ Combate' },
-            { id: 'competitivo', nombre: '🏆 Competitivo' },
-            { id: 'social',      nombre: '👥 Social' }
-        ];
-        let _catPerfilActual = 'partidas';
-        let _catPerfilAmigoActual = 'partidas';
-        function cambiarCatPerfil(cat) { _catPerfilActual = cat; renderizarPerfilPropio(); }
-        function cambiarCatPerfilAmigo(cat) { _catPerfilAmigoActual = cat; }
-        window.cambiarCatPerfil = cambiarCatPerfil;
-        window.cambiarCatPerfilAmigo = cambiarCatPerfilAmigo;
-        function htmlCategoriasPerfil(s, cartasUnicas, totalCartas, maestriasCount, esAmigo) {
-            const catActual = esAmigo ? _catPerfilAmigoActual : _catPerfilActual;
-            const fnCambio = esAmigo ? 'cambiarCatPerfilAmigoYRender' : 'cambiarCatPerfil';
-            const chips = `<div class="ach-cats" style="grid-column: span 2;margin-bottom:4px;">` +
-                CATEGORIAS_PERFIL.map(c => `<button class="ach-cat-chip ${catActual === c.id ? 'on' : ''}" onclick="${fnCambio}('${c.id}')">${c.nombre}</button>`).join('') +
-                `</div>`;
-            let cuerpo = '';
-            if (catActual === 'partidas') {
-                cuerpo = `
-                    <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias vs IA</div><div class="profile-stat-value">${s.victoriasIA || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias IA Difícil</div><div class="profile-stat-value" style="color:#ff5050;">${s.victoriasIADificil || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">⚡ Victorias MegaElección</div><div class="profile-stat-value">${s.victoriasMegaEleccion || 0}</div></div>`;
-            } else if (catActual === 'coleccion') {
-                cuerpo = `
-                    <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
-                    <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>`;
-            } else if (catActual === 'combate') {
-                cuerpo = `
-                    <div class="profile-stat"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>`;
-            } else if (catActual === 'competitivo') {
-                cuerpo = `
-                    <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias competitivas</div><div class="profile-stat-value" style="color:#ffd700;">${s.victoriasCompetitivas || 0}</div></div>
-                    <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">🏆 Copas totales</div><div class="profile-stat-value" style="color:#ffd700;">${s.copas || 0}</div></div>`;
-            } else {
-                cuerpo = `
-                    <div class="profile-stat"><div class="profile-stat-label">🔄 Intercambios</div><div class="profile-stat-value">${s.tradeos || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">👥 Amigos agregados</div><div class="profile-stat-value">${s.amigosAgregados || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🔗 Mazos compartidos</div><div class="profile-stat-value">${s.mazosCompartidos || 0}</div></div>`;
-            }
-            return chips + cuerpo;
-        }
-        // H1: los chips del perfil de amigo re-renderizan el perfil del amigo
-        let _ultimoPerfilAmigoData = null;
-        function cambiarCatPerfilAmigoYRender(cat) {
-            cambiarCatPerfilAmigo(cat);
-            if (_ultimoPerfilAmigoData) pintarStatsPerfilAmigo(_ultimoPerfilAmigoData);
+        // ===== PERFIL PLANO (revertido a como estaba antes): todas las stats en
+        // UNA sola rejilla, sin chips ni categorías. Lo usan el perfil propio y el
+        // perfil de amigo (ambos idénticos).
+        function htmlStatsPerfil(s, cartasUnicas, totalCartas, maestriasCount) {
+            return `
+                <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Victorias vs IA</div><div class="profile-stat-value">${s.victoriasIA || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Victorias IA Difícil</div><div class="profile-stat-value" style="color:#ff5050;">${s.victoriasIADificil || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">⚡ Victorias MegaElección</div><div class="profile-stat-value">${s.victoriasMegaEleccion || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
+                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">Victorias competitivas</div><div class="profile-stat-value" style="color:#ffd700;">${s.victoriasCompetitivas || 0}</div></div>
+                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">🏆 Copas totales</div><div class="profile-stat-value" style="color:#ffd700;">${s.copas || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🔄 Intercambios</div><div class="profile-stat-value">${s.tradeos || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">👥 Amigos agregados</div><div class="profile-stat-value">${s.amigosAgregados || 0}</div></div>
+                <div class="profile-stat"><div class="profile-stat-label">🔗 Mazos compartidos</div><div class="profile-stat-value">${s.mazosCompartidos || 0}</div></div>
+            `;
         }
         // Desplegable de stats de combate (transformaciones, counters, bloqueadores)
         function toggleStatsCombate() {
@@ -15494,13 +15527,26 @@
             guardarInventarioInmediato();
             renderizarListaAmigos();
         }
+        // FIX "se traba al salir del perfil de un amigo": epoch + AbortController.
+        // Si el usuario cierra el modal mientras la respuesta está en vuelo, la
+        // respuesta tardía NO reabre el modal (antes el modal volvía a aparecer
+        // justo al salir, pareciendo que la web se quedaba colgada).
+        let _perfilAmigoEpoch = 0;
         async function verPerfilAmigo(discordId) {
+            const miEpoch = ++_perfilAmigoEpoch;
+            const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const tOut = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
             try {
                 const res = await fetch(DISCORD_API_BASE + '/api/perfil', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ discord_id: discordId })
+                    body: JSON.stringify({ discord_id: discordId }),
+                    signal: ctrl ? ctrl.signal : undefined
                 });
+                if (tOut) clearTimeout(tOut);
+                // El modal se cerró (o se abrió otro) mientras llegaba la respuesta:
+                // abortar sin reabrir ni alertar.
+                if (miEpoch !== _perfilAmigoEpoch) return;
                 if (!res.ok) { alert('No se pudo cargar el perfil.'); return; }
                 const data = await res.json();
                 const p = data.perfil;
@@ -15542,22 +15588,30 @@
                 } else {
                     favEl.innerHTML = '<div class="profile-fav-card-empty">Sin carta favorita</div>';
                 }
-                // H1 FIX: stats IGUAL que el perfil propio NUEVO (rango con escudo +
-                // categorías con chips). Antes salía el diseño antiguo con "Derrotas".
-                _ultimoPerfilAmigoData = p;
+                // PERFIL PLANO: stats IGUAL que el perfil propio (rango + rejilla de
+                // stats sin categorías).
                 document.getElementById('friend-profile-stats').innerHTML = pintarStatsPerfilAmigo(p);
                 document.getElementById('friend-profile-overlay').classList.add('active');
             } catch (e) {
+                if (tOut) clearTimeout(tOut);
+                // Aborto/cierre durante la carga: no alertar (comportamiento esperado)
+                if (miEpoch !== _perfilAmigoEpoch) return;
                 alert('Error: ' + e.message);
             }
         }
-        // H1: render de las stats del perfil de amigo (mismo estilo que el propio)
+        // H1: render de las stats del perfil de amigo (idéntico al perfil propio)
         function pintarStatsPerfilAmigo(p) {
             const s = p.stats || {};
             const totalCartas = p.totalCartas || 0;
             const cartasUnicas = p.cartasUnicas || 0;
             const rango = obtenerRangoCopas(s.copas || 0);
             const escudoUrl = 'https://hugopima.github.io/gctcg-assets/imagenes/' + rango.img;
+            // Títulos de maestría del amigo: viajan dentro de stats._maestrias
+            const mm = s._maestrias || {};
+            const maestriasCount = {
+                completadas: Object.values(mm).filter(m => m && m.tituloReclamado).length,
+                total: (window.MAESTRIAS_CARTAS && Object.keys(window.MAESTRIAS_CARTAS).length) || Object.keys(mm).length
+            };
             return `
                 <div class="profile-stat" style="grid-column: span 2;background:linear-gradient(145deg,rgba(80,60,0,.5),rgba(40,30,0,.6));border-color:rgba(255,215,0,.4);">
                     <div class="profile-stat-label">${rango.icono} Rango</div>
@@ -15566,10 +15620,13 @@
                         ${rango.nombre} · ${s.copas || 0} 🏆
                     </div>
                 </div>
-                ${htmlCategoriasPerfil(s, cartasUnicas, totalCartas, { completadas: 0, total: 0 }, true)}
+                ${htmlStatsPerfil(s, cartasUnicas, totalCartas, maestriasCount)}
             `;
         }
         function cerrarPerfilAmigo() {
+            // FIX: aborta cualquier carga de perfil en vuelo para que la respuesta
+            // tardía no reabra el modal al salir (evita el atasco al cerrar).
+            _perfilAmigoEpoch++;
             cerrarModalAnim('friend-profile-overlay', 'active');
         }
 
@@ -15752,22 +15809,24 @@
                     };
                 }
             }
-            // FASE 5: coins y energy con arbitraje por timestamp, NO Math.max a ciegas.
-            // Math.max hacía que un gasto en el móvil nunca llegara al PC (y viceversa):
-            // el balance antiguo y mayor siempre ganaba. Ahora gana la fuente más
-            // reciente; si están a menos de 5s (casi simultáneos) o falta timestamp,
-            // se queda el Math.max como red de seguridad para no perder nada.
-            const EPSILON_SYNC = 5000;
+            // FIX coins/energy (rework del arbitraje por timestamps): comparar el reloj
+            // del DISPOSITIVO con el del SERVIDOR era la causa de que coins y energy se
+            // deshicieran al refrescar/volver (las cartas sobrevivían por su unión).
+            // Ahora se decide con el ECO DE GUARDADO, sin comparar relojes:
+            // · La fila de Supabase es EXACTAMENTE lo último que este dispositivo subió
+            //   (eco) → manda el LOCAL: puede tener cambios aún sin guardar (refresco
+            //   dentro del debounce de 2s, guardado fallido, etc.).
+            // · NO coincide → la fila cambió por fuera (otro dispositivo en la sync
+            //   móvil↔PC, o edición MANUAL de coins/energy en el editor de Supabase)
+            //   → manda SUPABASE (igual que el E2 FIX anterior para ediciones manuales).
+            let ecoSync = null;
+            try { ecoSync = JSON.parse(localStorage.getItem('gc_tcg_sync_echo') || 'null'); } catch (eEcho) { ecoSync = null; }
+            const filaEsNuestroEco = !!(ecoSync && ecoSync.coins === coinsSupa && ecoSync.energy === energySupa);
             let coinsFinales, energyFinales;
-            if (tsLocal > 0 && tsSupa > 0 && Math.abs(tsLocal - tsSupa) > EPSILON_SYNC) {
-                coinsFinales = tsLocal > tsSupa ? coinsLocal : coinsSupa;
-                energyFinales = tsLocal > tsSupa ? energyLocal : energySupa;
+            if (filaEsNuestroEco) {
+                coinsFinales = coinsLocal;
+                energyFinales = energyLocal;
             } else {
-                // E2 FIX (empate de timestamps): la fila de Supabase es exactamente la
-                // última subida de este dispositivo (updated_at igual a lastUpdate).
-                // Si alguien editó el valor A MANO en Supabase (el editor de tablas NO
-                // cambia updated_at), al refrescar debe ganar el valor de Supabase.
-                // Antes ganaba Math.max (el local si era mayor) y la edición se perdía.
                 coinsFinales = coinsSupa;
                 energyFinales = energySupa;
             }
@@ -15944,6 +16003,16 @@
                 return false;
             }
             console.log('[Supabase] Guardando inventario para discord_id:', user.id, '- coins:', _inventario.coins, '- cartas:', Object.keys(_inventario.cartas).length);
+            // FIX coins/energy: recordar EXACTAMENTE lo que este dispositivo sube (eco
+            // de guardado). Al cargar, si la fila de Supabase coincide con este eco, es
+            // "lo último que YO subí" y el local manda (puede tener cambios aún sin
+            // guardar). Si NO coincide, alguien más cambió la fila (otro dispositivo o
+            // edición manual en Supabase) y manda Supabase. Sustituye al arbitraje por
+            // timestamps, que comparaba el RELOJ del dispositivo con el del SERVIDOR y
+            // fallaba con desfase horario (los coins/energy se deshacían al refrescar;
+            // las cartas sobrevivían gracias a su fusión en unión).
+            const coinsEnviados = _inventario.coins;
+            const energyEnviados = _inventario.energy;
             try {
                 // Bug fix: guardar maestrias y titulosDesbloqueados DENTRO de stats
                 // (no como columnas separadas) para que funcionen sin modificar el schema.
@@ -15974,6 +16043,10 @@
                     return false;
                 } else {
                     console.log('[Supabase] Inventario guardado correctamente');
+                    // Guardar el eco de esta subida (ver FIX coins/energy arriba)
+                    try {
+                        localStorage.setItem('gc_tcg_sync_echo', JSON.stringify({ coins: coinsEnviados, energy: energyEnviados }));
+                    } catch (eEcho) {}
                     return true;
                 }
             } catch (e) {
@@ -17394,12 +17467,13 @@
             event.target.classList.add('active');
             renderizarTabLogros();
         }
-        // A4: cambiar de categoría de logros
-        function cambiarCatLogros(cat) {
-            _catLogrosActual = cat;
-            renderizarTabLogros();
+        // A4 v2: los chips ya no filtran categorías; al pulsar uno, la vista hace
+        // scroll directo a la sección elegida.
+        function saltarCatLogros(cat) {
+            const el = document.getElementById('ach-cat-' + cat);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        window.cambiarCatLogros = cambiarCatLogros;
+        window.saltarCatLogros = saltarCatLogros;
 
         // ===== A4: CATEGORÍAS DE LOGROS (salto directo por click) =====
         const CATEGORIAS_LOGROS = [
@@ -17432,21 +17506,22 @@
             titulo_coleccionista_total: 'titulos', titulo_dominador: 'titulos', titulo_competidor: 'titulos',
             maestro_maestrias: 'titulos', titulo_maestro_nuevos_frentes: 'titulos'
         };
-        let _catLogrosActual = 'partidas';
-
         function renderizarTabLogros() {
             const cont = document.getElementById('ach-content');
             if (!cont || !_statsJugador) return;
             recalcularCartasUnicas();
             if (_tabLogrosActual === 'logros') {
-                // A4: barra de categorías clicable para saltar de una a otra
+                // A4 v2: UNA SOLA VISTA con TODAS las categorías; los chips hacen
+                // scroll directo a la sección elegida (ya no filtran/ocultan).
                 const chipsHtml = `<div class="ach-cats">` + CATEGORIAS_LOGROS.map(c => {
                     const logrosCat = LOGROS.filter(l => (CAT_LOGRO[l.id] || 'partidas') === c.id);
                     const hechaCat = logrosCat.filter(l => _statsJugador.logrosReclamados.includes(l.id)).length;
-                    return `<button class="ach-cat-chip ${_catLogrosActual === c.id ? 'on' : ''}" onclick="cambiarCatLogros('${c.id}')">${c.nombre} <span class="ach-cat-count">${hechaCat}/${logrosCat.length}</span></button>`;
+                    return `<button class="ach-cat-chip" onclick="saltarCatLogros('${c.id}')">${c.nombre} <span class="ach-cat-count">${hechaCat}/${logrosCat.length}</span></button>`;
                 }).join('') + `</div>`;
                 let html = chipsHtml;
-                LOGROS.filter(l => (CAT_LOGRO[l.id] || 'partidas') === _catLogrosActual).forEach(l => {
+                CATEGORIAS_LOGROS.forEach(c => {
+                    html += `<div class="ach-cat-section" id="ach-cat-${c.id}"><div class="ach-cat-title">${c.nombre}</div>`;
+                    LOGROS.filter(l => (CAT_LOGRO[l.id] || 'partidas') === c.id).forEach(l => {
                     const completado = l.check(_statsJugador);
                     const reclamado = _statsJugador.logrosReclamados.includes(l.id);
                     const clase = reclamado ? 'claimed' : (completado ? 'completed' : '');
@@ -17478,10 +17553,9 @@
                         <div class="ach-reward">${rewardHtml}</div>
                         ${accion}
                     </div>`;
+                    });
+                    html += `</div>`;
                 });
-                if (!html.includes('ach-item')) {
-                    html += '<div style="text-align:center;color:#888;padding:30px;">No hay logros en esta categoría.</div>';
-                }
                 cont.innerHTML = html;
             } else {
                 // Misiones
@@ -17779,8 +17853,15 @@
                 const tsLocal = Number(_inventario?.lastUpdate || 0);
                 const tsSupaParsed = Date.parse(data.inventario.updated_at || data.inventario.lastUpdate || '');
                 const tsSupa = Number.isFinite(tsSupaParsed) ? tsSupaParsed : 0;
-                // El remoto no es más reciente que lo local: nada que hacer
-                if (tsSupa <= tsLocal) return false;
+                // FIX relojes: si el reloj local va adelantado, tsSupa nunca supera a
+                // tsLocal y los cambios de otro dispositivo (o ediciones manuales de
+                // coins/energy en Supabase) nunca llegarían en caliente. Proceder
+                // también cuando la fila NO coincide con el eco de guardado (cambió
+                // por fuera de este dispositivo).
+                let ecoSync = null;
+                try { ecoSync = JSON.parse(localStorage.getItem('gc_tcg_sync_echo') || 'null'); } catch (eEcho) { ecoSync = null; }
+                const filaCambiadaPorFuera = !(ecoSync && ecoSync.coins === data.inventario.coins && ecoSync.energy === data.inventario.energy);
+                if (tsSupa <= tsLocal && !filaCambiadaPorFuera) return false;
                 // Snapshot ANTES de fusionar: si tras fusionar no cambió nada material,
                 // aplicarInventarioDeSupabase no re-guardará (compararCon).
                 const compararCon = JSON.stringify({
@@ -19056,6 +19137,8 @@
                 if (user && user.id) {
                     _socketOnline.emit('registrar-usuario', { discord_id: user.id, username: user.global_name || user.username || '' });
                 }
+                // Botón "Conectarse al online" del menú de amigos → estado Conectado
+                if (typeof actualizarBotonConexionAmigos === 'function') actualizarBotonConexionAmigos();
             });
             // BUG FIX: si el socket YA está conectado cuando configuramos los eventos
             // (puede pasar si io() reutiliza una conexión existente), el evento 'connect'
@@ -19065,6 +19148,7 @@
                 if (user && user.id) {
                     _socketOnline.emit('registrar-usuario', { discord_id: user.id, username: user.global_name || user.username || '' });
                 }
+                if (typeof actualizarBotonConexionAmigos === 'function') actualizarBotonConexionAmigos();
             }
             _socketOnline.on('connect_error', () => {
                 statusEl.innerHTML = '❌ No se pudo conectar. ¿Está el servidor activo en Render?';
@@ -25561,12 +25645,13 @@
                     const id = getCardId(c);
                     const cantidad = getCantidadCarta(id);
                     const energia = _inventario ? _inventario.energy : 0;
-                    // BUG FIX: las cartas Promo no se pueden fabricar (bloquear botón + info).
-                    const esPromo = String(c.expansion || '').toLowerCase() === 'promo';
+                    // PROMOS (fútbol Y nuevas de NF, por expansión o rareza): no se
+                    // fabrican NI reciclan — bloqueo sobre el propio botón.
+                    const esPromo = esPromoSinCraft(c);
                     const puedeFabricar = !esPromo && energia >= coste.fabricar;
-                    const puedeReciclar = cantidad > 0;
+                    const puedeReciclar = !esPromo && cantidad > 0;
                     const fabLabel = esPromo ? 'No fabricable (Promo)' : `Fabricar (${coste.fabricar})`;
-                    const recLabel = `Reciclar (+${coste.reciclar})`;
+                    const recLabel = esPromo ? 'No reciclable (Promo)' : `Reciclar (+${coste.reciclar})`;
                     const fabBtn = document.getElementById('btn-fabricar');
                     const recBtn = document.getElementById('btn-reciclar');
                     const fabLabelEl = document.getElementById('fabricar-label');
@@ -25578,7 +25663,7 @@
                     if (recLabelEl) recLabelEl.textContent = recLabel;
                     if (infoEl) {
                         if (esPromo) {
-                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. <span style="color:#ff735e">Las cartas Promo no se pueden fabricar.</span>`;
+                            infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. <span style="color:#ff735e">Las cartas PROMO no se pueden fabricar ni reciclar (solo se obtienen como premio).</span>`;
                         } else {
                             infoEl.innerHTML = `Posees: <b>${cantidad}</b> copias. ` +
                                 (puedeFabricar ? 'Puedes fabricar.' : `Te faltan ${coste.fabricar - energia} Club Energy.`);
