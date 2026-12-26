@@ -8627,7 +8627,7 @@
   "cardId": "invisible",
   "cardName": "Invisible",
   "cardClase": "Extra",
-  "titulo": "Ignorado",
+  "titulo": "Invisible",
   "misiones": [
    {
     "id": "m1",
@@ -8668,7 +8668,7 @@
     "tipo": "titulo",
     "objetivo": 50,
     "desc": "Incluye esta carta en tu mazo y gana 50 partidas (tras completar las otras dos)",
-    "titulo": "Ignorado"
+    "titulo": "Invisible"
    }
   ]
  },
