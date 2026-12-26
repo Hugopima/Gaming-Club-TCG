@@ -403,26 +403,11 @@ app.post('/api/perfil', async (req, res) => {
                 tituloActivo: data.tituloActivo || null,
                 bio: (data.perfil && data.perfil.bio) || '',
                 online: estaOnline(data.discord_id),
-                stats: {
-                    partidasJugadas: (data.stats && data.stats.partidasJugadas) || 0,
-                    victoriasIA: (data.stats && data.stats.victoriasIA) || 0,
-                    victoriasIADificil: (data.stats && data.stats.victoriasIADificil) || 0,
-                    victoriasOnline: (data.stats && data.stats.victoriasOnline) || 0,
-                    derrotas: (data.stats && data.stats.derrotas) || 0,
-                    mejorRacha: (data.stats && data.stats.mejorRacha) || 0,
-                    rachaActual: (data.stats && data.stats.rachaActual) || 0,
-                    sobresAbiertos: (data.stats && data.stats.sobresAbiertos) || 0,
-                    despertares: (data.stats && data.stats.despertares) || 0,
-                    cartasFabricadas: (data.stats && data.stats.cartasFabricadas) || 0,
-                    cartasRecicladas: (data.stats && data.stats.cartasRecicladas) || 0,
-                    counterPlays: (data.stats && data.stats.counterPlays) || 0,
-                    bloqueadores: (data.stats && data.stats.bloqueadores) || 0,
-                    cartasUnicas: (data.stats && data.stats.cartasUnicas) || 0,
-                    // BUG FIX: faltaban copas y partidasCompetitivas en el perfil público,
-                    // así que los amigos siempre veían "0 copas" aunque el jugador tuviera.
-                    copas: (data.stats && data.stats.copas) || 0,
-                    partidasCompetitivas: (data.stats && data.stats.partidasCompetitivas) || 0
-                },
+                // PERFIL DE AMIGO IDÉNTICO AL PROPIO: devolver TODAS las stats tal cual
+                // (incluye victoriasMegaEleccion, victoriasCompetitivas, daño
+                // crítico/doble/vampírico, tradeos, amigosAgregados, mazosCompartidos
+                // y stats._maestrias para el contador de títulos de maestría).
+                stats: data.stats || {},
                 totalCartas: totalCartas,
                 cartasUnicas: cartasUnicas
             }
