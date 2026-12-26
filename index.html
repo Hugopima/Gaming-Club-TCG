@@ -3471,6 +3471,9 @@
 
         .mastery-close-btn {
             position: absolute; top: 10px; right: 12px;
+            /* H4 FIX: la X debe quedar POR ENCIMA del cuadro naranja (mastery-header
+               tiene position:relative y se pintaba encima de la X) */
+            z-index: 50;
             width: 34px; height: 34px; border-radius: 50%;
             background: #5a1f1f; border: 2px solid #8a3a3a; color: #fff;
             font-size: 18px; font-weight: 900; cursor: pointer;
@@ -4372,6 +4375,23 @@
         .summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 10px; padding: 2px 8px; }
         .mega-summary-card .nuevo-badge { top: 2px; left: 2px; font-size: 9px; padding: 2px 7px; animation: none; }
         .summary-card .nuevo-badge, .mega-summary-card .nuevo-badge { transform: none; }
+        /* ===== A4: categorías de logros (chips de salto directo) ===== */
+        .ach-cats {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+            padding: 10px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,215,0,.22);
+            border-radius: 14px;
+        }
+        .ach-cat-chip {
+            background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.18);
+            color: #dcdcf0; font-weight: 800; font-size: 12px; letter-spacing: .5px;
+            padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: all .18s;
+        }
+        .ach-cat-chip:hover { border-color: rgba(255,215,0,.55); color: #fff07c; transform: translateY(-1px); }
+        .ach-cat-chip.on {
+            background: linear-gradient(135deg, rgba(255,215,0,.25), rgba(255,150,40,.18));
+            border-color: #ffd700; color: #fff07c; box-shadow: 0 0 12px rgba(255,215,0,.25);
+        }
+        .ach-cat-count { opacity: .8; font-size: 11px; margin-left: 3px; }
 
         /* ===== REWORK FINAL: CAMINO DE TROFEOS EN PANTALLA COMPLETA =====
            Escudo en grande + línea recta con los 7 indicadores de recompensas del
@@ -5865,9 +5885,32 @@
     }
   }
 
+  // G2 FIX (Agustín y la 3ds): contar TODAS las cartas que entran en la mano del
+  // dueño (robos por robar(), cartas recuperadas al perder vida, y efectos de otras
+  // cartas que roban/devuelven al mano). Se instrumenta el array mano de cada zona:
+  // cada push suma al contador _agustinRobadas de las unidades agustin_3ds en campo.
+  function instrumentarManoAgustin(z) {
+    if (!z || !Array.isArray(z.mano) || z.mano._agustinInst) return;
+    const arr = z.mano;
+    const origPush = arr.push;
+    arr.push = function (...items) {
+      const r = origPush.apply(this, items);
+      try {
+        if (items.length && Array.isArray(z.batalla)) {
+          z.batalla.forEach(u => {
+            if (u && u.id === 'agustin_3ds') u._agustinRobadas = (u._agustinRobadas || 0) + items.length;
+          });
+        }
+      } catch (e) {}
+      return r;
+    };
+    try { arr._agustinInst = true; } catch (e) {}
+  }
+
   function robar(jugador, n) {
     const z = zonaJugador(jugador);
     n = n || 1;
+    instrumentarManoAgustin(z);
     const robadas = [];
     for (let i = 0; i < n; i++) {
       const c = z?.mazo?.pop();
@@ -5876,12 +5919,9 @@
       robadas.push(c);
       if (typeof animarRobo === 'function') animarRobo();
     }
-    // NUEVOS FRENTES: Agustín y la 3DS gana +2500 por cada carta robada
-    if (robadas.length && z?.batalla) {
-      z.batalla.forEach(u => {
-        if (u && u.id === 'agustin_3ds') u._agustinRobadas = (u._agustinRobadas || 0) + robadas.length;
-      });
-    }
+    // NUEVOS FRENTES: Agustín y la 3DS gana +2500 por cada carta robada.
+    // FIX: ahora el contador se lleva en instrumentarManoAgustin (cubre robos,
+    // vidas perdidas y efectos), así que aquí solo garantizamos la instrumentación.
     // Actualizar Dekus de Andrea dinámicamente al cambiar la mano
     if (typeof andrea_actualizarDekus === 'function') {
       try { andrea_actualizarDekus(jugador); } catch (e) {}
@@ -5896,6 +5936,7 @@
   function quitarVida(jugador, critico) {
     const z = zonaJugador(jugador);
     if (!z?.vida?.length) return null;
+    instrumentarManoAgustin(z);
     const carta = z.vida.pop();
     if (critico) z.descarte.push(carta);
     else z.mano.push(carta);
@@ -6447,6 +6488,18 @@
   function iaDecidirEleccion(titulo, opciones, opcionesExtra) {
     const opts = opciones || [];
     if (opts.length === 0) return null;
+    // G8 FIX: si la decisión es DESTRUIR una unidad propia (ej. Sweetheart),
+    // la IA sacrifica la de MENOS poder (antes elegía casi al azar).
+    const _tLow = String(titulo || '').toLowerCase();
+    if (opts[0]?.cardId && (_tLow.includes('destruir') || _tLow.includes('destruye'))) {
+      let mejor = opts[0], mejorPoder = Infinity;
+      opts.forEach(o => {
+        const c = (typeof getCardById === 'function') ? getCardById(o.cardId) : null;
+        const p = Number(c?.poder || 0);
+        if (p < mejorPoder) { mejorPoder = p; mejor = o; }
+      });
+      return mejor.value !== undefined ? mejor.value : mejor;
+    }
     // Para descartes: elegir la carta menos útil (extra, mayor coste, no counter)
     if (opts[0]?.cardId) {
       const scored = opts.map(o => {
@@ -11972,7 +12025,13 @@
           if (mi >= 0) { zR.mano.splice(mi, 1); zR.descarte.push(respuesta.cartaDescartada); }
         }
       } else {
-        descartarAleatorio(riv);
+        // G7 FIX: si el rival es el jugador humano (vs IA), DEBE elegir él qué carta
+        // descartar. La IA sí descarta al azar (es su "elección").
+        if (riv === 'jugador' && typeof elegirDescarteObligatorio === 'function') {
+          await elegirDescarteObligatorio('jugador', motivo || 'Elige 1 carta de tu mano para descartar');
+        } else {
+          descartarAleatorio(riv);
+        }
       }
     }
     log(`${motivo || 'Efecto'}: el rival descarta ${n} carta(s).`);
@@ -12985,7 +13044,7 @@
       if (!z.descarte.length || !zona) return;
       if (!zona._uid) zona._uid = `gdv_${Date.now()}_${Math.random()}`;
       if (habilidadUsada(claveTurno(quien, 'gardevoir_' + zona._uid))) return;
-      const pick = await elegirConModal('Gardevoir: ¿devolver una carta de tu descarte a la mano?', z.descarte.map((id, i) => ({ label: getCardById(id)?.nombre || id, value: i, cardId: id })), {});
+      const pick = await elegirConModal('Gardevoir: ¿devolver una carta de tu descarte a la mano?', z.descarte.map((id, i) => ({ label: getCardById(id)?.nombre || id, value: i, cardId: id })), { noCancelable: true });
       if (pick != null) {
         const [id] = z.descarte.splice(pick, 1);
         z.mano.push(id);
@@ -13000,13 +13059,22 @@
     activables(quien, u) {
       if (estadoPartida?.faseIndex !== 2) return [];
       if (!u || u.rested) return [];
+      // G3 FIX: una sola vez por turno (por copia concreta)
+      if (!u._uid) u._uid = `mch_${Date.now()}_${Math.random()}`;
+      if (habilidadUsada(claveTurno(quien, 'machop_' + u._uid))) return [];
       return [{ key: 'machop_buff', label: 'Machop: +5000 hasta el final del turno' }];
     },
     async ejecutarActivar(key, quien, extra) {
       if (key !== 'machop_buff') return;
       const z = zonaJugador(quien);
       const u = extra?.index != null ? z.batalla[extra.index] : z.batalla.find(x => x && x.id === 'machop');
-      if (u) { addBuff(u, 'batalla', 5000); log('Machop: +5000 hasta el final del turno.'); nfSync(); }
+      if (!u) return;
+      if (!u._uid) u._uid = `mch_${Date.now()}_${Math.random()}`;
+      if (habilidadUsada(claveTurno(quien, 'machop_' + u._uid))) return;
+      addBuff(u, 'batalla', 5000);
+      marcarHabilidadUsada(claveTurno(quien, 'machop_' + u._uid));
+      log('Machop: +5000 hasta el final del turno.');
+      nfSync();
     }
   });
 
@@ -13623,6 +13691,7 @@
     zonaJugador, rivalDe, robar, barajar, log, tirarDado, registrar,
     crearUnidadCampo, infligirDanoLider, elegirConModal, enderezarMana, invocarToken,
     intentarAbsorberDrag, tieneBloqueador, unidadesEnCampo, opcionesUnidades, quitarVida,
+    instrumentarManoAgustin,
     recibirPeticionRival, recibirRespuestaRival, _decisionParaRival,
     elegirConModalRival: elegirConModalRival,
     dispatch: dispatch,
@@ -13906,6 +13975,11 @@
             const mazo = mazosGuardados.find(m => m.id === mazoId);
             if (!mazo) return;
             const url = location.origin + location.pathname + '?mazo=' + codificarMazoURL(mazo);
+            // A3: logro de compartir el enlace de un mazo
+            if (_statsJugador) {
+                _statsJugador.mazosCompartidos = (_statsJugador.mazosCompartidos || 0) + 1;
+                guardarStats();
+            }
             navigator.clipboard.writeText(url).then(() => {
                 alert('Enlace del mazo "' + (mazo.nombre || 'sin nombre') + '" copiado al portapapeles:\n\n' + url);
             }).catch(() => {
@@ -14164,7 +14238,20 @@
             // elegido es CUALQUIERA de los que tiene)
             if (origen && !origenListaCarta(carta).some(o => o.toLowerCase() === String(origen).toLowerCase())) return false;
             // Filtro de expansión
-            if (expansion && String(carta.expansion || '').toLowerCase() !== String(expansion).toLowerCase()) return false;
+            if (expansion) {
+                // B1 FIX: 
+                // - "Nuevos Frentes" ya NO muestra ni tokens ni promos (las 8 promos de NF
+                //   tienen rareza "Promo" pero expansion "Nuevos Frentes").
+                // - "Promo" ahora SÍ muestra las promos de NF (rareza "Promo") además de
+                //   las de expansión "Promo" (Selección Española).
+                const expCarta = String(carta.expansion || '').toLowerCase();
+                const expSel = String(expansion).toLowerCase();
+                if (esToken(carta)) return false;
+                const esPromoCarta = expCarta === 'promo' || String(carta.rareza || '').toLowerCase().trim() === 'promo';
+                if (expSel === 'promo') { if (!esPromoCarta) return false; }
+                else if (esPromoCarta) return false;
+                else if (expCarta !== expSel) return false;
+            }
             // Búsqueda de texto: busca en nombre, habilidades (tag + desc), tipo, personaje, origen
             if (busqueda) {
                 const b = busqueda.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -14695,7 +14782,7 @@
             // Botón especial para verificar evolución de líderes
             let evoBtn = '';
             if (detalleSoloInfo && lider && estadoPartida && (c.imgEvo || c.nombreEvo) && estadoPartida.jugador?.liderId === id && !estadoPartida.jugador?.liderDespierto) {
-                evoBtn = `<button class="plate-btn" onclick="despertarLider()">Despertar líder (≤4 vidas)</button>`;
+                evoBtn = `<button class="plate-btn" onclick="despertarLider()">Despertar líder (≤${(window.MotorEfectos && MotorEfectos.umbralDespertarDe && estadoPartida) ? MotorEfectos.umbralDespertarDe('jugador') : 4} vidas)</button>`;
             }
 
             document.getElementById('deck-modal-body').innerHTML = `
@@ -14916,35 +15003,73 @@
                         ${rango.nombre} · ${s.copas || 0} 🏆
                     </div>
                 </div>
-                <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Victorias vs IA</div><div class="profile-stat-value">${s.victoriasIA || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Victorias IA Difícil</div><div class="profile-stat-value" style="color:#ff5050;">${s.victoriasIADificil || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Victorias competitivas</div><div class="profile-stat-value" style="color:#ffd700;">${s.victoriasCompetitivas || 0}</div></div>
-                <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
-                <!-- Sistema de stats pequeñito desplegable (combate) -->
-                <div style="grid-column: span 2;">
-                    <button class="profile-stats-toggle" onclick="toggleStatsCombate()">
-                        📊 Stats de combate <span id="stats-combate-arrow">▸</span>
-                    </button>
-                    <div id="stats-combate-desplegable" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
-                        <div class="profile-stat" style="padding:10px;"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
-                    </div>
-                </div>
-                <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
+                ${htmlCategoriasPerfil(s, cartasUnicas, totalCartas, maestriasCount)}
             `;
             document.getElementById('profile-stats').innerHTML = statsHtml;
+        }
+        // ===== A5: PERFIL POR CATEGORÍAS (chips para saltar entre secciones) =====
+        const CATEGORIAS_PERFIL = [
+            { id: 'partidas',    nombre: '🎮 Partidas' },
+            { id: 'coleccion',   nombre: '📚 Colección' },
+            { id: 'combate',     nombre: '⚔️ Combate' },
+            { id: 'competitivo', nombre: '🏆 Competitivo' },
+            { id: 'social',      nombre: '👥 Social' }
+        ];
+        let _catPerfilActual = 'partidas';
+        let _catPerfilAmigoActual = 'partidas';
+        function cambiarCatPerfil(cat) { _catPerfilActual = cat; renderizarPerfilPropio(); }
+        function cambiarCatPerfilAmigo(cat) { _catPerfilAmigoActual = cat; }
+        window.cambiarCatPerfil = cambiarCatPerfil;
+        window.cambiarCatPerfilAmigo = cambiarCatPerfilAmigo;
+        function htmlCategoriasPerfil(s, cartasUnicas, totalCartas, maestriasCount, esAmigo) {
+            const catActual = esAmigo ? _catPerfilAmigoActual : _catPerfilActual;
+            const fnCambio = esAmigo ? 'cambiarCatPerfilAmigoYRender' : 'cambiarCatPerfil';
+            const chips = `<div class="ach-cats" style="grid-column: span 2;margin-bottom:4px;">` +
+                CATEGORIAS_PERFIL.map(c => `<button class="ach-cat-chip ${catActual === c.id ? 'on' : ''}" onclick="${fnCambio}('${c.id}')">${c.nombre}</button>`).join('') +
+                `</div>`;
+            let cuerpo = '';
+            if (catActual === 'partidas') {
+                cuerpo = `
+                    <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Victorias vs IA</div><div class="profile-stat-value">${s.victoriasIA || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Victorias IA Difícil</div><div class="profile-stat-value" style="color:#ff5050;">${s.victoriasIADificil || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">⚡ Victorias MegaElección</div><div class="profile-stat-value">${s.victoriasMegaEleccion || 0}</div></div>`;
+            } else if (catActual === 'coleccion') {
+                cuerpo = `
+                    <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Títulos de maestría</div><div class="profile-stat-value" style="color:#5ee7ff;">${maestriasCount.completadas || 0} / ${maestriasCount.total || 0}</div></div>
+                    <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>`;
+            } else if (catActual === 'combate') {
+                cuerpo = `
+                    <div class="profile-stat"><div class="profile-stat-label">🔄 Transformaciones</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🛡️ Counters</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🚧 Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>`;
+            } else if (catActual === 'competitivo') {
+                cuerpo = `
+                    <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">Victorias competitivas</div><div class="profile-stat-value" style="color:#ffd700;">${s.victoriasCompetitivas || 0}</div></div>
+                    <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">🏆 Copas totales</div><div class="profile-stat-value" style="color:#ffd700;">${s.copas || 0}</div></div>`;
+            } else {
+                cuerpo = `
+                    <div class="profile-stat"><div class="profile-stat-label">🔄 Intercambios</div><div class="profile-stat-value">${s.tradeos || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">👥 Amigos agregados</div><div class="profile-stat-value">${s.amigosAgregados || 0}</div></div>
+                    <div class="profile-stat"><div class="profile-stat-label">🔗 Mazos compartidos</div><div class="profile-stat-value">${s.mazosCompartidos || 0}</div></div>`;
+            }
+            return chips + cuerpo;
+        }
+        // H1: los chips del perfil de amigo re-renderizan el perfil del amigo
+        let _ultimoPerfilAmigoData = null;
+        function cambiarCatPerfilAmigoYRender(cat) {
+            cambiarCatPerfilAmigo(cat);
+            if (_ultimoPerfilAmigoData) pintarStatsPerfilAmigo(_ultimoPerfilAmigoData);
         }
         // Desplegable de stats de combate (transformaciones, counters, bloqueadores)
         function toggleStatsCombate() {
@@ -15097,10 +15222,21 @@
                 deInfo: { id: user.id, username: user.global_name || user.username || user.id }
             });
             if (aceptada) {
+                // FIX: buscar el username REAL del amigo en la solicitud recibida
+                // (antes se guardaba el discord_id como nombre en la lista de amigos).
+                const solInfo = (_solicitudesRecibidas || []).find(s => s.de && s.de.id === deId);
+                const usernameAmigo = (solInfo && solInfo.de && solInfo.de.username) || deId;
                 // Añadir al amigo a MI lista (el otro lo hará en su cliente)
                 if (!_inventario.amigos) _inventario.amigos = [];
                 const yaEsta = _inventario.amigos.some(a => (typeof a === 'string' ? a : a.id) === deId);
-                if (!yaEsta) _inventario.amigos.push({ id: deId, username: deId });
+                if (!yaEsta) {
+                    _inventario.amigos.push({ id: deId, username: usernameAmigo });
+                    // A3: logro de agregar a un amigo
+                    if (_statsJugador) {
+                        _statsJugador.amigosAgregados = (_statsJugador.amigosAgregados || 0) + 1;
+                        guardarStats();
+                    }
+                }
                 guardarInventario();
                 mostrarNotificacionReward('¡Amistad aceptada!', 0, '👥');
             }
@@ -15289,6 +15425,11 @@
             guardarInventarioInmediato();
             if (typeof refrescarColeccion === 'function') refrescarColeccion();
             recalcularCartasUnicas();
+            // A3: logro de intercambiar 1 carta
+            if (_statsJugador) {
+                _statsJugador.tradeos = (_statsJugador.tradeos || 0) + 1;
+                guardarStats();
+            }
         }
         async function buscarUsuarioAmigo() {
             const input = document.getElementById('friend-search-input');
@@ -15381,7 +15522,10 @@
                         const desbloqueados = TITULOS.filter(t => t.check(p.stats || {}));
                         if (desbloqueados.length) {
                             const titulo = desbloqueados[desbloqueados.length - 1];
-                            tituloHtml = '<br>' + (typeof tituloHtml === 'function' ? tituloHtml(titulo) : '<span style="font-size:13px;color:' + titulo.color + ';text-shadow:0 0 8px ' + titulo.color + '66;text-transform:uppercase;letter-spacing:2px;">' + escapeHtml(titulo.nombre) + '</span>');
+                            // H3 FIX: era "tituloHtml = ..." (sin let) y SOBREESCRIBÍA la
+                            // función global tituloHtml() con un string → "tituloHtml is not
+                            // a function" al abrir tu perfil después de ver el de un amigo.
+                            tituloHtmlStr = '<br>' + (typeof window.tituloHtml === 'function' ? window.tituloHtml(titulo) : '<span style="font-size:13px;color:' + titulo.color + ';text-shadow:0 0 8px ' + titulo.color + '66;text-transform:uppercase;letter-spacing:2px;">' + escapeHtml(titulo.nombre) + '</span>');
                         }
                     }
                 }
@@ -15398,36 +15542,32 @@
                 } else {
                     favEl.innerHTML = '<div class="profile-fav-card-empty">Sin carta favorita</div>';
                 }
-                // Stats — IGUAL que el perfil propio (con todas las stats nuevas)
-                const s = p.stats || {};
-                const totalCartas = p.totalCartas || 0;
-                const cartasUnicas = p.cartasUnicas || 0;
-                const statsHtml = `
-                    <div class="profile-stat"><div class="profile-stat-label">Partidas jugadas</div><div class="profile-stat-value">${s.partidasJugadas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias vs IA</div><div class="profile-stat-value">${s.victoriasIA || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias IA Difícil</div><div class="profile-stat-value" style="color:#ff5050;">${s.victoriasIADificil || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Victorias online</div><div class="profile-stat-value">${s.victoriasOnline || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Derrotas</div><div class="profile-stat-value">${s.derrotas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Mejor racha</div><div class="profile-stat-value">${s.mejorRacha || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Racha actual</div><div class="profile-stat-value">${s.rachaActual || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Sobres abiertos</div><div class="profile-stat-value">${s.sobresAbiertos || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Despertares</div><div class="profile-stat-value">${s.despertares || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Cartas fabricadas</div><div class="profile-stat-value">${s.cartasFabricadas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Cartas recicladas</div><div class="profile-stat-value">${s.cartasRecicladas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Counter plays</div><div class="profile-stat-value">${s.counterPlays || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Bloqueadores</div><div class="profile-stat-value">${s.bloqueadores || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🎯 Daño [Crítico]</div><div class="profile-stat-value">${s.danosCritico || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">⚔️ Daño [Doble Golpe]</div><div class="profile-stat-value">${s.danosDobleGolpe || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">🩸 [Vampírico]</div><div class="profile-stat-value">${s.danosVampirico || 0}</div></div>
-                    <div class="profile-stat" style="background:linear-gradient(145deg,rgba(80,60,0,.5),rgba(40,30,0,.6));border-color:rgba(255,215,0,.4);"><div class="profile-stat-label">🏆 Copas</div><div class="profile-stat-value" style="color:#ffd700;font-size:22px;">${s.copas || 0}</div></div>
-                    <div class="profile-stat"><div class="profile-stat-label">Partidas competitivas</div><div class="profile-stat-value">${s.partidasCompetitivas || 0}</div></div>
-                    <div class="profile-stat" style="grid-column: span 2;"><div class="profile-stat-label">Cartas coleccionadas</div><div class="profile-stat-value">${cartasUnicas} únicas (${totalCartas} total)</div></div>
-                `;
-                document.getElementById('friend-profile-stats').innerHTML = statsHtml;
+                // H1 FIX: stats IGUAL que el perfil propio NUEVO (rango con escudo +
+                // categorías con chips). Antes salía el diseño antiguo con "Derrotas".
+                _ultimoPerfilAmigoData = p;
+                document.getElementById('friend-profile-stats').innerHTML = pintarStatsPerfilAmigo(p);
                 document.getElementById('friend-profile-overlay').classList.add('active');
             } catch (e) {
                 alert('Error: ' + e.message);
             }
+        }
+        // H1: render de las stats del perfil de amigo (mismo estilo que el propio)
+        function pintarStatsPerfilAmigo(p) {
+            const s = p.stats || {};
+            const totalCartas = p.totalCartas || 0;
+            const cartasUnicas = p.cartasUnicas || 0;
+            const rango = obtenerRangoCopas(s.copas || 0);
+            const escudoUrl = 'https://hugopima.github.io/gctcg-assets/imagenes/' + rango.img;
+            return `
+                <div class="profile-stat" style="grid-column: span 2;background:linear-gradient(145deg,rgba(80,60,0,.5),rgba(40,30,0,.6));border-color:rgba(255,215,0,.4);">
+                    <div class="profile-stat-label">${rango.icono} Rango</div>
+                    <div class="profile-stat-value" style="color:${rango.color};font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px;">
+                        <img src="${escudoUrl}" alt="${rango.nombre}" style="width:34px;height:34px;object-fit:contain;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span>${rango.icono}</span>');">
+                        ${rango.nombre} · ${s.copas || 0} 🏆
+                    </div>
+                </div>
+                ${htmlCategoriasPerfil(s, cartasUnicas, totalCartas, { completadas: 0, total: 0 }, true)}
+            `;
         }
         function cerrarPerfilAmigo() {
             cerrarModalAnim('friend-profile-overlay', 'active');
@@ -15623,8 +15763,13 @@
                 coinsFinales = tsLocal > tsSupa ? coinsLocal : coinsSupa;
                 energyFinales = tsLocal > tsSupa ? energyLocal : energySupa;
             } else {
-                coinsFinales = Math.max(coinsLocal, coinsSupa);
-                energyFinales = Math.max(energyLocal, energySupa);
+                // E2 FIX (empate de timestamps): la fila de Supabase es exactamente la
+                // última subida de este dispositivo (updated_at igual a lastUpdate).
+                // Si alguien editó el valor A MANO en Supabase (el editor de tablas NO
+                // cambia updated_at), al refrescar debe ganar el valor de Supabase.
+                // Antes ganaba Math.max (el local si era mayor) y la edición se perdía.
+                coinsFinales = coinsSupa;
+                energyFinales = energySupa;
             }
             _inventario = {
                 coins: coinsFinales,
@@ -15705,7 +15850,19 @@
                     infrecuentesUnicas: maxNum(statsLocal.infrecuentesUnicas, statsSupa.infrecuentesUnicas),
                     rarasUnicas: maxNum(statsLocal.rarasUnicas, statsSupa.rarasUnicas),
                     superRarasUnicas: maxNum(statsLocal.superRarasUnicas, statsSupa.superRarasUnicas),
+                    ultraRarasUnicas: maxNum(statsLocal.ultraRarasUnicas || 0, statsSupa.ultraRarasUnicas || 0),
                     victoriasIADificil: maxNum(statsLocal.victoriasIADificil || 0, statsSupa.victoriasIADificil || 0),
+                    // E1 FIX: faltaban campos en la fusión → al refrescar se PERDÍAN las
+                    // copas ganadas (copas quedaba undefined) y otros progresos.
+                    copas: maxNum(statsLocal.copas || 0, statsSupa.copas || 0),
+                    partidasCompetitivas: maxNum(statsLocal.partidasCompetitivas || 0, statsSupa.partidasCompetitivas || 0),
+                    victoriasCompetitivas: maxNum(statsLocal.victoriasCompetitivas || 0, statsSupa.victoriasCompetitivas || 0),
+                    transformaciones: maxNum(statsLocal.transformaciones || 0, statsSupa.transformaciones || 0),
+                    victoriasMegaEleccion: maxNum(statsLocal.victoriasMegaEleccion || 0, statsSupa.victoriasMegaEleccion || 0),
+                    tradeos: maxNum(statsLocal.tradeos || 0, statsSupa.tradeos || 0),
+                    mazosCompartidos: maxNum(statsLocal.mazosCompartidos || 0, statsSupa.mazosCompartidos || 0),
+                    amigosAgregados: maxNum(statsLocal.amigosAgregados || 0, statsSupa.amigosAgregados || 0),
+                    recompensasCopasReclamadas: Array.from(new Set([...(statsLocal.recompensasCopasReclamadas || []), ...(statsSupa.recompensasCopasReclamadas || [])])),
                     // Daño especial (Crítico / Doble Golpe / Vampírico)
                     danosCritico: maxNum(statsLocal.danosCritico || 0, statsSupa.danosCritico || 0),
                     danosDobleGolpe: maxNum(statsLocal.danosDobleGolpe || 0, statsSupa.danosDobleGolpe || 0),
@@ -16315,6 +16472,9 @@
             const res = { comun: 0, infrecuente: 0, rara: 0, 'super rara': 0, 'ultra rara': 0, promos: 0 };
             (datosCartas || []).forEach(c => {
                 if (!c || esToken(c)) return;
+                // A1 FIX: las formas especiales (Megas / Morpeko volteada) NO cuentan
+                // para los totales de los logros de rareza (son solo formas de carta).
+                if (esFormaEspecial(c)) return;
                 const exp = String(c.expansion || '');
                 // BUG FIX: las 8 promos de Nuevos Frentes (rareza "Promo") cuentan como
                 // promos, no como comunes, para que los logros de rareza sean alcanzables.
@@ -16347,12 +16507,30 @@
             let n = 0;
             datosCartas.forEach(c => {
                 if (!c || esToken(c)) return;
+                if (esFormaEspecial(c)) return;
                 // Solo contar cartas de Mundos Cruzados (excluir Promo y otras expansiones)
                 if (c.expansion && c.expansion !== 'Mundos Cruzados') return;
                 const id = getCardId(c);
                 if (_inventario.cartas[id] && _inventario.cartas[id] > 0) n++;
             });
             return n;
+        }
+
+        // A2: cartas de Nuevos Frentes poseídas (SIN promos, SIN megas ni Morpeko volteada)
+        function contarCartasNuevosFrentes() {
+            if (!_inventario || !datosCartas) return { tengo: 0, total: 0 };
+            let tengo = 0, total = 0;
+            datosCartas.forEach(c => {
+                if (!c || esToken(c)) return;
+                if (esFormaEspecial(c)) return;
+                if (String(c.expansion || '') !== 'Nuevos Frentes') return;
+                // Sin las promos de NF (rareza "Promo")
+                if (String(c.rareza || '').toLowerCase().trim() === 'promo') return;
+                total++;
+                const id = getCardId(c);
+                if (_inventario.cartas[id] && _inventario.cartas[id] > 0) tengo++;
+            });
+            return { tengo, total };
         }
 
         const TITULOS = [
@@ -16433,6 +16611,14 @@
             // BUG FIX: eliminados los títulos "Coleccionista" y "Gran Coleccionista" (solo queda "Coleccionista Total").
             // BUG FIX: "Coleccionista Total" solo cuenta cartas de Mundos Cruzados (108), no las de España.
             { id: 'titulo_coleccionista_total', icon: '🏷️', nombre: 'Título: Coleccionista Total', desc: 'Consigue todas las cartas de la expansión "Mundos Cruzados" (108) para desbloquear el título "Coleccionista Total"', reward: 0, esTitulo: true, tituloId: 'coleccionista_total', check: s => contarCartasMundosCruzados() >= 108, progress: s => `${contarCartasMundosCruzados()}/108` },
+            // ===== A2: COLECCIONISTA DE NUEVOS FRENTES (bajo el título Coleccionista Total) =====
+            // Sin contar promos, megas ni Morpeko dada la vuelta (solo son formas de carta).
+            { id: 'coleccionista_nf', icon: '🗂️', nombre: 'Coleccionista de Nuevos Frentes', desc: 'Consigue todas las cartas de la expansión "Nuevos Frentes"', reward: 1000, check: () => { const r = contarCartasNuevosFrentes(); return r.total > 0 && r.tengo >= r.total; }, progress: () => { const r = contarCartasNuevosFrentes(); return `${r.tengo}/${r.total}`; } },
+            // ===== A3: LOGROS SOCIALES Y DE MODO =====
+            { id: 'primer_tradeo', icon: '🔄', nombre: 'Comerciante', desc: 'Completa 1 intercambio de carta con otro jugador', reward: 100, check: s => (s.tradeos || 0) >= 1, progress: s => `${Math.min(s.tradeos || 0,1)}/1` },
+            { id: 'primer_mazo_compartido', icon: '🔗', nombre: 'Divulgador', desc: 'Comparte el enlace de un mazo 1 vez', reward: 50, check: s => (s.mazosCompartidos || 0) >= 1, progress: s => `${Math.min(s.mazosCompartidos || 0,1)}/1` },
+            { id: 'primer_amigo', icon: '👥', nombre: 'Compañero', desc: 'Agrega a un amigo', reward: 50, check: s => (s.amigosAgregados || 0) >= 1, progress: s => `${Math.min(s.amigosAgregados || 0,1)}/1` },
+            { id: 'mega_ganador_15', icon: '⚡', nombre: 'Rey del Draft', desc: 'Gana 15 partidas de MegaElección', reward: 800, check: s => (s.victoriasMegaEleccion || 0) >= 15, progress: s => `${Math.min(s.victoriasMegaEleccion || 0,15)}/15` },
             { id: 'titulo_dominador', icon: '🏷️', nombre: 'Título: Dominador', desc: 'Vence a la IA en modo Difícil 20 veces para desbloquear el título "Dominador"', reward: 0, esTitulo: true, tituloId: 'dominador_dificil', check: s => (s.victoriasIADificil || 0) >= 20, progress: s => `${Math.min(s.victoriasIADificil || 0,20)}/20` },
             { id: 'primera_sangre', icon: '🩸', nombre: 'Primera sangre online', desc: 'Gana 1 partida online', reward: 100, check: s => s.victoriasOnline >= 1, progress: s => `${Math.min(s.victoriasOnline,1)}/1` },
             { id: 'duelista', icon: '🗡️', nombre: 'Duelista online', desc: 'Gana 10 partidas online', reward: 300, check: s => s.victoriasOnline >= 10, progress: s => `${Math.min(s.victoriasOnline,10)}/10` },
@@ -16587,7 +16773,7 @@
                 _statsJugador = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, copas: 0, partidasCompetitivas: 0, logrosReclamados: [], ultimoLogin: null, loginClaimedHoy: false, primeraVictoriaHoy: false, tutorialRewardClaimed: false };
             }
             // Migración: asegurar que todos los campos numéricos existen (evita NaN en logros)
-            const _defaultsStats = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, danosCritico: 0, danosDobleGolpe: 0, danosVampirico: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, ultraRarasUnicas: 0, victoriasIADificil: 0, victoriasCompetitivas: 0, copas: 0, partidasCompetitivas: 0, transformaciones: 0, recompensasCopasReclamadas: [], tutorialRewardClaimed: false };
+            const _defaultsStats = { partidasJugadas: 0, victoriasIA: 0, victoriasOnline: 0, derrotas: 0, mejorRacha: 0, rachaActual: 0, sobresAbiertos: 0, despertares: 0, cartasFabricadas: 0, cartasRecicladas: 0, counterPlays: 0, bloqueadores: 0, danosCritico: 0, danosDobleGolpe: 0, danosVampirico: 0, cartasUnicas: 0, comunesUnicas: 0, infrecuentesUnicas: 0, rarasUnicas: 0, superRarasUnicas: 0, ultraRarasUnicas: 0, victoriasIADificil: 0, victoriasCompetitivas: 0, copas: 0, partidasCompetitivas: 0, transformaciones: 0, victoriasMegaEleccion: 0, tradeos: 0, mazosCompartidos: 0, amigosAgregados: 0, recompensasCopasReclamadas: [], tutorialRewardClaimed: false };
             let _statsCambiados = false;
             for (const k in _defaultsStats) {
                 if (_statsJugador[k] === undefined || _statsJugador[k] === null || (typeof _statsJugador[k] === 'number' && isNaN(_statsJugador[k]))) {
@@ -16815,8 +17001,11 @@
         // Copas ganadas/pérdidas según modo y resultado (tabla del .txt)
         function deltaCopasPorModo(resultado, modo, dificultad, esCompetitivo) {
             if (esCompetitivo) return resultado === 'victoria' ? 15 : -5;
-            // MegaElección (vs IA o online): +8 / -3
-            if (modo === 'mega' || (window.estadoPartida && window.estadoPartida.mega)) return resultado === 'victoria' ? 8 : -3;
+            // MegaElección (F1): ONLINE +8/-3 · VS IA +4/-1 (antes 8/-3 en ambos)
+            if (modo === 'mega' || (window.estadoPartida && window.estadoPartida.mega)) {
+                const esOnlineMega = modo === 'online' || (window.estadoPartida && window.estadoPartida.modo === 'online');
+                return esOnlineMega ? (resultado === 'victoria' ? 8 : -3) : (resultado === 'victoria' ? 4 : -1);
+            }
             if (modo === 'online') return resultado === 'victoria' ? 8 : -3;        // 1v1 contra jugadores
             // Contra la IA
             if (dificultad === 'dificil') return resultado === 'victoria' ? 8 : -3;
@@ -17005,11 +17194,15 @@
                     centro = `<div class="ctd-card"><div class="ctd-noimg">🃏</div></div>`;
                 }
             } else if (rec.tipo === 'sobre') {
-                const img = rec.expansion === 'nf' ? 'pack3.png' : 'pack.png';
+                // C1 FIX: el sobre de Mundos Cruzados es "pack1" (antes pack.png)
+                const img = rec.expansion === 'nf' ? 'pack3.png' : 'pack1.png';
                 centro = `<div class="ctd-card"><img src="https://hugopima.github.io/gctcg-assets/imagenes/${img}" alt="Sobre" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=ctd-noimg>📦</div>';"></div>`;
+            } else if (rec.tipo === 'coins') {
+                // C1 FIX: mostrar la imagen de la moneda al hacer click (como el pack de NF)
+                centro = `<div class="ctd-card"><img src="https://hugopima.github.io/gctcg-assets/imagenes/moneda.png" alt="GamingCoins" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=ctd-noimg>🪙</div>';"></div>`;
             } else {
-                const icono = rec.tipo === 'coins' ? '🪙' : '⚡';
-                centro = `<div class="ctd-card"><div class="ctd-noimg">${icono}</div></div>`;
+                // C1 FIX: mostrar la imagen de Club Energy al hacer click
+                centro = `<div class="ctd-card"><img src="https://hugopima.github.io/gctcg-assets/imagenes/energy.png" alt="Club Energy" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=ctd-noimg>⚡</div>';"></div>`;
             }
             const estado = reclamada ? '<span class="ct-tile-estado ok" style="font-size:15px;">✓ Reclamada</span>'
                 : (conseguido ? `<button class="plate-btn" style="padding:12px 30px;font-size:16px;" onclick="reclamarRecompensaCopas(${rec.copas});abrirDetalleRecompensaCopas(${rec.copas})">Reclamar ahora</button>`
@@ -17070,6 +17263,12 @@
             if (!esComp) {
                 const deltaC = deltaCopasPorModo(resultado, modo, estadoPartida ? estadoPartida.dificultad : 'facil', false);
                 aplicarDeltaCopas(deltaC);
+                // F1: guardar el delta para mostrarlo en la pantalla de fin de partida
+                if (estadoPartida) estadoPartida._deltaCopasUltimo = deltaC;
+            }
+            // A3: contador de victorias en MegaElección (logro)
+            if (resultado === 'victoria' && estadoPartida && estadoPartida.mega) {
+                _statsJugador.victoriasMegaEleccion = (_statsJugador.victoriasMegaEleccion || 0) + 1;
             }
             // Multiplicador de coins por victoria (evento fin de año: x1.5)
             const multCoins = multiplicadorCoinsVictoria();
@@ -17131,6 +17330,10 @@
             let unicas = 0, com = 0, inf = 0, rar = 0, sr = 0, ur = 0;
             datosCartas.forEach(c => {
                 if (!c || esToken(c)) return;
+                // FIX (A1): las Megas y Morpeko dada la vuelta son SOLO formas de carta
+                // (estados de flip en partida): no cuentan para ningún logro ni para
+                // el total de cartas únicas.
+                if (esFormaEspecial(c)) return;
                 const id = getCardId(c);
                 if (_inventario.cartas[id] && _inventario.cartas[id] > 0) {
                     // FIX: las PROMOS NO cuentan para los logros de rarezas
@@ -17191,14 +17394,59 @@
             event.target.classList.add('active');
             renderizarTabLogros();
         }
+        // A4: cambiar de categoría de logros
+        function cambiarCatLogros(cat) {
+            _catLogrosActual = cat;
+            renderizarTabLogros();
+        }
+        window.cambiarCatLogros = cambiarCatLogros;
+
+        // ===== A4: CATEGORÍAS DE LOGROS (salto directo por click) =====
+        const CATEGORIAS_LOGROS = [
+            { id: 'partidas',    nombre: '🎮 Partidas' },
+            { id: 'coleccion',   nombre: '📚 Colección' },
+            { id: 'sobres',      nombre: '🎁 Sobres' },
+            { id: 'combate',     nombre: '⚔️ Combate' },
+            { id: 'competitivo', nombre: '🏆 Competitivo' },
+            { id: 'social',      nombre: '👥 Social' },
+            { id: 'mega',        nombre: '⚡ MegaElección' },
+            { id: 'titulos',     nombre: '🏷️ Títulos' }
+        ];
+        const CAT_LOGRO = {
+            primera_partida: 'partidas', veterano: 'partidas', incansable: 'partidas',
+            primera_victoria_ia: 'partidas', reina_maquina: 'partidas',
+            ia_dificil_5: 'partidas', ia_dificil_10: 'partidas', ia_dificil_15: 'partidas', ia_dificil_20: 'partidas',
+            primera_sangre: 'partidas', duelista: 'partidas', campeon: 'partidas',
+            racha3: 'partidas', racha7: 'partidas', tutorial_completado: 'partidas',
+            coleccionista_novato: 'coleccion', coleccionista: 'coleccion', archivero: 'coleccion', completista: 'coleccion',
+            todas_comunes: 'coleccion', todas_infrecuentes: 'coleccion', todas_raras: 'coleccion',
+            todas_super_raras: 'coleccion', todas_ultra_raras: 'coleccion', todas_promos: 'coleccion',
+            primer_ur: 'coleccion', primer_sr: 'coleccion',
+            coleccionista_nf: 'coleccion', fabricar: 'coleccion', reciclar: 'coleccion',
+            primer_sobre: 'sobres', sobres10: 'sobres', sobres50: 'sobres',
+            counter_master: 'combate', bloqueador_experto: 'combate', despertar: 'combate',
+            danio_critico: 'combate', danio_doble: 'combate', danio_vampirico: 'combate',
+            comp_primera: 'competitivo', comp_5: 'competitivo', comp_10: 'competitivo', comp_20: 'competitivo',
+            primer_tradeo: 'social', primer_amigo: 'social', primer_mazo_compartido: 'social',
+            mega_ganador_15: 'mega',
+            titulo_coleccionista_total: 'titulos', titulo_dominador: 'titulos', titulo_competidor: 'titulos',
+            maestro_maestrias: 'titulos', titulo_maestro_nuevos_frentes: 'titulos'
+        };
+        let _catLogrosActual = 'partidas';
 
         function renderizarTabLogros() {
             const cont = document.getElementById('ach-content');
             if (!cont || !_statsJugador) return;
             recalcularCartasUnicas();
             if (_tabLogrosActual === 'logros') {
-                let html = '';
-                LOGROS.forEach(l => {
+                // A4: barra de categorías clicable para saltar de una a otra
+                const chipsHtml = `<div class="ach-cats">` + CATEGORIAS_LOGROS.map(c => {
+                    const logrosCat = LOGROS.filter(l => (CAT_LOGRO[l.id] || 'partidas') === c.id);
+                    const hechaCat = logrosCat.filter(l => _statsJugador.logrosReclamados.includes(l.id)).length;
+                    return `<button class="ach-cat-chip ${_catLogrosActual === c.id ? 'on' : ''}" onclick="cambiarCatLogros('${c.id}')">${c.nombre} <span class="ach-cat-count">${hechaCat}/${logrosCat.length}</span></button>`;
+                }).join('') + `</div>`;
+                let html = chipsHtml;
+                LOGROS.filter(l => (CAT_LOGRO[l.id] || 'partidas') === _catLogrosActual).forEach(l => {
                     const completado = l.check(_statsJugador);
                     const reclamado = _statsJugador.logrosReclamados.includes(l.id);
                     const clase = reclamado ? 'claimed' : (completado ? 'completed' : '');
@@ -17231,6 +17479,9 @@
                         ${accion}
                     </div>`;
                 });
+                if (!html.includes('ach-item')) {
+                    html += '<div style="text-align:center;color:#888;padding:30px;">No hay logros en esta categoría.</div>';
+                }
                 cont.innerHTML = html;
             } else {
                 // Misiones
@@ -17320,18 +17571,17 @@
         }
 
         // ===== HELPER: CERRAR MODAL CON ANIMACIÓN =====
+        // H2 FIX: las X de los menús (perfil, perfil de amigo, maestrías…) deben cerrar
+        // AL INSTANTE. Antes había un timeout de 200ms + animación de cierre.
         function cerrarModalAnim(overlayId, className) {
             const overlay = document.getElementById(overlayId);
             if (!overlay) return;
-            overlay.classList.add('closing');
-            setTimeout(() => {
-                overlay.classList.remove('closing');
-                if (className === 'active') {
-                    overlay.classList.remove('active');
-                } else {
-                    overlay.classList.add('hidden');
-                }
-            }, 200);
+            overlay.classList.remove('closing');
+            if (className === 'active') {
+                overlay.classList.remove('active');
+            } else {
+                overlay.classList.add('hidden');
+            }
         }
 
         // ===== HELPER: TRANSICIÓN ENTRE PANTALLAS CON ANIMACIÓN =====
@@ -17577,13 +17827,22 @@
             return COSTES_TOKENS[r] || COSTES_TOKENS.comun;
         }
 
+        // B2 FIX: helper central — las promos (expansión Promo o rareza Promo) no se
+        // fabrican ni reciclan; las megas (formas de flip) tampoco se fabrican.
+        function esPromoSinCraft(c) {
+            if (!c) return false;
+            return String(c.expansion || '').toLowerCase() === 'promo'
+                || String(c.rareza || '').toLowerCase().trim() === 'promo';
+        }
+
         function fabricarCarta() {
             if (!_inventario || indexActual == null) return;
             const c = datosCartas[indexActual];
             if (!c) return;
             const id = getCardId(c);
-            // BUG FIX: las cartas Promo no se pueden fabricar (solo se obtienen por código/promo).
-            if (String(c.expansion || '').toLowerCase() === 'promo') {
+            // B2 FIX: las promos NUEVAS de NF tienen rareza "Promo" (expansion "Nuevos
+            // Frentes"): bloquear por rareza TAMBIÉN. Las megas tampoco se fabrican.
+            if (esPromoSinCraft(c) || esFormaEspecial(c)) {
                 alert('Las cartas Promo no se pueden fabricar');
                 return;
             }
@@ -17613,8 +17872,8 @@
             const c = datosCartas[indexActual];
             if (!c) return;
             const id = getCardId(c);
-            // NUEVOS FRENTES: las cartas Promo no se pueden reciclar (igual que fabricar).
-            if (String(c.expansion || '').toLowerCase() === 'promo') {
+            // B2 FIX: las promos NUEVAS de NF (rareza "Promo") tampoco se reciclan.
+            if (esPromoSinCraft(c)) {
                 alert('Las cartas Promo no se pueden reciclar');
                 return;
             }
@@ -17642,8 +17901,8 @@
             if (!_inventario || !cartaDetalleMazo) return;
             const c = cartaDetalleMazo;
             const id = getCardId(c);
-            // BUG FIX: las cartas Promo no se pueden fabricar (solo se obtienen por código/promo).
-            if (String(c.expansion || '').toLowerCase() === 'promo') {
+            // B2 FIX: mismas reglas que en la colección (promos por rareza + megas)
+            if (esPromoSinCraft(c) || esFormaEspecial(c)) {
                 alert('Las cartas Promo no se pueden fabricar');
                 return;
             }
@@ -17672,6 +17931,11 @@
             if (!_inventario || !cartaDetalleMazo) return;
             const c = cartaDetalleMazo;
             const id = getCardId(c);
+            // B2 FIX: las promos (también las de rareza "Promo") no se reciclan
+            if (esPromoSinCraft(c)) {
+                alert('Las cartas Promo no se pueden reciclar');
+                return;
+            }
             const cantidad = getCantidadCarta(id);
             if (cantidad <= 0) {
                 alert('No tienes esta carta para reciclar.');
@@ -17693,6 +17957,11 @@
 
         // HTML para los botones de fabricar/reciclar (reutilizable en colección y mazos)
         function htmlCraftRecycle(cardId, rareza, nombre) {
+            // B2 FIX: ocultar TODA la sección de fabricar/reciclar para promos y megas
+            const _cCraft = getCardById(cardId);
+            if (_cCraft && (esPromoSinCraft(_cCraft) || esFormaEspecial(_cCraft))) {
+                return '<div class="craft-section"><div class="craft-title"><span>⭐ Carta PROMO: solo se obtiene como premio, no se fabrica ni recicla.</span></div></div>';
+            }
             const coste = getCosteTokens(rareza);
             const cantidad = getCantidadCarta(cardId);
             const energia = _inventario ? _inventario.energy : 0;
@@ -18855,7 +19124,14 @@
                 if (data && data.de && _inventario) {
                     if (!_inventario.amigos) _inventario.amigos = [];
                     const yaEsta = _inventario.amigos.some(a => (typeof a === 'string' ? a : a.id) === data.de.id);
-                    if (!yaEsta) _inventario.amigos.push({ id: data.de.id, username: data.de.username || data.de.id });
+                    if (!yaEsta) {
+                        _inventario.amigos.push({ id: data.de.id, username: data.de.username || data.de.id });
+                        // A3: logro de agregar a un amigo (el otro lado)
+                        if (_statsJugador) {
+                            _statsJugador.amigosAgregados = (_statsJugador.amigosAgregados || 0) + 1;
+                            guardarStats();
+                        }
+                    }
                     guardarInventario();
                     mostrarNotificacionReward('¡' + (data.de.username || 'Tu solicitud') + ' te aceptó como amigo!', 0, '👥');
                     if (_solicitudesEnviadas) _solicitudesEnviadas = _solicitudesEnviadas.filter(id => id !== data.de.id);
@@ -19935,6 +20211,13 @@
             }
             // Robar mano inicial (6 cartas, 5 en MegaElección) ANTES de las vidas para poder hacer mulligan
             const cartasManoInicial = esMega ? 5 : 6;
+            // G2 FIX: instrumentar las manos desde el inicio para el contador de Agustín y la 3ds
+            try {
+                if (window.MotorEfectos && MotorEfectos.instrumentarManoAgustin) {
+                    MotorEfectos.instrumentarManoAgustin(jugador);
+                    MotorEfectos.instrumentarManoAgustin(rival);
+                }
+            } catch (e) {}
             for (let i = 0; i < cartasManoInicial; i++) { jugador.mano.push(jugador.mazo.pop()); }
             if ((modo || 'solo') !== 'online') {
                 // En Mega vs IA, la IA también juega con el mazo de su draft
@@ -19948,6 +20231,10 @@
                 // En online, el rival tiene 6 cartas "desconocidas"
                 for (let i = 0; i < cartasManoInicial; i++) { rival.mano.push('desconocida'); }
             }
+            // G2 FIX: rival.mano pudo ser reasignado arriba (mega) → instrumentar de nuevo
+            try {
+                if (window.MotorEfectos && MotorEfectos.instrumentarManoAgustin) MotorEfectos.instrumentarManoAgustin(rival);
+            } catch (e) {}
             estadoPartida = {
                 turno: 1, faseIndex: 0, jugadorActivo: 'jugador', jugador, rival,
                 log: 'Preparando duelo...', atacanteSeleccionado: null,
@@ -21215,15 +21502,22 @@
             panel.className = `game-end-panel ${resultado}`;
             // Texto de recompensas
             let recompensaTxt = '';
+            // F1: mostrar las copas ganadas/perdidas junto a las GamingCoins
+            const _deltaCopas = estadoPartida._deltaCopasUltimo;
+            const esTutorial = estadoPartida.modo === 'tutorial';
+            let copasTxt = '';
+            if (!esTutorial && typeof _deltaCopas === 'number' && _deltaCopas !== 0) {
+                copasTxt = `<br><span style="color:${_deltaCopas > 0 ? '#ffd700' : '#ff735e'};font-weight:900;font-size:14px;">🏆 ${_deltaCopas > 0 ? '+' : ''}${_deltaCopas} Copas</span>`;
+            }
             if (totalMonedas > 0) {
                 recompensaTxt = `<div style="margin-top:14px;padding:10px 18px;background:rgba(255,215,0,.12);border:1.5px solid var(--gold);border-radius:10px;display:inline-block;">
-                    <span style="color:var(--gold-light);font-weight:900;font-size:16px;">🪙 +${totalMonedas} GamingCoins</span>`;
+                    <span style="color:var(--gold-light);font-weight:900;font-size:16px;">🪙 +${totalMonedas} GamingCoins</span>${copasTxt}`;
                 if (bonusPrimeraVictoria > 0) {
                     recompensaTxt += `<br><span style="color:#4ee06a;font-size:11px;font-weight:900;">(Incluye +${bonusPrimeraVictoria} bonus 1ª victoria del día)</span>`;
                 }
                 recompensaTxt += `</div>`;
             } else {
-                recompensaTxt = `<div style="margin-top:14px;color:#888;font-size:13px;">Sin recompensas</div>`;
+                recompensaTxt = `<div style="margin-top:14px;color:#888;font-size:13px;">Sin recompensas${esTutorial ? '' : copasTxt}</div>`;
             }
             if (resultado === 'victoria') {
                 icon.textContent = '🏆';
@@ -21546,6 +21840,9 @@
             await sleep(500);
 
             // La IA ataca con todas las unidades activas que puedan atacar
+            // REGLA NUEVA (petición del usuario): una unidad SOLO ataca si puede salir
+            // victoriosa del combate (empate cuenta como victoria: el motor resuelve
+            // pa >= pd a favor del atacante). Cuenta el combo alcanzable con la mano.
             // Cada ataque respeta el flujo: counter ataque → bloqueo → combo defensora → resolución
             const j = estadoPartida.jugador;
             // Bug fix: helper para detectar doble/triple golpe o crítico en una unidad
@@ -21558,6 +21855,35 @@
                 // Crítico por tag
                 if (typeof tieneTag === 'function' && tieneTag(c, 'critico')) return true;
                 return false;
+            };
+            // Helper: poder efectivo del atacante (incluye buffs de Angel, Lucas, etc.)
+            const poderAtacanteDe = (zona, cardId) => window.MotorEfectos
+                ? MotorEfectos.poderCarta(cardId, zona, { quien: 'rival', atacanteId: cardId, atacanteZona: zona })
+                : Number(getCardById(cardId)?.poder || 0);
+            // Helper: poder efectivo de una unidad del jugador
+            const poderDefensorDe = (zona) => window.MotorEfectos
+                ? MotorEfectos.poderCarta(zona.id, zona, { quien: 'jugador', defensorId: zona.id, defensorZona: zona })
+                : Number(getCardById(zona.id)?.poder || 0);
+            // Helper: bonus de Tipos (+5000 vs color débil) — solo aplica contra unidades
+            const tiposBonusVs = (atkId, atkZona, defId) => {
+                try { return (window.MotorEfectos && MotorEfectos.bonusTiposVs) ? MotorEfectos.bonusTiposVs(atkId, atkZona, defId) : 0; } catch (e) { return 0; }
+            };
+            // Helper: ¿puede la mano de la IA cubrir `necesita` de combo? (más baratas
+            // primero, igual que lo hará iaComboAtaque). Evita declarar ataques perdidos.
+            const comboAlcanzable = (necesita) => {
+                if (!necesita || necesita <= 0) return true;
+                const cs = [];
+                r.mano.forEach(idm => {
+                    const cc = getCardById(idm);
+                    if (!cc || esLider(cc) || esToken(cc)) return;
+                    if (String(cc.clase || cc.tipo || '').toLowerCase().includes('extra')) return;
+                    const p = poderCombo(cc);
+                    if (p > 0) cs.push(p);
+                });
+                cs.sort((a, b) => a - b);
+                let acc = 0;
+                for (const p of cs) { if (acc >= necesita) return true; acc += p; }
+                return acc >= necesita;
             };
             let ataqueIdx = 0;
             while (ataqueIdx < r.batalla.length) {
@@ -21574,60 +21900,31 @@
                     ataqueIdx++;
                     continue;
                 }
-                // Bug fix: si la unidad tiene doble golpe, triple golpe o crítico, siempre ataca al líder
-                let objetivo = { tipo: 'lider' };
-                // FIX: si la unidad es débil (<10000) y es early game (turno ≤3),
-                // NO atacar al líder sin combar — la IA perdería la batalla y gastaría
-                // la unidad inútilmente. Mejor dejarla en campo para combar más tarde.
-                const poderU = window.MotorEfectos
-                    ? MotorEfectos.poderCarta(u.id, u, { quien: 'rival', atacanteId: u.id, atacanteZona: u })
-                    : Number(getCardById(u.id)?.poder || 0);
-                const turnoActual = estadoPartida?.turno || 1;
+                const poderU = poderAtacanteDe(u, u.id);
                 const poderLiderJugador = window.MotorEfectos && estadoPartida.jugador?.liderZona
                     ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, estadoPartida.jugador.liderZona, { quien: 'jugador' })
                     : Number(getCardById(estadoPartida.jugador?.liderId)?.poder || 10000);
-                if (!tieneHabilidadEspecial(u, u.id) && poderU < 10000 && turnoActual <= 3 && poderU <= poderLiderJugador) {
-                    // Unidad débil al inicio, sin combo previsto: saltar ataque, dejar en campo.
+                // ¿Puede ganar al líder rival (directo o con combo)? Empate = victoria del atacante.
+                const puedeGanarLider = poderU >= poderLiderJugador || comboAlcanzable(poderLiderJugador - poderU);
+                // Unidades del jugador descansadas (defensas posibles) que la IA puede derrotar
+                const unidadesGanables = j.batalla.map((c, idx) => ({ c, idx }))
+                    .filter(x => x.c && x.c.rested)
+                    .map(x => ({ idx: x.idx, def: poderDefensorDe(x.c), bonus: tiposBonusVs(u.id, u, x.c.id) }))
+                    .filter(x => (poderU + x.bonus) >= x.def || (x.def > (poderU + x.bonus) && comboAlcanzable(x.def - (poderU + x.bonus))));
+                // Decidir objetivo: SIEMPRE uno ganable. Preferencia: líder (quita vidas y
+                // el atacante nunca muere en ataque), y si no, la unidad ganable más fuerte.
+                let objetivo = null;
+                if (puedeGanarLider) {
+                    objetivo = { tipo: 'lider' };
+                } else if (unidadesGanables.length) {
+                    unidadesGanables.sort((a, b) => (b.def + b.bonus) - (a.def + a.bonus));
+                    objetivo = { tipo: 'unidad', index: unidadesGanables[0].idx };
+                }
+                // REGLA: si no puede salir victoriosa en ningún combate, NO ataca
+                // (antes atacaba igual y desperdiciaba la unidad y cartas de combo).
+                if (!objetivo) {
                     ataqueIdx++;
                     continue;
-                }
-                if (!tieneHabilidadEspecial(u, u.id)) {
-                    // Decidir objetivo: priorizar unidades con mismo poder, luego líder, luego unidades con menos poder
-                    const descansadas = j.batalla.map((c, idx) => ({ c, idx })).filter(x => x.c && x.c.rested);
-                    if (descansadas.length) {
-                        // BUG FIX: usar poderCarta (que incluye buffs de Angel +10000, Lucas +5000/animal, etc.)
-                        // en lugar de getCardById(u.id)?.poder (que solo da el poder base).
-                        const poderAtacante = window.MotorEfectos
-                            ? MotorEfectos.poderCarta(u.id, u, { quien: 'rival', atacanteId: u.id, atacanteZona: u })
-                            : Number(getCardById(u.id)?.poder || 0);
-                        // Helper para obtener el poder efectivo de una unidad del jugador
-                        const poderDef = (zona) => window.MotorEfectos
-                            ? MotorEfectos.poderCarta(zona.id, zona, { quien: 'jugador', defensorId: zona.id, defensorZona: zona })
-                            : Number(getCardById(zona.id)?.poder || 0);
-                        // Buscar unidad con mismo poder
-                        const mismoPoder = descansadas.filter(x => poderDef(x.c) === poderAtacante);
-                        if (mismoPoder.length) {
-                            objetivo = { tipo: 'unidad', index: mismoPoder[0].idx };
-                        } else {
-                            // Buscar unidad con menos poder (que la IA pueda derrotar)
-                            const masDebiles = descansadas.filter(x => poderDef(x.c) < poderAtacante);
-                            if (masDebiles.length) {
-                                // NO atacar cartas de 5000 de poder o menos (no merece la pena)
-                                const masDebilesValidas = masDebiles.filter(x => poderDef(x.c) > 5000);
-                                if (masDebilesValidas.length) {
-                                    // Atacar la más fuerte de las débiles válidas (mejor trade)
-                                    masDebilesValidas.sort((a, b) => poderDef(b.c) - poderDef(a.c));
-                                    objetivo = { tipo: 'unidad', index: masDebilesValidas[0].idx };
-                                } else {
-                                    // Si solo hay cartas de 5000, atacar al líder
-                                    objetivo = { tipo: 'lider' };
-                                }
-                            } else {
-                                // Todas son más fuertes: no atacar a unidades, ir a por el líder
-                                objetivo = { tipo: 'lider' };
-                            }
-                        }
-                    }
                 }
                 estadoPartida.log = 'La IA ataca con ' + (getCardById(u.id)?.nombre || u.id) + '.';
                 renderizarPartida();
@@ -21642,50 +21939,59 @@
             }
 
             // === ATAQUE CON EL LÍDER DE LA IA ===
-            // Después de atacar con las unidades, el líder ataca si puede.
-            // Bug fix: el líder de la IA puede atacar desde su primer turno.
+            // REGLA NUEVA (petición del usuario):
+            // · Líder TRANSFORMADO: siempre ataca (prefiere un objetivo ganable).
+            // · Líder NORMAL: solo ataca si puede hacer daño al líder rival (directo o
+            //   con combo) o derrotar alguna carta descansada. Si no, no ataca.
             if (r.liderZona && !r.liderZona.rested && (r.liderZona.ataquesRestantes ?? 0) > 0) {
-                estadoPartida.log = 'La IA ataca con su líder...';
-                renderizarPartida();
-                await sleep(500);
-                // Decidir objetivo del líder
-                let objLider = { tipo: 'lider' };
-                // Bug fix: si el líder tiene doble/triple golpe o crítico, siempre ataca al líder
-                if (!tieneHabilidadEspecial(r.liderZona, r.liderId)) {
-                    // BUG FIX: respetar puedeAtacarObjetivo del líder (ej. Coolboy no puede ser atacada por líderes).
-                    const descansadasLidRaw = j.batalla.map((c, idx) => ({ c, idx })).filter(x => x.c && x.c.rested);
-                    const descansadasLid = descansadasLidRaw.filter(x => {
+                const poderLid = poderAtacanteDe(r.liderZona, r.liderId);
+                const poderLiderJug2 = window.MotorEfectos && estadoPartida.jugador?.liderZona
+                    ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, estadoPartida.jugador.liderZona, { quien: 'jugador' })
+                    : Number(getCardById(estadoPartida.jugador?.liderId)?.poder || 10000);
+                // Unidades descansadas del jugador que el líder puede derrotar (con bonus de Tipos)
+                const ganablesLid = j.batalla.map((c, idx) => ({ c, idx }))
+                    .filter(x => x.c && x.c.rested)
+                    .filter(x => {
                         if (window.MotorEfectos && MotorEfectos.puedeAtacarObjetivo) {
                             return MotorEfectos.puedeAtacarObjetivo(r.liderId, { tipo: 'unidad', index: x.idx }, 'rival');
                         }
                         return true;
-                    });
-                    if (descansadasLid.length) {
-                        const lid = getCardById(r.liderId);
-                        const poderLid = r.liderDespierto ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0);
-                        const mismoPoder = descansadasLid.filter(x => Number(getCardById(x.c.id)?.poder || 0) === poderLid);
-                        if (mismoPoder.length) {
-                            objLider = { tipo: 'unidad', index: mismoPoder[0].idx };
-                        } else {
-                            const masDebiles = descansadasLid.filter(x => Number(getCardById(x.c.id)?.poder || 0) < poderLid);
-                            if (masDebiles.length) {
-                                // NO atacar cartas de 5000 de poder
-                                const masDebilesValidas = masDebiles.filter(x => Number(getCardById(x.c.id)?.poder || 0) > 5000);
-                                if (masDebilesValidas.length) {
-                                    masDebilesValidas.sort((a, b) => Number(getCardById(b.c.id)?.poder || 0) - Number(getCardById(a.c.id)?.poder || 0));
-                                    objLider = { tipo: 'unidad', index: masDebilesValidas[0].idx };
-                                } else {
-                                    objLider = { tipo: 'lider' };
-                                }
-                            } else {
-                                objLider = { tipo: 'lider' };
-                            }
-                        }
+                    })
+                    .map(x => ({ idx: x.idx, def: poderDefensorDe(x.c), bonus: tiposBonusVs(r.liderId, r.liderZona, x.c.id) }))
+                    .filter(x => (poderLid + x.bonus) >= x.def || (x.def > (poderLid + x.bonus) && comboAlcanzable(x.def - (poderLid + x.bonus))));
+                const puedeDanarLider = poderLid >= poderLiderJug2 || comboAlcanzable(poderLiderJug2 - poderLid);
+                let objLider = null;
+                let liderAtaca = false;
+                if (r.liderDespierto) {
+                    // TRANSFORMADO: SIEMPRE ataca. Objetivo: líder rival si puede dañarlo,
+                    // si no la unidad ganable más fuerte; y si nada es ganable, al líder igualmente.
+                    liderAtaca = true;
+                    if (puedeDanarLider) objLider = { tipo: 'lider' };
+                    else if (ganablesLid.length) {
+                        ganablesLid.sort((a, b) => (b.def + b.bonus) - (a.def + a.bonus));
+                        objLider = { tipo: 'unidad', index: ganablesLid[0].idx };
+                    } else {
+                        objLider = { tipo: 'lider' };
+                    }
+                } else {
+                    // NORMAL: solo si hace daño al líder rival o derrota alguna carta
+                    if (puedeDanarLider) { liderAtaca = true; objLider = { tipo: 'lider' }; }
+                    else if (ganablesLid.length) {
+                        liderAtaca = true;
+                        ganablesLid.sort((a, b) => (b.def + b.bonus) - (a.def + a.bonus));
+                        objLider = { tipo: 'unidad', index: ganablesLid[0].idx };
                     }
                 }
+                if (!liderAtaca || !objLider) {
+                    // El líder no ataca este turno (no puede ganar ningún combate)
+                } else {
+                estadoPartida.log = 'La IA ataca con su líder...';
+                renderizarPartida();
+                await sleep(500);
                 await ejecutarAtaqueLiderIA(objLider);
                 await sleep(800);
                 if (estadoPartida.finalizada) return;
+                }
             }
             }
 
@@ -21724,40 +22030,38 @@
         async function iaComboAtaque(atacante, objetivo, poderAtacante) {
             const r = estadoPartida.rival;
             if (!r.mano.length) return 0; // Sin cartas en mano, no puede combar
-            // Calcular poder del defensor
+            // Calcular poder del defensor (con poderCarta para incluir buffs, igual que la resolución)
             let poderDefensor = 0;
             const j = estadoPartida.jugador;
             if (objetivo.tipo === 'lider') {
-                const lid = getCardById(j.liderId);
-                // Bug fix: validación estricta de liderDespierto === true.
-                poderDefensor = (j.liderDespierto === true) ? Number(lid?.poderEvo || 0) : Number(lid?.poder || 0);
+                const liderZonaDef = j.liderZona || { id: j.liderId, rested: false, buffs: { poder: 0, combo: 0, batalla: 0 } };
+                poderDefensor = (window.MotorEfectos
+                    ? MotorEfectos.poderCarta(j.liderId, liderZonaDef, { quien: 'jugador', defensorId: j.liderId, defensorZona: liderZonaDef })
+                    : Number(getCardById(j.liderId)?.poder || 0));
             } else if (objetivo.tipo === 'unidad') {
                 const def = j.batalla[objetivo.index];
-                if (def) poderDefensor = Number(getCardById(def.id)?.poder || 0);
+                if (def) poderDefensor = (window.MotorEfectos
+                    ? MotorEfectos.poderCarta(def.id, def, { quien: 'jugador', defensorId: def.id, defensorZona: def, defensorIndex: objetivo.index })
+                    : Number(getCardById(def.id)?.poder || 0));
             }
             // Decidir si combea
+            // REGLA NUEVA (petición del usuario): la IA solo combea para CONVERTIR UNA
+            // DERROTA EN VICTORIA (el empate ya gana por regla pa >= pd, así que el
+            // combo necesario es exactamente pd - pa). Nunca combea "por vanidad":
+            // · Unidad: solo si el defensor es MÁS fuerte (kill de mejora).
+            // · Líder: solo si con el combo ALCANZA el poder del líder rival; si no
+            //   llega, no gasta cartas (antes combaba 1-2 cartas aunque no alcanzara).
             let debeCombar = false;
             let necesita = 0;
-            const turno = estadoPartida?.turno || 1;
-            const esDificil = estadoPartida?.dificultadIA === 'dificil';
             if (objetivo.tipo === 'unidad') {
-                // Si la unidad defensora tiene igual o más poder, combea para asegurar la victoria
-                if (poderDefensor >= poderAtacante) {
+                if (poderDefensor > poderAtacante) {
                     debeCombar = true;
-                    necesita = poderDefensor - poderAtacante + 1;
+                    necesita = poderDefensor - poderAtacante;
                 }
             } else {
-                // Ataque al líder: combea si el atacante tiene poco poder (para asegurar daño)
-                // o si el líder rival tiene mucho poder (para superarlo)
                 if (poderAtacante < poderDefensor) {
                     debeCombar = true;
-                    necesita = poderDefensor - poderAtacante + 1;
-                } else if (poderAtacante < 10000 && r.mano.length > 3 && turno > 3) {
-                    // FIX: solo combear con atacantes débiles (>3 turnos, no al inicio)
-                    // y solo si el combo lleva el poder a al menos 15000 (que sea significativo).
-                    // Antes la IA comboaba desde el turno 1 gastando cartas valiosas.
-                    debeCombar = true;
-                    necesita = 15000 - poderAtacante; // Buscar llegar a 15000
+                    necesita = poderDefensor - poderAtacante;
                 }
             }
             if (!debeCombar) return 0;
@@ -21778,17 +22082,13 @@
             const usadas = [];
             for (const cc of cartasCombo) {
                 // Bug fix: parar ANTES de añadir si ya tenemos suficiente poder
-                if (objetivo.tipo === 'unidad' && comboAcum >= necesita) break;
-                // Para ataque al líder, usar hasta 2 cartas de combo como máximo
-                // FIX: si el atacante es débil (<10000) y es early game (turno ≤5), solo 1 carta.
-                const maxComboLider = (poderAtacante < 10000 && turno <= 5) ? 1 : 2;
-                if (objetivo.tipo === 'lider' && usadas.length >= maxComboLider) break;
+                if (comboAcum >= necesita) break;
                 comboAcum += cc.poder;
                 usadas.push(cc);
-                // Bug fix: si atacamos unidad y ya superamos el poder necesario, parar
-                if (objetivo.tipo === 'unidad' && comboAcum >= necesita) break;
             }
-            if (comboAcum < necesita && objetivo.tipo === 'unidad') return 0; // No llega, no combar
+            // REGLA NUEVA: si el combo no ALCANZA lo necesario, no combar para nada
+            // (antes el ataque al líder gastaba 1-2 cartas aunque no llegara al poder).
+            if (comboAcum < necesita) return 0;
             // Aplicar combo: mover cartas de mano a combo y descarte
             usadas.sort((a, b) => b.index - a.index); // Ordenar desc para splice seguro
             usadas.forEach(({ id, index }) => {
@@ -22096,6 +22396,10 @@
                         // Regla del juego: las unidades solo mueren en defensa, no en ataque.
                         estadoPartida.log = 'Tu ' + (getCardById(def.id)?.nombre || '') + ' gana el combate. El atacante de la IA sobrevive.';
                     }
+                } else {
+                    // BUG FIX: objetivo desaparecido (unidad combada/destruida durante la
+                    // defensa) → avisar en el log en vez de resolver en silencio.
+                    estadoPartida.log = 'El objetivo del ataque de la IA ya no está en el campo.';
                 }
             }
             // Limpiar combo del defensor y estado del ataque
@@ -22152,6 +22456,18 @@
             estadoPartida.log = 'El líder rival (' + (getCardById(r.liderId)?.nombre || '') + ') declara ataque.';
             renderizarPartida();
             await sleep(500);
+
+            // === 0. TRIGGER alAtacarLider (G1 FIX IA) ===
+            // La IA no disparaba alAtacarLider al atacar con su líder: Edgar/Tomar753
+            // no invocaba el token 1/17, Nexusgc no daba +1500 por maná, etc.
+            // Dispararlo igual que en el flujo del jugador (MotorEfectos.alAtacar).
+            if (window.MotorEfectos) {
+                try {
+                    await MotorEfectos.dispatch(r.liderId, 'alAtacarLider', ['rival', atacante]);
+                    const regLiderIA = MotorEfectos.REGISTRO_EFECTOS[r.liderId];
+                    if (regLiderIA?.alAtacarLiderEvo && r.liderDespierto) await regLiderIA.alAtacarLiderEvo('rival');
+                } catch (e) { console.error('[IA alAtacarLider]', e); }
+            }
 
             // === 1. FASE DE COUNTER ATAQUE (del jugador) ===
             // El jugador puede tener cartas de Counter Ataque en mano para negar el ataque.
@@ -22303,7 +22619,11 @@
                     bonusTiposLiderIA = MotorEfectos.bonusTiposVs(r.liderId, atacante, defIdLidIA);
                 }
             } catch (e) {}
-            const ganaAtacante = (poderAtacante + bonusTiposLiderIA) >= poderDefensorTotal;
+            // BUG FIX: incluir el COMBO DE ATAQUE del líder de la IA en la resolución.
+            // Antes el combo se mostraba en el panel pero NO contaba en la comparación
+            // (el líder de la IA perdía combates que había asegurado combando).
+            const poderAtacanteTotalLid = poderAtacante + (estadoPartida.ataqueActual?.atacanteCombo || 0) + bonusTiposLiderIA;
+            const ganaAtacante = poderAtacanteTotalLid >= poderDefensorTotal;
 
             // Marcar atacante como descansado
             atacante.ataquesRestantes = Math.max(0, (atacante.ataquesRestantes ?? 1) - 1);
@@ -22342,6 +22662,10 @@
                         // El líder atacante no se destruye al perder; el defensor sobrevive.
                         estadoPartida.log = 'Tu ' + (getCardById(def.id)?.nombre || '') + ' resiste el ataque del líder rival.';
                     }
+                } else {
+                    // BUG FIX: objetivo desaparecido (unidad combada/destruida durante la
+                    // defensa) → avisar en el log en vez de resolver en silencio.
+                    estadoPartida.log = 'El objetivo del ataque del líder rival ya no está en el campo.';
                 }
             }
             // Limpiar combo del defensor y estado del ataque
@@ -22356,7 +22680,9 @@
             estadoPartida.rivalComboActual = 0;
             estadoPartida.faseIndex = 2;
             _resolviendoAtaqueIA = false; // Limpiar flag
-            mostrarChoque(poderDefensorTotal, poderAtacante, ganaAtacante ? 'Atacante' : 'Defensor', !ganaAtacante);
+            // Bug fix: mostrar el poder TOTAL del atacante (base + combo + Tipos),
+            // igual que la resolución, para que el choque coincida con el resultado.
+            mostrarChoque(poderDefensorTotal, poderAtacanteTotalLid, ganaAtacante ? 'Atacante' : 'Defensor', !ganaAtacante);
             renderizarPartida();
             if (typeof verificarFinPartida === 'function') verificarFinPartida();
             return true;
@@ -23224,9 +23550,19 @@
                 atacante = obtenerAtacanteActual();
             }
             const combateCtx = { quien: 'jugador', atacanteRef: estadoPartida.atacanteSeleccionado, atacanteZona: atacante };
-            const poderBase = window.MotorEfectos
+            let poderBase = window.MotorEfectos
                 ? MotorEfectos.poderCarta(atacante.id, atacante, combateCtx)
                 : poderCarta(atacante.id);
+            // G10 FIX: incluir el bonus de Tipos (+5000 contra el color débil) en el
+            // poder que se muestra AL ELEGIR OBJETIVO (panel de combate). Antes el
+            // bonus solo se calculaba en la resolución del combate y el indicador
+            // mostraba el poder sin el buff.
+            try {
+                if (window.MotorEfectos && objetivo?.tipo === 'unidad') {
+                    const _defIdTipos = estadoPartida.rival.batalla[objetivo.index]?.id;
+                    if (_defIdTipos) poderBase += (MotorEfectos.bonusTiposVs(atacante.id, atacante, _defIdTipos) || 0);
+                }
+            } catch (e) {}
             // Bug fix: guardar cardId del defensor en el objetivo para el panel de combate.
             if (objetivo?.tipo === 'unidad' && !objetivo.cardId) {
                 const defU = estadoPartida.rival.batalla[objetivo.index];
@@ -23615,6 +23951,12 @@
             // batalla). Si no se encuentra por cardId, caer al índice original como último recurso.
             // Antes solo se usaba ref.index, lo que podía devolver otra unidad si el array cambió.
             if (ref.cardId) {
+                // G4 FIX (cartas iguales en campo): si la unidad en ref.index sigue
+                // siendo la MISMA carta (mismo id), usar ESA unidad exacta. Con varias
+                // copias idénticas, find() por id devolvía SIEMPRE la primera y atacar
+                // con la segunda resolvía en la primera (ataques infinitos).
+                const porIndex = estadoPartida.jugador.batalla[ref.index];
+                if (porIndex && porIndex.id === ref.cardId) return porIndex;
                 const porId = estadoPartida.jugador.batalla.find(u => u && u.id === ref.cardId);
                 if (porId) return porId;
             }
@@ -24066,6 +24408,25 @@
             if (pendiente.origen === 'campo') {
                 const atacanteRef = estadoPartida.ataqueActual?.atacanteRef;
                 const jugadorEsAtacante = estadoPartida.turnoDelJugadorLocal === true;
+                // BUG FIX ("la IA ganó pero no quitó vida"): al quitar una unidad del
+                // campo para combear, TODOS los índices posteriores se desplazan -1.
+                // Antes solo se reajustaba atacanteRef (cuando el jugador atacaba), así
+                // que el objetivo del ataque de la IA quedaba APUNTANDO A LA UNIDAD
+                // EQUIVOCADA O A UN HUECO VACÍO → el choque decía "Atacante gana" pero
+                // la resolución no destruía nada ni quitaba vida (objetivo inexistente).
+                const objetivoAtaque = estadoPartida.ataqueActual?.objetivo;
+                // Solo reajustar el objetivo cuando el jugador DEFIENDE (el objetivo
+                // apunta a jugador.batalla). Si el jugador ataca, el objetivo apunta a
+                // rival.batalla y NO se ve afectado por quitar una unidad propia.
+                if (!jugadorEsAtacante && objetivoAtaque?.tipo === 'unidad') {
+                    if (pendiente.index < objetivoAtaque.index) {
+                        objetivoAtaque.index -= 1;
+                    } else if (pendiente.index === objetivoAtaque.index) {
+                        // La unidad atacada se combó fuera del campo: el ataque pasa al líder
+                        objetivoAtaque.tipo = 'lider';
+                        objetivoAtaque.index = undefined;
+                    }
+                }
                 if (jugadorEsAtacante && atacanteRef?.tipo === 'unidad' && pendiente.index < atacanteRef.index) {
                     atacanteRef.index -= 1;
                     if (estadoPartida.atacanteSeleccionado?.tipo === 'unidad') {
@@ -24112,7 +24473,7 @@
                                 alert('Todavía no hagas eso. Ataca con tu unidad o tu líder, y luego arrastra cartas de tu mano al área de combo');
                 return;
             }
-            if (estadoPartida.jugador.vida.length > 4) return;
+            if (estadoPartida.jugador.vida.length > (window.MotorEfectos && MotorEfectos.umbralDespertarDe ? MotorEfectos.umbralDespertarDe('jugador') : 4)) return;
             if (window.MotorEfectos) MotorEfectos.transformarLider('jugador');
             else {
                 estadoPartida.jugador.liderDespierto = true;
@@ -24587,7 +24948,12 @@
             const tieneDobleGolpe = !_silenciada && (obj.flags?.dobleGolpe || tieneTag(cartaDatos, 'doble golpe'));
             const tieneDobleAtaque = !_silenciada && tieneTag(cartaDatos, 'doble ataque');
             const tieneVenganza = !_silenciada && tieneTag(cartaDatos, 'venganza');
-            const tieneBloqueador = !_silenciada && tieneTag(cartaDatos, 'bloqueador');
+            // G6 FIX: usar el tieneBloqueador del motor (incluye el efecto GLOBAL de
+            // Garchomp/Mega Garchomp: todas las cartas del oponente ganan Bloqueador).
+            // Antes solo miraba el tag estático de la carta y el badge nunca salía.
+            const tieneBloqueador = !_silenciada && (tieneTag(cartaDatos, 'bloqueador') || (() => {
+                try { return !!(window.MotorEfectos && MotorEfectos.tieneBloqueador && MotorEfectos.tieneBloqueador(obj)); } catch (e) { return false; }
+            })());
             const tieneCritico = !_silenciada && tieneTag(cartaDatos, 'critico');
             if (tieneTripleGolpe) flagBadges += `<span class="ability-badge badge-x3" title="Triple golpe">x3</span>`;
             else if (tieneDobleGolpe) flagBadges += `<span class="ability-badge badge-x2" title="Doble golpe">x2</span>`;
@@ -24751,7 +25117,9 @@
                 <img src="${liderImgActual || ''}" alt="${escapeHtml(liderCartaData?.nombre || '')}">
                 <span class="card-power-badge">${liderPoderActual}</span>
             </div>${liderActivables}`;
-            renderZona('player-leader-zone', ocultarLideres ? '' : `<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;">${liderHtml}${j.vida.length <= 4 && !j.liderDespierto ? '<button class="awaken-btn" onclick="despertarLider()">Despertar</button>' : ''}</div>`);
+            // D2 FIX: en MegaElección el umbral es 3 (Edgar 4), no el 4 del modo normal
+            const _umbralBtn = (window.MotorEfectos && MotorEfectos.umbralDespertarDe) ? MotorEfectos.umbralDespertarDe('jugador') : 4;
+            renderZona('player-leader-zone', ocultarLideres ? '' : `<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;">${liderHtml}${j.vida.length <= _umbralBtn && !j.liderDespierto ? '<button class="awaken-btn" onclick="despertarLider()">Despertar</button>' : ''}</div>`);
             // Líder rival: si está evolucionado, mostrar su imagen evo. Click = atacar, dblclick = ver info
             const rivalLiderData = getCardById(r.liderId);
             const rivalLiderImg = r.liderDespierto && rivalLiderData?.imgEvo ? rivalLiderData.imgEvo : rivalLiderData?.img;
@@ -26465,25 +26833,33 @@
         // de cada carta) · picks alternos hasta 10 paquetes por jugador ·
         // Mazo de 40 · Líder con 6 vidas (despierta con 3; Edgar con 4) ·
         // Sin coste de color · Empieza a elegir el que gana la moneda.
+        // NUEVA GENERACIÓN (2026): TODAS las cartas (salvo megas, Morpeko volteada
+        // y tokens) pueden salir en paquetes ALEATORIOS con la misma probabilidad
+        // y rampa de coste. Los pares del .txt salen juntos cuando salen; los sets
+        // compensados (Juan/Dymytry y Omori's gang) salen completos o no salen;
+        // los 4 pares monocolor solo salen si su color es el de un líder elegido.
+        // CORRECCIÓN: el par monocolor es Reto de Layton + Basil (no Quiz).
+        // Regla Iniciador: si el líder Iniciador está entre los elegidos, sale
+        // un paquete con la unidad Iniciador + CUALQUIER carta de Desafío.
         // ====================================================================
         (function () {
-            // Paquetes fijos indicados en el .txt + extras para llegar a 30.
+            // Pares fijos indicados en el .txt: si salen, salen como paquete completo.
             const PAQUETES_BASE = [
-                ['agustin_3ds', 'lucas'],                    // Agustin con Lucas
+                ['agus', 'lucas'],                            // Agustín con Lucas (D1: la carta "Agustin", no "Agustin y la 3ds")
                 ['jorlol207', 'anillo'],                     // Jorlol207 con Anillo de Cobre
-                ['lumi', 'fideos'],                          // Lumi es Support con Fideos Malvados
+                ['lumi', 'fideos'],                          // (CONDICIÓN COLOR) Lumi es Support con Fideos Malvados (azules)
                 ['vagabundo', 'momolac'],                    // Infinitycraft vagabundo con Momolac
-                ['shadow', 'golden'],                        // RWQFSFASC con Golden Freddy
+                ['shadow', 'golden'],                        // (CONDICIÓN COLOR) RWQFSFASXC con Golden Freddy (rojos)
                 ['chica', 'pizza'],                          // Chica con Pizza Slice
                 ['bonnie', 'clyde'],                         // Bonnie con Bonnie, Bonnie y Clyde
-                ['rodri', 'unai_simon'],                     // Rodri y Unai Simón (con ¡CAMPEONES! en el flexible)
-                ['dymytry', 'juan'],                         // Dymytry y Juan
-                ['juan2', 'patroclo'],                       // Juan bajo control de Dymytry y Patroclo derrotado
-                ['juanfalso', 'creeper'],                    // Juan Falso y Creeper en la habitación
-                ['omori', 'kel'],                            // Omori y Kel
-                ['aubrey', 'hero'],                          // Aubrey y Hero
-                ['release', 'gang'],                         // Release Energy y Omoris gang
-                ['basil', 'layton'],                         // Basil y Reto de Layton
+                ['rodri', 'unai_simon'],                     // Rodri y Unai Simón (dependencia: si sale ¡CAMPEONES!)
+                ['dymytry', 'juan'],                         // (SET) Dymytry y Juan
+                ['juan2', 'patroclo'],                       // (SET) Juan bajo control de Dymytry y Patroclo derrotado
+                ['juanfalso', 'creeper'],                    // (CONDICIÓN COLOR) Juan Falso y Creeper en la habitación (verdes)
+                ['omori', 'kel'],                            // (SET) Omori y Kel
+                ['aubrey', 'hero'],                          // (SET) Aubrey y Hero
+                ['release', 'gang'],                         // (SET) Release Energy y Omoris gang
+                ['layton', 'basil'],                         // (CONDICIÓN COLOR) Desafío Reto de Layton y Basil (negros)
                 ['sergio_griego', 'nubecita'],               // Sergio dedos griegos con Nubecita
                 ['marionette', 'caja_musica'],               // Marionette y Caja de Musica
                 ['slime_roca', 'slime_arquero'],             // Slime Roca y Slime Arquero
@@ -26492,7 +26868,7 @@
                 ['slime_duplicador', 'slime_granada'],       // Slime Duplicador y Slime Granada
                 ['slime_rayo_laser', 'slime_agujero_negro'], // Slime Rayo Láser y Slime Agujero Negro
                 ['dynamike', 'gemas'],                       // Dynamike y Gemas
-                ['megapiedra', 'happiest_day'],              // Megapiedra (condición: Mawile/Garchomp/Gardevoir/Scizor abajo)
+                ['megapiedra', 'happiest_day'],              // (DEPENDENCIA: si sale, sale 1 pack de Mawile/Garchomp/Gardevoir/Scizor)
                 ['mawile', 'zubat'],
                 ['garchomp', 'baya_zidra'],
                 ['gardevoir', 'pokeball'],
@@ -26523,45 +26899,154 @@
                 return res;
             }
 
-            // Paquete flexible: si Iniciador es opción de líder sale Iniciador+Quiz
-            // (condición del .txt). Si no, se sortea UNA pareja del pool COMPLETO de
-            // cartas (todas las expansiones, incluidas las promos) con balance de
-            // colores y costes, excluyendo lo que ya salió en los paquetes fijos,
-            // los tokens, los líderes y las formas mega/volteadas.
-            function cartaYaEnPacks(id, packs) {
-                return packs.some(p => p[0] === id || p[1] === id);
-            }
-            function paqueteFlexible(lideres, packs) {
-                if (lideres.includes('black_lider_01')) return ['iniciador_unidad', 'quiz'];
-                try {
-                    const candidatos = (typeof datosCartas !== 'undefined' ? datosCartas : []).filter(c => {
-                        if (!c || esToken(c) || esFormaEspecial(c)) return false;
-                        // Las promos (España y las 8 de NF) SÍ pueden salir en el draft,
-                        // como pide el .txt: "cartas de TODAS las expansiones, incluidas promos".
-                        if (c.clase === 'Líder' || c.clase === 'Campo') return false;
-                        if (cartaYaEnPacks(getCardId(c), packs)) return false;
-                        return true;
-                    });
-                    if (candidatos.length >= 2) {
-                        // Balance: primera carta aleatoria; segunda de un color distinto
-                        // (o cualquiera si no hay) para que no salgan parejas monocolor.
-                        const a = candidatos[Math.floor(Math.random() * candidatos.length)];
-                        const resto = candidatos.filter(c => getCardId(c) !== getCardId(a));
-                        const distintoColor = resto.filter(c => c.color !== a.color);
-                        const poolB = distintoColor.length ? distintoColor : resto;
-                        const b = poolB[Math.floor(Math.random() * poolB.length)];
-                        return [getCardId(a), getCardId(b)];
-                    }
-                } catch (e) { console.error('[Mega] paqueteFlexible:', e); }
-                return ['campo_campeones', 'lamine_yamal'];
-            }
+            // ====================================================================
+            // NUEVA GENERACIÓN DE PAQUETES (todas las cartas, misma probabilidad)
+            // ====================================================================
+            // Sets compensados del .txt: si un pack del set sale, salen TODOS los
+            // packs del set (100%), para que las cartas funcionen juntas.
+            const SETS_COMPENSADOS = [
+                { packs: [['dymytry', 'juan'], ['juan2', 'patroclo']] },   // Dymytry/Juan/Patroclo
+                { packs: [['omori', 'kel'], ['aubrey', 'hero'], ['release', 'gang']] } // Omori's gang completo
+            ];
+            // Pares monocolor con condición de color del .txt: solo salen los 2 cuyos
+            // colores coinciden con los de los 2 líderes elegidos.
+            const PARES_COLOR = [
+                ['lumi', 'fideos'], ['shadow', 'golden'], ['juanfalso', 'creeper'], ['layton', 'basil']
+            ];
+            // Dependencias adicionales del .txt: si sale el pack "si", debe salir
+            // uno de los packs "entonces" (100%).
+            const DEPENDENCIAS_PACK = [
+                { si: ['megapiedra', 'happiest_day'], entonces: [['mawile', 'zubat'], ['garchomp', 'baya_zidra'], ['gardevoir', 'pokeball'], ['scizor', 'liga_pokemon']] },
+                { si: ['gato', 'mewo'], entonces: [['agus', 'lucas']] }
+            ];
+            // Dependencia de carta aleatoria: si ¡CAMPEONES! sale en un paquete
+            // aleatorio, el pack Rodri + Unai Simón debe salir (100%).
+            const DEPENDENCIA_CARTA = { carta: 'campo_campeones', pack: ['rodri', 'unai_simon'] };
 
-            // 30 paquetes: 29 fijos + 1 flexible (Iniciador+Quiz si Iniciador es
-            // opción de líder; si no, pareja aleatoria del pool completo de cartas)
-            function construirPaquetes(lideres) {
-                const packs = PAQUETES_BASE.map(p => p.slice());
-                packs.push(paqueteFlexible(lideres, packs));
-                // Barajar
+            function esPackSet(pack) { return SETS_COMPENSADOS.some(s => s.packs.some(q => q[0] === pack[0] && q[1] === pack[1])); }
+            function esPackColor(pack) { return PARES_COLOR.some(q => q[0] === pack[0] && q[1] === pack[1]); }
+
+            // Construye los 30 paquetes del draft. Se llama DESPUÉS de elegir los
+            // 2 líderes (necesita sus colores para los pares de color).
+            // lideresElegidos = [liderJugador, liderRival]
+            function construirPaquetes(lideresElegidos) {
+                const getCarta = (id) => (typeof getCardById === 'function' ? getCardById(id) : null);
+                // 1. Colores en juego (los de los 2 líderes elegidos)
+                const coloresEnJuego = (lideresElegidos || []).map(id => String(getCarta(id)?.color || ''));
+                // 2. Pares de color: SOLO los que coinciden con los colores elegidos
+                const paresColorFijos = PARES_COLOR
+                    .filter(p => p.every(id => coloresEnJuego.includes(String(getCarta(id)?.color || ''))))
+                    .map(p => p.slice());
+                // 3. Pool de cartas NO fijas (todas pueden salir como paquete aleatorio):
+                //    sin tokens (por id y por color Token), sin megas/Morpeko volteada,
+                //    sin líderes y sin ninguna carta de los pares fijos.
+                const idsParesFijos = new Set();
+                PAQUETES_BASE.forEach(p => p.forEach(id => idsParesFijos.add(id)));
+                const pool = (typeof datosCartas !== 'undefined' ? datosCartas : []).filter(c => {
+                    if (!c) return false;
+                    if (esToken(c)) return false;
+                    if (String(c.color || '').toLowerCase() === 'token') return false;
+                    if (esFormaEspecial(c)) return false; // megas + Morpeko volteada
+                    if (c.clase === 'Líder') return false;
+                    if (idsParesFijos.has(getCardId(c))) return false;
+                    return true; // unidades, extras, promos, campos… TODAS
+                });
+                // 4. Presupuesto de pares fijos a muestrear: iguala la probabilidad de
+                //    las cartas fijas (x/25) con la de las aleatorias (2·(28-x)/R).
+                //    x/25 = 2·(28-x)/R  →  x = 1400/(R+50)
+                //    (los 2 pares de color van SIEMPRE aparte, no cuentan en x)
+                const R = pool.length;
+                const presupuestoUnidades = Math.max(0, Math.min(25, Math.round(1400 / (R + 50))));
+                // 5. Muestrear unidades (sets completos + pares sueltos). TODAS las
+                //    unidades (set o simple) se muestrean con la MISMA probabilidad q
+                //    = presupuesto/nº_total_de_packs_muestreables → todas las CARTAS
+                //    fijas tienen exactamente la misma probabilidad de aparecer.
+                const unidades = SETS_COMPENSADOS.map(s => ({ packs: s.packs.map(p => p.slice()) }));
+                PAQUETES_BASE.forEach(p => { if (!esPackSet(p) && !esPackColor(p)) unidades.push({ packs: [p.slice()] }); });
+                const totalPacksUnidades = unidades.reduce((a, u) => a + u.packs.length, 0); // 25
+                const qUnidad = totalPacksUnidades > 0 ? presupuestoUnidades / totalPacksUnidades : 0;
+                const elegidos = [];
+                const yaElegido = (pack) => elegidos.some(q2 => q2[0] === pack[0] && q2[1] === pack[1]);
+                const addPack = (pack) => { if (!yaElegido(pack)) elegidos.push(pack.slice()); };
+                // REGLA INICIADOR (.txt, corregida): si el líder negro Iniciador es uno
+                // de los líderes elegidos, sale un paquete con la unidad Iniciador +
+                // CUALQUIER otra carta de Desafío disponible (da igual cuál: Reto de
+                // Layton, Libro del Crafteo o Quiz del Club). Layton puede estar
+                // reservado por el par de color Reto de Layton + Basil, así que se
+                // elige al azar entre los Desafíos libres; el resto va al pool aleatorio.
+                {
+                    const esIniciador = (lideresElegidos || []).some(id => {
+                        const c = getCarta(id);
+                        return c && String(c.nombre || '').toLowerCase().includes('iniciador');
+                    });
+                    if (esIniciador && getCarta('iniciador_unidad')) {
+                        const reservados = new Set();
+                        paresColorFijos.forEach(p => p.forEach(id => reservados.add(id)));
+                        const desafios = ['layton', 'desafio', 'quiz'].filter(id => {
+                            const c = getCarta(id);
+                            return c && !reservados.has(id);
+                        });
+                        if (desafios.length) {
+                            const d = desafios[Math.floor(Math.random() * desafios.length)];
+                            addPack(['iniciador_unidad', d]);
+                        }
+                    }
+                }
+                const pendientesDep = [];
+                unidades.forEach(u => {
+                    if (Math.random() < qUnidad) {
+                        u.packs.forEach(addPack);
+                        // Dependencias del .txt: si el pack salió, su pack asociado sale 100%
+                        u.packs.forEach(p => {
+                            const dep = DEPENDENCIAS_PACK.find(d => d.si[0] === p[0] && d.si[1] === p[1]);
+                            if (dep) pendientesDep.push(dep);
+                        });
+                    }
+                });
+                // Resolver dependencias pendientes (una sola vez cada una)
+                pendientesDep.forEach(dep => {
+                    if (dep.entonces.some(yaElegido)) return;
+                    const opciones = dep.entonces.filter(p => !elegidos.some(q => q[0] === p[0] && q[1] === p[1]));
+                    if (opciones.length) addPack(opciones[Math.floor(Math.random() * opciones.length)]);
+                });
+                // 6. Paquetes aleatorios con rampa de coste hasta llegar a 30:
+                //    1º) muestreo UNIFORME de 2·nRandom cartas del pool barajado (todas
+                //    las cartas libres, misma probabilidad);
+                //    2º) se ordena SOLO la selección por coste (rampa) y se empareja
+                //    vecino con vecino (barato con barato, caro con caro).
+                const usadasSet = new Set();
+                elegidos.forEach(p => p.forEach(id => usadasSet.add(id)));
+                paresColorFijos.forEach(p => p.forEach(id => usadasSet.add(id)));
+                const libres = pool.filter(c => !usadasSet.has(getCardId(c)));
+                for (let i = libres.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const t = libres[i]; libres[i] = libres[j]; libres[j] = t;
+                }
+                const nAleatorios = Math.max(0, 30 - paresColorFijos.length - elegidos.length);
+                const packs = [];
+                paresColorFijos.forEach(p => packs.push(p.slice()));
+                elegidos.forEach(p => packs.push(p.slice()));
+                // Seleccionar 2·nAleatorios cartas (muestreo uniforme ya barajado)
+                const nCartas = Math.min(2 * nAleatorios, libres.length - (libres.length % 2));
+                const seleccion = libres.slice(0, nCartas);
+                // Rampa de coste: sort estable sobre el orden barajado y parejas vecinas
+                seleccion.sort((a, b) => Number(a.costeTotal || 0) - Number(b.costeTotal || 0));
+                for (let i = 0; i + 1 < seleccion.length; i += 2) {
+                    packs.push([getCardId(seleccion[i]), getCardId(seleccion[i + 1])]);
+                }
+                // 7. Dependencia de carta aleatoria: ¡CAMPEONES! → Rodri + Unai Simón
+                if (packs.some(p => p.includes(DEPENDENCIA_CARTA.carta)) && !packs.some(p => p[0] === DEPENDENCIA_CARTA.pack[0] && p[1] === DEPENDENCIA_CARTA.pack[1])) {
+                    // Quitar un paquete aleatorio (con margen > índice de fijos) y meter el pack dependiente
+                    for (let i = packs.length - 1; i >= 0; i--) {
+                        const p = packs[i];
+                        if (!paresColorFijos.some(q => q[0] === p[0] && q[1] === p[1]) && !elegidos.some(q => q[0] === p[0] && q[1] === p[1]) && !p.includes(DEPENDENCIA_CARTA.carta)) {
+                            packs.splice(i, 1);
+                            break;
+                        }
+                    }
+                    packs.push(DEPENDENCIA_CARTA.pack.slice());
+                }
+                // 8. Barajar el orden de los 30 paquetes
                 for (let i = packs.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     const tmp = packs[i]; packs[i] = packs[j]; packs[j] = tmp;
@@ -26601,24 +27086,23 @@
                 $id('mega-estado').textContent = '';
                 cargarCartas().then(() => {
                     if (st.online) {
-                        // ONLINE: el host genera la configuración y se la manda al rival
+                        // ONLINE: el host genera los LÍDERES y la moneda. Los paquetes se
+                        // generan DESPUÉS de elegir los 2 líderes (dependen de sus colores).
                         if (st.soyHost) {
                             const lideres = elegirLideres();
-                            const packs = construirPaquetes(lideres);
                             const monedaEmpiezaJugador1 = Math.random() < 0.5;
                             st.lideres = lideres;
-                            st.packs = packs.map(p => ({ a: p[0], b: p[1], tomado: null }));
                             st.monedaEmpiezaJugador1 = monedaEmpiezaJugador1;
-                            enviarRival({ tipo: 'mega-config', lideres: lideres, packs: packs, monedaEmpiezaJugador1: monedaEmpiezaJugador1 });
+                            enviarRival({ tipo: 'mega-config', lideres: lideres, monedaEmpiezaJugador1: monedaEmpiezaJugador1 });
                             window._megaMonedaPendienteMega = monedaEmpiezaJugador1;
                             arrancarFaseMoneda();
                         } else {
                             $id('mega-estado').textContent = 'Esperando la configuración del host...';
                         }
                     } else {
-                        // VS IA: todo local
+                        // VS IA: todo local. Los paquetes se generan al terminar la fase
+                        // de líderes (comprobarFinLideres), cuando se conocen sus colores.
                         st.lideres = elegirLideres();
-                        st.packs = construirPaquetes(st.lideres).map(p => ({ a: p[0], b: p[1], tomado: null }));
                         st.monedaEmpiezaJugador1 = true;
                         arrancarFaseMoneda();
                     }
@@ -26743,14 +27227,35 @@
             function comprobarFinLideres() {
                 if (!st) return;
                 if (st.misLider && st.liderRival) {
-                    st.fase = 'packs';
-                    // El primer pick de paquetes es del que ganó la moneda
-                    const empiezoYo = st.online ? (st.monedaEmpiezaJugador1 === (st.jugadorNum === 1)) : st.monedaEmpiezaJugador1;
-                    st.turno = empiezoYo ? 'yo' : 'rival';
-                    mostrarFasePacks();
+                    // Generar los paquetes AHORA (dependen de los colores de los 2 líderes elegidos)
+                    if (st.online) {
+                        if (st.soyHost) {
+                            const packs = construirPaquetes([st.misLider, st.liderRival]);
+                            st.packs = packs.map(p => ({ a: p[0], b: p[1], tomado: null }));
+                            enviarRival({ tipo: 'mega-packs', packs: packs });
+                            entrarFasePacks();
+                        } else {
+                            // El invitado espera a que el host genere y envíe los paquetes
+                            st.fase = 'esperaPacks';
+                            renderTodo();
+                        }
+                    } else {
+                        const packs = construirPaquetes([st.misLider, st.liderRival]);
+                        st.packs = packs.map(p => ({ a: p[0], b: p[1], tomado: null }));
+                        entrarFasePacks();
+                    }
                 } else {
                     mostrarFaseLideres();
                 }
+            }
+
+            function entrarFasePacks() {
+                if (!st) return;
+                st.fase = 'packs';
+                // El primer pick de paquetes es del que ganó la moneda
+                const empiezoYo = st.online ? (st.monedaEmpiezaJugador1 === (st.jugadorNum === 1)) : st.monedaEmpiezaJugador1;
+                st.turno = empiezoYo ? 'yo' : 'rival';
+                mostrarFasePacks();
             }
 
             function mostrarFasePacks() {
@@ -26810,10 +27315,23 @@
             function iaElegirPack() {
                 const libres = st.packs.map((p, i) => ({ p, i })).filter(x => !x.p.tomado);
                 if (!libres.length) return;
-                libres.sort((x, y) => valorPack(y.p) - valorPack(x.p));
-                // 70% el mejor, 30% de los 3 mejores al azar
-                let elegido = libres[0];
-                if (Math.random() < 0.3) elegido = libres[Math.floor(Math.random() * Math.min(3, libres.length))];
+                // D3 FIX: elección aleatoria PONDERADA (con rampa). Antes ordenaba por
+                // valor y cogía casi siempre el mismo (release+gang). Ahora los mejores
+                // pesan más pero la IA varía: 1º→6, 2º→4, 3º→3, resto→2.
+                const valorados = libres.map(x => ({ p: x.p, i: x.i, v: Math.max(1, valorPack(x.p)) }));
+                valorados.sort((x, y) => y.v - x.v);
+                let total = 0;
+                const pesos = valorados.map((x, rank) => {
+                    const w = rank === 0 ? 6 : (rank === 1 ? 4 : (rank === 2 ? 3 : 2));
+                    total += w;
+                    return w;
+                });
+                let r = Math.random() * total;
+                let elegido = valorados[0];
+                for (let k = 0; k < valorados.length; k++) {
+                    r -= pesos[k];
+                    if (r <= 0) { elegido = valorados[k]; break; }
+                }
                 elegido.p.tomado = 'rival';
                 st.packsRival++;
             }
@@ -26908,6 +27426,8 @@
                     $id('mega-estado').textContent = puedoElegir
                         ? `TU TURNO: elige un paquete (${st.misPacks.length}/10)`
                         : (st.misPacks.length >= 10 ? 'Draft completado. Esperando al rival...' : 'El rival está eligiendo paquete...');
+                } else if (st.fase === 'esperaPacks') {
+                    $id('mega-estado').textContent = 'Generando los paquetes...';
                 } else if (st.fase === 'lideres') {
                     mostrarFaseLideres();
                 }
@@ -26934,10 +27454,17 @@
                     case 'mega-config': {
                         if (!st.soyHost && st.fase === 'espera') {
                             st.lideres = data.lideres;
-                            st.packs = data.packs.map(p => ({ a: p[0], b: p[1], tomado: null }));
                             st.monedaEmpiezaJugador1 = data.monedaEmpiezaJugador1;
                             st.jugadorNum = 2;
                             arrancarFaseMoneda();
+                        }
+                        break;
+                    }
+                    case 'mega-packs': {
+                        // El host generó los paquetes tras elegir los 2 líderes
+                        if (!st.soyHost && !st.packs) {
+                            st.packs = data.packs.map(p => ({ a: p[0], b: p[1], tomado: null }));
+                            entrarFasePacks();
                         }
                         break;
                     }
@@ -26978,7 +27505,10 @@
                 elegirLider: elegirLider,
                 elegirPack: elegirPack,
                 recibirAccionRival: recibirAccionRival,
-                cancelar: cancelar
+                cancelar: cancelar,
+                // Hooks de depuración/testing (no afectan al juego)
+                debugConstruirPaquetes: function (lideresElegidos) { return construirPaquetes(lideresElegidos).map(p => p.slice()); },
+                debugEstado: function () { return st ? { fase: st.fase, misLider: st.misLider, liderRival: st.liderRival, packs: st.packs ? st.packs.length : 0, misPacks: st.misPacks.length, packsRival: st.packsRival } : null; }
             };
         })();
 
