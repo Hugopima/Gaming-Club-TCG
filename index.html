@@ -15408,7 +15408,15 @@
             if (ev) { try { ev.stopPropagation(); } catch (e) {} }
             if (!_inventario?.cartaFavorita) return;
             _inventario.cartaFavoritaVolteada = !_inventario.cartaFavoritaVolteada;
-            guardarInventario();
+            // FIX persistencia del giro: antes solo se guardaba en localStorage y el
+            // merge de Supabase (aplicarInventarioDeSupabase) reconstruía _inventario
+            // SIN este campo, así que al refrescar/salir se perdía. Ahora se ESPEJA
+            // dentro de perfil (viaja a Supabase en la columna JSONB perfil sin tocar
+            // server.js ni el schema) y se guarda INMEDIATAMENTE (sin debounce de 2s,
+            // por si el jugador cierra el juego justo después de girar).
+            if (!_inventario.perfil) _inventario.perfil = { bio: '' };
+            _inventario.perfil.cartaFavoritaVolteada = _inventario.cartaFavoritaVolteada;
+            guardarInventarioInmediato();
             renderizarPerfilPropio();
         }
         window.girarCartaFavorita = girarCartaFavorita;
@@ -15874,7 +15882,23 @@
                 if (p.cartaFavorita) {
                     const c = getCardById(p.cartaFavorita);
                     if (c) {
-                        favEl.innerHTML = `<img src="${c.img || ''}" alt="${escapeHtml(c.nombre || '')}" onerror="this.style.display='none'">`;
+                        // NUEVO: mostrar la carta volteada si el amigo la tiene girada.
+                        // El estado viaja en su perfil (cartaFavoritaVolteada). Si el
+                        // servidor aún no lo devuelve, se muestra el frente (fallback).
+                        const flipIdAmigo = (window.MotorEfectos && MotorEfectos.NF_FLIP_MAP) ? MotorEfectos.NF_FLIP_MAP[p.cartaFavorita] : null;
+                        const volteadaAmigo = Boolean(p.cartaFavoritaVolteada);
+                        let imgSrcAmigo = c.img || '';
+                        let altAmigo = c.nombre || '';
+                        if (volteadaAmigo) {
+                            if (flipIdAmigo) {
+                                const cf = getCardById(flipIdAmigo);
+                                if (cf) { imgSrcAmigo = cf.img || imgSrcAmigo; altAmigo = cf.nombre || altAmigo; }
+                            } else if (c.imgEvo) {
+                                imgSrcAmigo = c.imgEvo;
+                                altAmigo = c.nombreEvo || altAmigo;
+                            }
+                        }
+                        favEl.innerHTML = `<img src="${imgSrcAmigo}" alt="${escapeHtml(altAmigo)}" onerror="this.style.display='none'">`;
                     } else {
                         favEl.innerHTML = '<div class="profile-fav-card-empty">Sin carta favorita</div>';
                     }
@@ -16123,12 +16147,17 @@
                 coinsFinales = coinsSupa;
                 energyFinales = energySupa;
             }
+            // FIX persistencia del giro de la carta favorita: restaurar el estado
+            // volteada al reconstruir _inventario. Se toma del perfil de Supabase
+            // (donde se espeja al girar) con el valor local como fallback.
+            const favVolteadaRestaurada = Boolean(inv.perfil?.cartaFavoritaVolteada) || Boolean(_inventario?.cartaFavoritaVolteada) || false;
             _inventario = {
                 coins: coinsFinales,
                 energy: energyFinales,
                 cartas: cartasFusionadas,
                 amigos: amigosFusionados,
                 cartaFavorita: inv.cartaFavorita || _inventario?.cartaFavorita || null,
+                cartaFavoritaVolteada: favVolteadaRestaurada,
                 tituloActivo: inv.tituloActivo || _inventario?.tituloActivo || null,
                 perfil: inv.perfil || _inventario?.perfil || { bio: '' },
                 // Bug fix: persistir maestrías y títulos desbloqueados (fusionados)
@@ -16248,7 +16277,7 @@
             // evita tráfico innecesario a Supabase en la sincronización periódica.
             const snap = (o) => JSON.stringify({
                 c: o.coins, e: o.energy, k: o.cartas, a: o.amigos,
-                f: o.cartaFavorita, t: o.tituloActivo, m: o.maestrias, td: o.titulosDesbloqueados
+                f: o.cartaFavorita, vf: o.cartaFavoritaVolteada, t: o.tituloActivo, m: o.maestrias, td: o.titulosDesbloqueados
             });
             const sinCambios = opciones.compararCon !== undefined && opciones.compararCon === snap(_inventario);
             if (!sinCambios) {
@@ -18060,6 +18089,7 @@
                     if (_inventario.energy == null) _inventario.energy = 0;
                     if (!_inventario.amigos) _inventario.amigos = [];
                     if (_inventario.cartaFavorita === undefined) _inventario.cartaFavorita = null;
+                    if (_inventario.cartaFavoritaVolteada === undefined) _inventario.cartaFavoritaVolteada = false;
                     if (_inventario.tituloActivo === undefined) _inventario.tituloActivo = null;
                     if (!_inventario.perfil) _inventario.perfil = { bio: '' };
                     // BUG FIX: limpiar títulos eliminados ("Coleccionista" y "Gran Coleccionista")
@@ -18213,7 +18243,7 @@
                 // aplicarInventarioDeSupabase no re-guardará (compararCon).
                 const compararCon = JSON.stringify({
                     c: _inventario.coins, e: _inventario.energy, k: _inventario.cartas, a: _inventario.amigos,
-                    f: _inventario.cartaFavorita, t: _inventario.tituloActivo,
+                    f: _inventario.cartaFavorita, vf: _inventario.cartaFavoritaVolteada, t: _inventario.tituloActivo,
                     m: _inventario.maestrias, td: _inventario.titulosDesbloqueados
                 });
                 aplicarInventarioDeSupabase(data.inventario, { compararCon: compararCon });
@@ -25951,7 +25981,12 @@
                 const id = getCardId(c);
                 if (_inventario) {
                     _inventario.cartaFavorita = id;
-                    guardarInventario();
+                    // Nueva carta favorita: el giro vuelve al frente por defecto.
+                    // Se espeja en perfil para que el reset también viaje a Supabase.
+                    _inventario.cartaFavoritaVolteada = false;
+                    if (!_inventario.perfil) _inventario.perfil = { bio: '' };
+                    _inventario.perfil.cartaFavoritaVolteada = false;
+                    guardarInventarioInmediato();
                 }
                 // Quitar aviso
                 document.getElementById('fav-card-aviso')?.remove();
