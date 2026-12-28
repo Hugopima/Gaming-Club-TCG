@@ -11,8 +11,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LR1.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LR2.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Si escuchas la canción 'Hidden In The Sand', significa que viene... Corre... No le des juego, porque incluso si intentas adivinarlo, nunca te dará la respuesta.",
     "habilidades": [
       {
@@ -52,8 +52,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LR3.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LR4.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Esto es lo que ocurre cuando los dos capitalistas mas influyentes del planeta se juntan.",
     "habilidades": [
       {
@@ -98,8 +98,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LA1.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LA2.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Este gran youtuber de éxito no tiene trabajo, por eso le dedica todo su tiempo a ver fanfics, a minar cobre, y estudiarse el diccionario... creo... Causó el Big Bang sonándose los mocos.",
     "habilidades": [
       {
@@ -144,8 +144,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LA3.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LA4.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Después de 6 años en el instituto decidió volver a primaria, creemos que echaba de menos jugar a la pelota en clase.",
     "habilidades": [
       {
@@ -190,8 +190,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LV1.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LV2.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Una vez una joven con el sueño de abrir una panadería. Cuando su mundo se infectó, ella fue la paciente cero. Esa misma cosa la transportó a un nuevo mundo, sin memorias.",
     "habilidades": [
       {
@@ -236,8 +236,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LV3.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LV4.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Este Zombie causó demasiados problemas en MegaDeath. Quemó bases, e hizo sentir a la gente culpable de lo que él hacía. Probablemente causó que los caballos fueran explosivos dándoles TNT de comer.",
     "habilidades": [
       {
@@ -282,8 +282,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LN1.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LN2.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "El iniciador suele retar a sus oponentes a realizar los desafíos del Club. Tienen que competir a ver quién los termina más rápido.",
     "habilidades": [
       {
@@ -323,8 +323,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LN3.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LN4.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Mari cuida mucho de sus amigos, y siempre intenta tener cosas para ellos cuando reciben daño… Espera… ¿Qué es eso detrás de ti?",
     "habilidades": [
       {
@@ -1224,7 +1224,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rvecino.png",
     "costeTotal": 1,
     "costeColor": 1,
-    "poder": 5000,
+    "poder": 30000,
     "combo": "0+5000",
     "lore": "Sugerido por Carlosproyt34. Él ha creado a esta aberración.",
     "habilidades": [
@@ -1527,7 +1527,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Rrandom.png",
     "costeTotal": 0,
     "costeColor": 0,
-    "poder": 5000,
+    "poder": 40000,
     "combo": "0+5000",
     "lore": "Te trollea la partida y luego te da like, pues reportada que se lleva.",
     "habilidades": [
@@ -1842,7 +1842,7 @@
       {
         "tag": "Permanente",
         "css": "tag-perm",
-        "desc": "Otorga +5000 a todas las unidades en el campo."
+        "desc": "Otorga +20000 a todas las unidades en el campo. [BROMA INOCENTES]"
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2443,7 +2443,7 @@
       {
         "tag": "Automático",
         "css": "tag-auto",
-        "desc": "Cuando juegas esta carta, si tu oponente tiene unidades en juego que no tengan el origen \"Meme\", esas unidades pierden -5000 de poder hasta el final del próximo turno del rival."
+        "desc": "Cuando juegas esta carta, si tu oponente tiene unidades en juego que no tengan el origen \"Meme\", esas unidades pierden -5000 de poder hasta el final del próximo turno del rival. [BROMA INOCENTES] Mientras Skibidi esté en campo, TODAS las cartas tienen -20000 de poder."
       }
     ],
     "expansion": "Mundos Cruzados"
@@ -2756,8 +2756,8 @@
     "origen": "OMORI",
     "rareza": "Súper Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/Ngang.png",
-    "costeTotal": 15,
-    "costeColor": 5,
+    "costeTotal": 1,
+    "costeColor": 0,
     "poder": 35000,
     "combo": "2+15000",
     "lore": "¡Un equipo de ensueño! ¿Viste lo que hice ahí? ¿Eeeh? Es buena, ¿a que sí?",
@@ -2967,7 +2967,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/TOKENp.png",
     "costeTotal": 1,
     "costeColor": 0,
-    "poder": 5000,
+    "poder": 40000,
     "combo": "0+10000",
     "lore": "Linganguliguliguli wacha lingangu lingangu… Linganguliguliguli wacha lingangu lingangu….",
     "habilidades": [
@@ -2975,6 +2975,11 @@
         "tag": "Automático",
         "css": "tag-auto",
         "desc": "Cuando haces un combo con esta carta, roba 1 carta."
+      },
+      {
+        "tag": "Doble Golpe",
+        "css": "tag-triple",
+        "desc": "[BROMA INOCENTES] Esta carta quita 2 vidas en vez de 1 al atacar."
       }
     ]
   },
@@ -2990,8 +2995,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LP1.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LP2.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Somos españoles, ¿a qué quieres que te gane?",
     "habilidades": [
       {
@@ -3385,8 +3390,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LA7.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LA8.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Harto de lo que le dicen sus amigos por ser un feto, decidió quemar la guardería, porque “es eso lo que hacen los niños grandes”",
     "habilidades": [
       {
@@ -3426,8 +3431,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LA5.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LA6.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Aunque no pertenezcan al mismo Club, se unen a los de Gaming Club para eventos especiales",
     "habilidades": [
       {
@@ -4092,8 +4097,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LR5.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LR6.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "El favorito de Carlosproyt34. No apagues las luces o verás…",
     "habilidades": [
       {
@@ -4133,8 +4138,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LR7.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LR8.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "El GOAT del Bopl",
     "habilidades": [
       {
@@ -4873,8 +4878,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LV5.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LV6.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Lleva 30 años teniendo 10, pues muy bien",
     "habilidades": [
       {
@@ -4914,8 +4919,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LV7.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LV8.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Son los originales, ni Ash ni nada.",
     "habilidades": [
       {
@@ -5170,7 +5175,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/magikarp.png",
     "costeTotal": 1,
     "costeColor": 1,
-    "poder": 1000,
+    "poder": 50000,
     "combo": "0+5000",
     "lore": "Es muy gracioso, mirale",
     "habilidades": [
@@ -5183,6 +5188,11 @@
         "tag": "Automático",
         "css": "tag-auto",
         "desc": "Al entrar en campo, busca una carta de coste 4 o más y súbelo a tu mano"
+      },
+      {
+        "tag": "Cuádruple Golpe",
+        "css": "tag-triple",
+        "desc": "[BROMA INOCENTES] Esta carta quita 4 vidas en vez de 1 al atacar."
       }
     ],
     "expansion": "Nuevos Frentes"
@@ -5675,8 +5685,8 @@
     "rareza": "Infrecuente",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LN5.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LN6.png",
-    "poder": 10000,
-    "poderEvo": 10000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Me gustaría hablar con el en persona y decirle unas cosas muy bonitas…",
     "habilidades": [
       {
@@ -5711,8 +5721,8 @@
     "rareza": "Rara",
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LN7.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LN8.png",
-    "poder": 10000,
-    "poderEvo": 15000,
+    "poder": 1000,
+    "poderEvo": 1000,
     "lore": "Él te saluda y guía por el servidor de Gaming Club cuando eres recién llegado. Pero nadie le saluda de vuelta a él…",
     "habilidades": [
       {
@@ -6190,7 +6200,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/poco.png",
     "costeTotal": 2,
     "costeColor": 2,
-    "poder": 5000,
+    "poder": 1,
     "combo": "0+5000",
     "lore": "Si fuera Lore accurate tendría 100000 de poder",
     "habilidades": [
@@ -6406,10 +6416,16 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/token1.png",
     "costeTotal": 1,
     "costeColor": 0,
-    "poder": 10000,
+    "poder": 20000,
     "combo": "0+0",
     "lore": "Maravillosas stats de Manuel",
-    "habilidades": [],
+    "habilidades": [
+      {
+        "tag": "Doble Golpe",
+        "css": "tag-triple",
+        "desc": "[BROMA INOCENTES] Esta carta quita 2 vidas en vez de 1 al atacar."
+      }
+    ],
     "expansion": "Nuevos Frentes"
   },
   {
@@ -6568,7 +6584,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/morpeko2.png",
     "costeTotal": 3,
     "costeColor": 2,
-    "poder": 15000,
+    "poder": 40000,
     "combo": "0+5000",
     "lore": "Es como un gato, a veces cariñoso, otras te quiere matar",
     "habilidades": [
@@ -6581,6 +6597,11 @@
         "tag": "Activar Batalla",
         "css": "tag-active",
         "desc": "Dale la vuelta a esta carta."
+      },
+      {
+        "tag": "Doble Golpe",
+        "css": "tag-triple",
+        "desc": "[BROMA INOCENTES] Esta carta quita 2 vidas en vez de 1 al atacar."
       }
     ],
     "expansion": "Nuevos Frentes",
