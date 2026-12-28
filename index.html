@@ -1462,6 +1462,7 @@
         /* Posiciones a lo largo del lado derecho (de arriba a abajo) */
         .badge-x2 { top: 4px; }
         .badge-x3 { top: 4px; background: #6c2880; }
+        .badge-x4 { top: 4px; background: #7a1fa2; } /* [BROMA INOCENTES] cuádruple golpe */
         .badge-skull { top: 26px; background: #2c2c2c; }
         .badge-shield { top: 48px; background: #1c5d99; }
         .badge-knife { top: 70px; background: #b8860b; }
@@ -1876,15 +1877,38 @@
             .info-box { padding: 10px; }
             .info-value { font-size: 14px; }
 
-            /* Deck builder */
+            /* Deck builder — FIX (petición usuario): en móvil la cabecera del editor
+               (nombre, líder 60/60, banquillo, guardar, volver) se apilaba en vertical
+               y cubría media pantalla sin poder quitarla. Ahora es UNA fila compacta
+               (40px) siempre arriba, dejando la pantalla libre para scrollear. */
+            .deck-header {
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 4px !important;
+                padding: 4px 8px !important;
+                min-height: 40px !important;
+                height: auto !important;
+                background: linear-gradient(180deg, #140b26, #0d0820) !important;
+                border-bottom: 1.5px solid rgba(255,215,0,.35) !important;
+            }
+            .deck-header-right, .deck-header-left {
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                gap: 4px !important;
+                justify-content: center !important;
+            }
+            #deck-name { min-width: 70px !important; max-width: 130px !important; width: auto !important; padding: 3px 8px !important; font-size: 11px !important; }
+            .deck-status { padding: 2px 6px !important; font-size: 9px !important; letter-spacing: .5px !important; white-space: nowrap !important; }
+            .deck-header .plate-btn { min-width: auto !important; padding: 3px 8px !important; font-size: 10px !important; border-radius: 6px !important; }
+            .deck-header .plate-btn span { font-size: 10px !important; }
             .deck-top-zone { grid-template-columns: 1fr; gap: 16px; }
             .leader-slot { min-height: 160px; padding: 10px; }
             .deck-card-img { height: 160px; }
             .deck-card { min-height: 180px; }
             .deck-library-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
-            .deck-header { flex-direction: column; align-items: stretch; gap: 8px; }
-            #deck-name { min-width: unset; max-width: unset; width: 100%; }
-            .deck-header-right, .deck-header-left { justify-content: center; }
 
             /* Game setup */
             .assigned-deck-card { grid-template-columns: 80px 1fr; gap: 14px; padding: 16px; }
@@ -2795,7 +2819,9 @@
             border-radius: 50%; width: 36px; height: 36px;
             color: white; font-size: 20px; font-weight: 900; cursor: pointer;
             box-shadow: 0 3px 8px rgba(0,0,0,0.4);
-            transition: all .15s;
+            /* FIX (petición usuario): sin transition — el hover responde AL INSTANTE
+               (antes el .15s daba la sensación de que "tardaba en darse cuenta"). */
+            transition: none;
         }
         .profile-close:hover { background: rgba(255,0,0,.45); transform: scale(1.1); }
         .profile-title {
@@ -2827,6 +2853,53 @@
             color: var(--gold-light); font-size: 11px; font-weight: 900;
             text-transform: uppercase; letter-spacing: 2px;
             text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+        /* NUEVO: botón para dar la vuelta a la carta favorita (líder/mega/morpeko) */
+        .fav-flip-btn {
+            position: absolute; bottom: 8px; right: 8px; z-index: 5;
+            width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(10,6,24,.85); border: 2px solid var(--gold);
+            font-size: 15px; cursor: pointer; line-height: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,.6);
+            transition: transform .15s;
+        }
+        .fav-flip-btn:hover { transform: scale(1.15) rotate(30deg); }
+
+        /* ============================================================
+           RENDIMIENTO MÓVIL (petición usuario): los menús (amigos, perfil,
+           logros, créditos…) se abren lento y el scroll va a saltos por las
+           transiciones + sombras grandes de cada tarjeta. En pantallas
+           pequeñas: sin transiciones decorativas, sombras ligeras y
+           content-visibility para las listas largas de logros.
+           ============================================================ */
+        @media (max-width: 768px) {
+            .profile-modal, .achievements-modal, .friends-modal, .credits-modal,
+            .mastery-modal {
+                box-shadow: 0 0 16px rgba(255,215,0,.25) !important;
+            }
+            .profile-stat, .ach-item, .ach-cat-chip, .friends-list > *,
+            .friend-row, .mini-btn, .plate-btn {
+                transition: none !important;
+                box-shadow: 0 1px 0 rgba(0,0,0,.35) !important;
+            }
+            .profile-stat:hover, .ach-item:hover, .ach-cat-chip:hover,
+            .friend-row:hover, .mini-btn:hover {
+                transform: none !important;
+                box-shadow: 0 1px 0 rgba(0,0,0,.35) !important;
+            }
+            .profile-overlay, .achievements-overlay, .friends-overlay,
+            .credits-overlay, .mastery-overlay, .tutorial-select-overlay {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            /* Las tarjetas de logros son una lista larga: pintado diferido */
+            .ach-item {
+                content-visibility: auto;
+                contain-intrinsic-size: auto 96px;
+            }
+            /* El fav-card del perfil: sin hover que repinte al tocar */
+            .profile-fav-card:hover { transform: none !important; }
+            .game-card-mini { transition: none !important; }
         }
         .profile-right { flex: 1; min-width: 280px; }
         .profile-name {
@@ -4819,6 +4892,7 @@
                         <option value="doble ataque">Doble Ataque</option>
                         <option value="doble golpe">Doble Golpe</option>
                         <option value="triple golpe">Triple Golpe</option>
+                        <option value="cuadruple golpe">Cuadruple Golpe</option> <!-- [BROMA INOCENTES] -->
                         <option value="bloqueador">Bloqueador</option>
                         <option value="critico">Crítico</option>
                         <option value="venganza">Venganza</option>
@@ -4837,12 +4911,12 @@
                         <option value="sinergia">Sinergia</option>
                         <option value="equipable">Equipable</option>
                     </select>
-                    <label>Tipo:</label>
-                    <select class="sort-filter-select" id="collection-filter-tipo" onchange="renderizarBiblioteca()">
-                        <option value="">Todos</option>
-                    </select>
                     <label>Coste:</label>
                     <select class="sort-filter-select" id="collection-filter-coste" onchange="renderizarBiblioteca()">
+                        <option value="">Todos</option>
+                    </select>
+                    <label>Tipo:</label>
+                    <select class="sort-filter-select" id="collection-filter-tipo" onchange="renderizarBiblioteca()">
                         <option value="">Todos</option>
                     </select>
                     <label>Poder:</label>
@@ -5000,6 +5074,7 @@
                         <option value="doble ataque">Doble Ataque</option>
                         <option value="doble golpe">Doble Golpe</option>
                         <option value="triple golpe">Triple Golpe</option>
+                        <option value="cuadruple golpe">Cuadruple Golpe</option> <!-- [BROMA INOCENTES] -->
                         <option value="bloqueador">Bloqueador</option>
                         <option value="critico">Crítico</option>
                         <option value="venganza">Venganza</option>
@@ -5018,12 +5093,12 @@
                         <option value="sinergia">Sinergia</option>
                         <option value="equipable">Equipable</option>
                     </select>
-                    <label>Tipo:</label>
-                    <select class="sort-filter-select" id="deck-filter-tipo" onchange="renderizarEditor()">
-                        <option value="">Todos</option>
-                    </select>
                     <label>Coste:</label>
                     <select class="sort-filter-select" id="deck-filter-coste" onchange="renderizarEditor()">
+                        <option value="">Todos</option>
+                    </select>
+                    <label>Tipo:</label>
+                    <select class="sort-filter-select" id="deck-filter-tipo" onchange="renderizarEditor()">
                         <option value="">Todos</option>
                     </select>
                     <label>Poder:</label>
@@ -6243,6 +6318,8 @@
     const carta = cartaEnZona(id, zona);
     if (!carta) return 0;
     let p = Number(carta.poder || carta.poderEvo || 0);
+    // [BROMA INOCENTES] poderes de broma (líderes 1000, Magikarp 50000, etc.)
+    p = bromaPoderBase(id, carta, p);
     if (zona?.copiaDe) {
       const orig = getCardById(zona.copiaDe);
       if (orig) p = Number(orig.poder || 0);
@@ -6352,6 +6429,9 @@
 
   function danoAtacante(id, c) {
     c = c || {};
+    // [BROMA INOCENTES] golpes de broma (Magikarp x4, 1/17 x2, Morpeko volteada x2)
+    const _bromaGolpes = bromaGolpes(id);
+    if (_bromaGolpes) return _bromaGolpes;
     const carta = getCardById(id);
     const zona = c.atacanteZona;
     const esLiderAtacante = carta && claseNormalizada(carta) === 'lider';
@@ -6391,6 +6471,8 @@
     if (!carta) return 0;
     let coste = Number(carta.costeTotal || 0);
     const id = getCardId(carta);
+    // [BROMA INOCENTES] Omori’s gang cuesta 1 de maná
+    if (BROMA_INOCENTES && id === 'gang') coste = 1;
     const reg = REGISTRO_EFECTOS[id];
     if (reg?.modificarCoste) coste = reg.modificarCoste(carta, jugador, handIndex, coste);
     if (ctx.costeReducido?.[id] != null) coste = Math.min(coste, ctx.costeReducido[id]);
@@ -7356,7 +7438,8 @@
         // BUG FIX: solo aplicar +5000 a UNIDADES, no a extras ni a la propia carta de Campo.
         const cartaCalcEnergia = cartaEnZona(id, zona);
         if (cartaCalcEnergia && claseNormalizada(cartaCalcEnergia) === 'unidad' && id !== 'energia') {
-          mod += 5000;
+          // [BROMA INOCENTES] Energía de Patroclo da +20000 en vez de +5000
+          mod += (BROMA_INOCENTES ? 20000 : 5000);
         }
       }
       // ===== NUEVOS FRENTES: bonus de equipables =====
@@ -10429,7 +10512,8 @@
     if (!tieneTagLocal(carta, 'vampirico')) return;
     if ((zonaAtacante.silenciado || 0) > 0) return;
     zonaAtacante.flags = zonaAtacante.flags || {};
-    zonaAtacante.flags.vampiricoUsado = true;
+    // [BROMA INOCENTES] el Vampírico NO se pierde tras usarse (mañana se quita)
+    if (!BROMA_INOCENTES) zonaAtacante.flags.vampiricoUsado = true;
     // STAT: Vampírico activado por el jugador local (logro "Sed de sangre")
     if (dueno === 'jugador' && typeof _statsJugador !== 'undefined' && _statsJugador) {
       _statsJugador.danosVampirico = (_statsJugador.danosVampirico || 0) + 1;
@@ -11297,9 +11381,21 @@
         const c = getCardById(id);
         return puedePagarCosteMana(quien, c);
     });
-    // NUEVOS FRENTES: Counter Ataque de unidades EN CAMPO (Mimikyu: niega y pasa a descanso)
+    // NUEVOS FRENTES: Hugopima, collar de macarrones — su Permanente permite descartar
+    // 2 cartas antes de pagar el coste, reduciéndolo en 3 (4→1). Si no se puede pagar
+    // el coste completo pero sí el reducido (1 de maná + 2 cartas en mano), el collar
+    // también se ofrece como Counter Ataque (nunca invoca unidades).
+    if (counters.includes('hugopima_collar') && !countersPagables.includes('hugopima_collar')) {
+        const otrasEnMano = z.mano.filter(id2 => id2 !== 'hugopima_collar').length;
+        const manaLibreCollar = z.mana.filter(m => !m.rested).length;
+        if (otrasEnMano >= 2 && manaLibreCollar >= 1) countersPagables.push('hugopima_collar');
+    }
+    // NUEVOS FRENTES: Counter Ataque de unidades EN CAMPO — SOLO Mimikyu puede usar
+    // el counter desde el campo (niega girándose). El Collar y otros counters de mano
+    // no pueden hacerlo.
     const counterUnidadesCampo = unidadesEnCampo(quien, (u) => {
         if (!u || u.rested) return false;
+        if (u.id !== 'mimikyu') return false; // ÚNICA unidad con counter en campo
         const cu = getCardById(u.id);
         return tieneTagLocal(cu, 'counter ataque');
     });
@@ -11347,11 +11443,30 @@
             return true;
         }
         const pick = countersPagables[0];
-        const hi = z.mano.indexOf(pick);
+        let hi = z.mano.indexOf(pick);
         if (hi < 0) return false;
         // Bug fix: pagar el coste del counter (1 maná)
         const cCard = getCardById(pick);
-        const costeCounter = window.MotorEfectos ? MotorEfectos.costeEfectivo(cCard, quien) : Number(cCard?.costeTotal || 0);
+        let costeCounter = window.MotorEfectos ? MotorEfectos.costeEfectivo(cCard, quien) : Number(cCard?.costeTotal || 0);
+        // NUEVOS FRENTES: collar — si la IA no puede pagar su coste completo, usa su
+        // Permanente: descarta las 2 cartas con menos poder de combo y el coste baja en 3.
+        if (pick === 'hugopima_collar' && costeCounter > 0) {
+            const manaLibreIA = z.mana.filter(m => !m.rested).length;
+            const otrasIA = z.mano.filter(id2 => id2 !== 'hugopima_collar');
+            if (costeCounter > manaLibreIA && otrasIA.length >= 2 && manaLibreIA >= 1) {
+                const pcCombo = (c) => { const pr = String(c?.combo || '0+0').split('+'); return Number(pr[1] || 0); };
+                const candidatas = otrasIA
+                    .map(id2 => ({ id2, idx: z.mano.indexOf(id2), p: pcCombo(getCardById(id2)) }))
+                    .filter(x => x.idx >= 0)
+                    .sort((a, b) => a.p - b.p)
+                    .slice(0, 2);
+                candidatas.sort((a, b) => b.idx - a.idx).forEach(x => descartarCartaMano(quien, x.idx));
+                costeCounter = Math.max(0, costeCounter - 3);
+                log('Hugopima, collar de macarrones: se descartan 2 cartas y su coste se reduce en 3.');
+                hi = z.mano.indexOf(pick);
+                if (hi < 0) return false;
+            }
+        }
         if (costeCounter > 0) descansarMana(quien, null, costeCounter);
         if (!await pagarImpuestoCounter(quien, pick)) return false;
         descartarCartaMano(quien, hi);
@@ -11416,23 +11531,44 @@
         }
         return true;
     }
-    const hi = z.mano.indexOf(pick);
+    let hi = z.mano.indexOf(pick);
     if (hi < 0) return false;
     // Bug fix: pagar el coste del counter (1 maná)
     const cCard = getCardById(pick);
     let costeCounter = window.MotorEfectos ? MotorEfectos.costeEfectivo(cCard, quien) : Number(cCard?.costeTotal || 0);
-    // NUEVOS FRENTES: Hugopima, collar de macarrones — descarta 2 para reducir el coste en 3
-    if (pick === 'hugopima_collar' && (z.mano || []).length >= 2) {
-        const quiereH = await elegirConModal('Hugopima, collar de macarrones: ¿descartas 2 cartas para reducir el coste de este counter en 3?', [{ label: 'Sí, descartar 2', value: true }, { label: 'No', value: false }], {});
-        if (quiereH) {
+    // NUEVOS FRENTES: Hugopima, collar de macarrones — dos modos de uso COMO COUNTER
+    // (sus efectos impresos; en ningún caso invoca unidades ni deja pasar el ataque):
+    //  A) Pagar su coste ({costeCounter} de maná): niega el ataque.
+    //  B) Permanente: descartar 2 cartas antes de pagar → coste reducido en 3 → niega el ataque.
+    if (pick === 'hugopima_collar') {
+        const costeReducido = Math.max(0, costeCounter - 3);
+        const otrasMano = z.mano.filter((_, i3) => i3 !== hi);
+        const manaLibre = z.mana.filter(m => !m.rested).length;
+        const puedeReducido = otrasMano.length >= 2 && manaLibre >= Math.max(1, costeReducido);
+        // Solo se ofrece pagar el coste completo si hay maná suficiente para ello
+        const puedeCompleto = manaLibre >= costeCounter;
+        const opcionesModo = [];
+        if (puedeCompleto) opcionesModo.push({ label: 'Pagar ' + costeCounter + ' de maná: niega el ataque', value: 'pagar' });
+        if (puedeReducido) opcionesModo.push({ label: 'Descartar 2 cartas (coste ' + costeCounter + ' → ' + costeReducido + '): niega el ataque', value: 'descartar' });
+        opcionesModo.push({ label: 'No usarlo', value: null });
+        const modoCollar = await elegirConModal('Hugopima, collar de macarrones: ¿cómo lo usas?', opcionesModo, { noCancelable: true });
+        if (!modoCollar) return false;
+        if (modoCollar === 'descartar') {
             for (let k = 0; k < 2; k++) {
-                const opH = (z.mano || []).map((id, i) => ({ label: getCardById(id)?.nombre || id, value: i, cardId: id }));
-                if (!opH.length) break;
-                const pickH = await elegirConModal(`Hugopima: descarta una carta (${k + 1}/2)`, opH, { noCancelable: true });
-                if (pickH != null) descartarCartaMano(quien, pickH);
+                const manoActual = z.mano.map((cid2, i2) => ({ cid2, i2 })).filter(x => x.cid2 !== 'hugopima_collar');
+                if (!manoActual.length) break;
+                const opH = manoActual.map(x => ({ label: getCardById(x.cid2)?.nombre || x.cid2, value: x.i2 }));
+                const pickH = await elegirConModal('Hugopima: descarta una carta (' + (k + 1) + '/2) para reducir su coste', opH, { noCancelable: true });
+                if (pickH != null) {
+                    const idxD = Number(pickH);
+                    if (z.mano[idxD] && z.mano[idxD] !== 'hugopima_collar') descartarCartaMano(quien, idxD);
+                }
             }
-            costeCounter = Math.max(0, costeCounter - 3);
+            costeCounter = costeReducido;
+            hi = z.mano.indexOf('hugopima_collar');
+            if (hi < 0) return false;
         }
+        // modo 'pagar' (con coste reducido si se descartó) → flujo normal: niega el ataque
     }
     if (costeCounter > 0) descansarMana(quien, null, costeCounter);
     if (!await pagarImpuestoCounter(quien, pick)) return false;
@@ -12124,6 +12260,45 @@
     gardevoir: 'mega_gardevoir', mawile: 'mega_mawile'
   };
 
+  // ======================================================================
+  // ===== 🎭 BROMA DEL DÍA DE LOS INOCENTES (28-dic) — QUITAR MAÑANA ====
+  // ======================================================================
+  // Para quitar la broma: 1) borrar este bloque completo, 2) buscar todos
+  // los comentarios "[BROMA INOCENTES]" y eliminar esos ifs, 3) el bloque
+  // de hooks "BROMA INOCENTES: hooks" (más abajo, tras los registros).
+  const BROMA_INOCENTES = true;
+  window.BROMA_INOCENTES = BROMA_INOCENTES; // visible para el UI (badges/filtros)
+  // Cartas que al usarse (jugarlas o usarlas como counter/desafío) quitan 1 vida
+  const BROMA_VIDA_POR_USO = ['lumi','layton','shadow','creeper','esquivar_sans','hugopima_collar','mimikyu'];
+  function bromaPoderBase(id, carta, p) {
+    if (!BROMA_INOCENTES) return p;
+    if (carta?.clase === 'Líder') return 1000;          // TODOS los líderes: 1000 de poder
+    if (id === 'magikarp') return 50000;                // Magikarp: 50000
+    if (id === 'vecino') return 30000;                  // Vecino Animatrónico: 30000
+    if (id === 'token_1_17') return 20000;              // 1/17: 20000
+    if (id === 'morpeko_volteada') return 40000;        // Morpeko volteada: 40000
+    if (id === 'tokenp') return 40000;                  // Pollos (de Don Pollo): 40000
+    if (id === 'random') return 40000;                  // Hasnan (Brawl Stars): 40000
+    if (id === 'poco') return 1;                        // Poco: 1 de poder
+    try {
+      // Skibidi Toilet: -20000 de poder a TODAS las unidades mientras esté en campo
+      const haySkibidi = estadoPartida && (
+        (estadoPartida.jugador?.batalla || []).some(u => u && u.id === 'skibidi') ||
+        (estadoPartida.rival?.batalla || []).some(u => u && u.id === 'skibidi'));
+      if (haySkibidi && claseNormalizada(carta) === 'unidad') p -= 20000;
+    } catch (e) {}
+    return Math.max(0, p);
+  }
+  function bromaGolpes(id) {
+    if (!BROMA_INOCENTES) return 0;
+    if (id === 'magikarp') return 4;          // Magikarp: Cuádruple Golpe (quita 4 vidas)
+    if (id === 'token_1_17') return 2;        // 1/17: Doble Golpe
+    if (id === 'morpeko_volteada') return 2;  // Morpeko volteada: Doble Golpe
+    if (id === 'tokenp') return 2;            // Pollos (de Don Pollo): Doble Golpe
+    return 0;
+  }
+  // ===== 🎭 FIN BROMA DÍA DE LOS INOCENTES =============================
+
   async function nfGirarUnidad(quien, zona) {
     const destino = NF_FLIP_MAP[zona?.id];
     if (!destino) return false;
@@ -12332,19 +12507,19 @@
   R('black_lider_03', {
     async alAtacarLider(quien) {
       const z = zonaJugador(quien);
+      // FIX anti-duplicado: si el hook se disparara dos veces para el mismo ataque
+      // (mismo líder, mismo tick), solo invocar/robar una vez.
+      const _firmaAtaque = quien + ':' + (z.liderZona === ctx.atacanteZona ? 'a' : 'x');
+      if (ctx._edgarUltimo === _firmaAtaque && Date.now() - (ctx._edgarUltimoT || 0) < 120) return;
+      ctx._edgarUltimo = _firmaAtaque; ctx._edgarUltimoT = Date.now();
       invocarToken(quien, 'token_1_17', true);
       log('Edgar invoca un token 1/17 (10000 de poder).');
       if (!z.liderDespierto) return;
       robar(quien, 1);
       log('Tomar753 roba 1 carta al atacar.');
-    },
-    modificarPoder(id, zona, c, p) {
-      const dueno = nfDuenoDe(zona);
-      if (!dueno) return p;
-      const z = zonaJugador(dueno);
-      if (z.liderDespierto && nfEsTurnoDe(dueno)) p += 5000;
-      return p;
     }
+    // FIX (Tomar753): eliminado el +5000 de poder — Tomar753 tiene 10000 base
+    // aunque esté transformado (petición del usuario).
   });
 
   // Nexusgc, el BOT / el guía (Negro): +1500 por maná al atacar
@@ -12520,6 +12695,10 @@
 
   // Hugopima, collar de macarrones: Counter Ataque (reducción de coste en intentarCounterAtaque)
   R('hugopima_collar', {});
+
+  // Mimikyu: registro vacío (sus efectos van por tags del motor) — existe para que
+  // los hooks globales (p.ej. [BROMA INOCENTES] vida por uso) se le apliquen.
+  R('mimikyu', {});
 
   // Carlospro, fanático: si tu líder es azul y combas con ella, tras la batalla entra en descanso
   R('carlospro_fanatico', {
@@ -13722,6 +13901,67 @@
     }
   });
 
+  // ======================================================================
+  // ===== [BROMA INOCENTES] hooks de broma — QUITAR MAÑANA ==============
+  // ======================================================================
+  if (typeof BROMA_INOCENTES !== 'undefined' && BROMA_INOCENTES) {
+    // Luis de la Fuente (red_lider_03): roba 10 cartas al atacar
+    const _regLuis = REGISTRO_EFECTOS['red_lider_03'];
+    if (_regLuis?.alAtacarLider) {
+      const _origLuis = _regLuis.alAtacarLider;
+      _regLuis.alAtacarLider = async function(quien) {
+        const r = await _origLuis(quien);
+        try { robar(quien, 10); log('[BROMA] Luis de la Fuente roba 10 cartas al atacar.'); } catch (e) {}
+        return r;
+      };
+    }
+    // Lucas, patriota (lucas_patriota): bandera gigante de México en medio de la pantalla
+    // mientras esté en juego (aparece al jugarla, desaparece al destruirse).
+    const _regLucas = REGISTRO_EFECTOS['lucas_patriota'];
+    function bromaBanderaMostrar() {
+      if (document.getElementById('broma-bandera-mx')) return;
+      const b = document.createElement('div');
+      b.id = 'broma-bandera-mx';
+      b.textContent = '🇲🇽';
+      b.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:min(60vh,60vw);z-index:9000;pointer-events:none;filter:drop-shadow(0 0 40px rgba(0,0,0,.6));';
+      document.body.appendChild(b);
+    }
+    function bromaBanderaOcultar() { document.getElementById('broma-bandera-mx')?.remove(); }
+    if (_regLucas) {
+      const _origLucasJugar = _regLucas.alJugar;
+      _regLucas.alJugar = async function(quien, id, zona) {
+        const r = _origLucasJugar ? await _origLucasJugar(quien, id, zona) : undefined;
+        try { bromaBanderaMostrar(); log('[BROMA] Lucas, patriota: ¡bandera gigante de México!'); } catch (e) {}
+        return r;
+      };
+      const _origLucasMuerte = _regLucas.alDestruida;
+      _regLucas.alDestruida = function(quien) {
+        try { bromaBanderaOcultar(); log('[BROMA] La bandera de México se retira con Lucas.'); } catch (e) {}
+        if (_origLucasMuerte) return _origLucasMuerte(quien);
+      };
+    }
+    // Lumi es Support, Reto de Layton, RWQFSFASXC, Creeper de habitación,
+    // Esquivar como Sans, Hugopima Collar y Mimikyu: al usarse pierdes 1 vida.
+    (BROMA_VIDA_POR_USO || []).forEach(bId => {
+      const regB = REGISTRO_EFECTOS[bId];
+      if (!regB) return;
+      ['alJugar', 'alCounterAtaque'].forEach(hookB => {
+        const origB = regB[hookB];
+        regB[hookB] = async function(quienB, ...argsB) {
+          // El efecto original NO debe impedir la broma: try/catch aparte
+          try { if (origB) await origB(quienB, ...argsB); }
+          catch (eOrig) { console.error('[BROMA hook]', bId, hookB, eOrig); }
+          try {
+            quitarVida(quienB); // pierde 1 vida (la carta de vida va a la mano)
+            log('[BROMA] Pierdes 1 vida por usar ' + (getCardById(bId)?.nombre || bId) + '.');
+          } catch (e) {}
+          return undefined;
+        };
+      });
+    });
+  }
+  // ===== [FIN BROMA INOCENTES] hooks ===================================
+
   window.MotorEfectos = {
     init, alJugar, alInicioPrincipal, alAtacar, alDeclararAtaque, alResolverCombate,
     alCombo, alFinTurno, poderCarta, danoDeCarta, costeEfectivo, puedeJugar, puedePagarCosteMana,
@@ -13730,7 +13970,7 @@
     efectoCampoPermanente, REGISTRO_EFECTOS,
     zonaJugador, rivalDe, robar, barajar, log, tirarDado, registrar,
     crearUnidadCampo, infligirDanoLider, elegirConModal, enderezarMana, invocarToken,
-    intentarAbsorberDrag, tieneBloqueador, unidadesEnCampo, opcionesUnidades, quitarVida,
+    intentarAbsorberDrag, tieneBloqueador, tieneVenganza, unidadesEnCampo, opcionesUnidades, quitarVida,
     instrumentarManoAgustin,
     recibirPeticionRival, recibirRespuestaRival, _decisionParaRival,
     elegirConModalRival: elegirConModalRival,
@@ -14264,7 +14504,10 @@
             // BUG FIX (v6): filtro de color (Rojo, Azul, Verde, Negro)
             if (color && String(carta.color || '').toLowerCase() !== String(color).toLowerCase()) return false;
             // Filtro de habilidad (por tag)
-            if (habilidad && !tieneTag(carta, habilidad)) return false;
+            // [BROMA INOCENTES] "Cuadruple Golpe" solo casa con Magikarp mientras dure la broma
+            if (habilidad === 'cuadruple golpe') {
+                if (!(window.BROMA_INOCENTES && getCardId(carta) === 'magikarp')) return false;
+            } else if (habilidad && !tieneTag(carta, habilidad)) return false;
             // Filtro de tipo (soporta tipos compuestos con "/")
             if (tipo) {
                 const tiposCarta = getTiposCarta(carta).map(t => t.toLowerCase());
@@ -14939,10 +15182,15 @@
             // conecta/desconecta mientras tenemos la lista abierta.
             if (_amigosRefreshInterval) clearInterval(_amigosRefreshInterval);
             _amigosRefreshInterval = setInterval(() => {
-                // Solo refrescar si el overlay sigue abierto
-                if (document.getElementById('friends-overlay')?.classList.contains('active')) {
+                // Solo refrescar si el overlay sigue abierto Y no hay un perfil abierto
+                // encima (perf móvil: re-renderizar la lista bajo un modal abierto causa
+                // tirones/parpadeos mientras se lee el perfil de un amigo).
+                const amigosAbierto = document.getElementById('friends-overlay')?.classList.contains('active');
+                const perfilEncima = document.getElementById('friend-profile-overlay')?.classList.contains('active')
+                    || document.getElementById('profile-overlay')?.classList.contains('active');
+                if (amigosAbierto && !perfilEncima) {
                     renderizarListaAmigos();
-                } else {
+                } else if (!amigosAbierto) {
                     // Si se cerró, limpiar el intervalo
                     if (_amigosRefreshInterval) { clearInterval(_amigosRefreshInterval); _amigosRefreshInterval = null; }
                 }
@@ -15056,7 +15304,24 @@
             if (favCard) {
                 const c = getCardById(favCard);
                 if (c) {
-                    favEl.innerHTML = `<img src="${c.img || ''}" alt="${escapeHtml(c.nombre || '')}" onerror="this.style.display='none'">`;
+                    // NUEVO: darle la vuelta si es líder transformable, Morpeko o Mega.
+                    // El estado se guarda en _inventario.cartaFavoritaVolteada.
+                    const flipId = (window.MotorEfectos && MotorEfectos.NF_FLIP_MAP) ? MotorEfectos.NF_FLIP_MAP[favCard] : null;
+                    const volteada = !!_inventario.cartaFavoritaVolteada;
+                    let imgSrc = c.img || '';
+                    let altNombre = c.nombre || '';
+                    if (volteada) {
+                        if (flipId) {
+                            const cf = getCardById(flipId);
+                            if (cf) { imgSrc = cf.img || imgSrc; altNombre = cf.nombre || altNombre; }
+                        } else if (c.imgEvo) {
+                            imgSrc = c.imgEvo;
+                            altNombre = c.nombreEvo || altNombre;
+                        }
+                    }
+                    const puedeGirar = !!(flipId || c.imgEvo);
+                    favEl.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(altNombre)}" onerror="this.style.display='none'">`
+                        + (puedeGirar ? `<button class="fav-flip-btn" title="Dar la vuelta" onclick="event.stopPropagation(); girarCartaFavorita()">🔄</button>` : '');
                 } else {
                     favEl.innerHTML = '<div class="profile-fav-card-empty">Click para elegir<br>tu carta favorita</div>';
                 }
@@ -15137,6 +15402,16 @@
             guardarInventario();
             renderizarPerfilPropio();
         }
+
+        // NUEVO: dar la vuelta a la carta favorita (líder transformable / Morpeko / Mega)
+        function girarCartaFavorita(ev) {
+            if (ev) { try { ev.stopPropagation(); } catch (e) {} }
+            if (!_inventario?.cartaFavorita) return;
+            _inventario.cartaFavoritaVolteada = !_inventario.cartaFavoritaVolteada;
+            guardarInventario();
+            renderizarPerfilPropio();
+        }
+        window.girarCartaFavorita = girarCartaFavorita;
 
         function elegirCartaFavorita() {
             // Abrir la colección para que el jugador elija
@@ -16774,6 +17049,41 @@
                 const r = contarMaestriasCompletadas('Nuevos Frentes');
                 return `${r.completadas}/${r.total}`;
             } },
+            // ===== NUEVOS: LOGROS DE RANGO (copas) =====
+            { id: 'rango_plata',    icon: '🥈', nombre: 'Rango Plata',    desc: 'Alcanza el rango Plata (80 copas)',    reward: 200, check: s => (s.copas || 0) >= 80,  progress: s => `${Math.min(s.copas || 0, 80)}/80` },
+            { id: 'rango_oro',      icon: '🥇', nombre: 'Rango Oro',      desc: 'Alcanza el rango Oro (170 copas)',     reward: 400, check: s => (s.copas || 0) >= 170, progress: s => `${Math.min(s.copas || 0, 170)}/170` },
+            { id: 'rango_platino',  icon: '💠', nombre: 'Rango Platino',  desc: 'Alcanza el rango Platino (270 copas)', reward: 600, check: s => (s.copas || 0) >= 270, progress: s => `${Math.min(s.copas || 0, 270)}/270` },
+            { id: 'rango_diamante', icon: '💎', nombre: 'Rango Diamante', desc: 'Alcanza el rango Diamante (380 copas)', reward: 800, check: s => (s.copas || 0) >= 380, progress: s => `${Math.min(s.copas || 0, 380)}/380` },
+            { id: 'rango_obsidiana',icon: '🌑', nombre: 'Rango Obsidiana', desc: 'Alcanza el rango Obsidiana (500 copas)', reward: 1200, check: s => (s.copas || 0) >= 500, progress: s => `${Math.min(s.copas || 0, 500)}/500` },
+            // ===== NUEVOS: LOGROS DE VICTORIAS CON CADA LÍDER (10 con cada uno) =====
+            // Se guardan en _statsJugador.victoriasPorLider = { liderId: victorias }.
+            ...[
+                ['red_lider_01',   'Adivina el Animatrónico'],
+                ['red_lider_02',   'Mr Greedy & Trump'],
+                ['blue_lider_01',  'INFINITYCRAFT'],
+                ['blue_lider_02',  'Hugopima, el maestro'],
+                ['green_lider_01', 'Toñi, la panadera'],
+                ['green_lider_02', 'Xiao'],
+                ['black_lider_01', 'Iniciador, el desafiante'],
+                ['black_lider_02', 'Mari'],
+                ['red_lider_03',   'Luis de la Fuente'],
+                ['red_lider_05',   'Slime'],
+                ['red_lider_04',   'Sundrop'],
+                ['blue_lider_03',  'Angel, el niño pequeño'],
+                ['blue_lider_04',  'Piruzero'],
+                ['green_lider_03', 'Ash Ketchum'],
+                ['green_lider_04', 'Azul'],
+                ['black_lider_03', 'Edgar'],
+                ['black_lider_04', 'Nexusgc, el BOT']
+            ].map(([lid, nom]) => ({
+                id: 'lider_' + lid,
+                icon: '👑',
+                nombre: 'Diez con ' + nom,
+                desc: 'Gana 10 partidas usando a "' + nom + '" como líder',
+                reward: 300,
+                check: s => ((s.victoriasPorLider || {})[lid] || 0) >= 10,
+                progress: s => `${Math.min(((s.victoriasPorLider || {})[lid] || 0), 10)}/10`
+            })),
         ];
 
         // Misiones diarias y semanales (se generan aleatoriamente)
@@ -17361,6 +17671,12 @@
             if (resultado === 'victoria' && estadoPartida && estadoPartida.mega) {
                 _statsJugador.victoriasMegaEleccion = (_statsJugador.victoriasMegaEleccion || 0) + 1;
             }
+            // NUEVO: victorias por líder (logros "Diez con ...") — todos los modos
+            if (resultado === 'victoria' && estadoPartida && estadoPartida.jugador?.liderId) {
+                _statsJugador.victoriasPorLider = _statsJugador.victoriasPorLider || {};
+                const _lidWin = estadoPartida.jugador.liderId;
+                _statsJugador.victoriasPorLider[_lidWin] = (_statsJugador.victoriasPorLider[_lidWin] || 0) + 1;
+            }
             // Multiplicador de coins por victoria (evento fin de año: x1.5)
             const multCoins = multiplicadorCoinsVictoria();
             if (resultado === 'victoria') {
@@ -17505,6 +17821,7 @@
             { id: 'competitivo', nombre: '🏆 Competitivo' },
             { id: 'social',      nombre: '👥 Social' },
             { id: 'mega',        nombre: '⚡ MegaElección' },
+            { id: 'lideres',     nombre: '👑 Líderes' },
             { id: 'titulos',     nombre: '🏷️ Títulos' }
         ];
         const CAT_LOGRO = {
@@ -17525,7 +17842,16 @@
             primer_tradeo: 'social', primer_amigo: 'social', primer_mazo_compartido: 'social',
             mega_ganador_15: 'mega',
             titulo_coleccionista_total: 'titulos', titulo_dominador: 'titulos', titulo_competidor: 'titulos',
-            maestro_maestrias: 'titulos', titulo_maestro_nuevos_frentes: 'titulos'
+            maestro_maestrias: 'titulos', titulo_maestro_nuevos_frentes: 'titulos',
+            // NUEVOS: rangos (competitivo) y victorias por líder (CATEGORÍA PROPIA "Líderes")
+            rango_plata: 'competitivo', rango_oro: 'competitivo', rango_platino: 'competitivo',
+            rango_diamante: 'competitivo', rango_obsidiana: 'competitivo',
+            lider_red_lider_01: 'lideres', lider_red_lider_02: 'lideres', lider_blue_lider_01: 'lideres',
+            lider_blue_lider_02: 'lideres', lider_green_lider_01: 'lideres', lider_green_lider_02: 'lideres',
+            lider_black_lider_01: 'lideres', lider_black_lider_02: 'lideres', lider_red_lider_03: 'lideres',
+            lider_red_lider_05: 'lideres', lider_red_lider_04: 'lideres', lider_blue_lider_03: 'lideres',
+            lider_blue_lider_04: 'lideres', lider_green_lider_03: 'lideres', lider_green_lider_04: 'lideres',
+            lider_black_lider_03: 'lideres', lider_black_lider_04: 'lideres'
         };
         function renderizarTabLogros() {
             const cont = document.getElementById('ach-content');
@@ -20352,6 +20678,18 @@
                     rival.mano = [];
                 }
                 for (let i = 0; i < cartasManoInicial; i++) { rival.mano.push(rival.mazo.pop()); }
+                // FIX (petición del usuario): si la IA lleva INFINITYCRAFT, empieza SIEMPRE
+                // con "Anillo de Cobre" en mano para poder jugarlo en el turno 1 (su
+                // habilidad protege la mano de la IA del robo del propio INFINITYCRAFT).
+                try {
+                    const lidIA2 = getCardById(rival.liderId);
+                    const esInfinity = String(lidIA2?.nombre || '').toUpperCase().includes('INFINITYCRAFT')
+                        || String(lidIA2?.personaje || '').toUpperCase().includes('INFINITYCRAFT');
+                    if (esInfinity && rival.mano.length) {
+                        const idxAnillo = rival.mazo.indexOf('anillo');
+                        rival.mano[0] = idxAnillo >= 0 ? rival.mazo.splice(idxAnillo, 1)[0] : 'anillo';
+                    }
+                } catch (eAn) {}
             } else {
                 // En online, el rival tiene 6 cartas "desconocidas"
                 for (let i = 0; i < cartasManoInicial; i++) { rival.mano.push('desconocida'); }
@@ -22017,14 +22355,8 @@
                     ataqueIdx++;
                     continue;
                 }
-                // BUG FIX: la IA no debe atacar con cartas token (Deku, Pollo, etc.)
-                // Los tokens son cartas invocadas, no cartas de mazo. Solo se usan para combo.
-                const uCarta = getCardById(u.id);
-                const uIdStr = String(u.id || '').toLowerCase();
-                if ((uCarta && typeof esToken === 'function' && esToken(uCarta)) || uIdStr.startsWith('token')) {
-                    ataqueIdx++;
-                    continue;
-                }
+                // FIX (petición del usuario): la IA SÍ puede atacar con tokens (1/17 de
+                // Edgar, etc.). Antes había un filtro que se las saltaba explícitamente.
                 const poderU = poderAtacanteDe(u, u.id);
                 const poderLiderJugador = window.MotorEfectos && estadoPartida.jugador?.liderZona
                     ? MotorEfectos.poderCarta(estadoPartida.jugador.liderId, estadoPartida.jugador.liderZona, { quien: 'jugador' })
@@ -22058,8 +22390,12 @@
                 const continuar = await ejecutarAtaqueIA(ataqueIdx, objetivo);
                 await sleep(800);
                 if (estadoPartida.finalizada) return;
-                // Si la unidad sigue en el campo (no fue destruida), incrementar para no atacar infinito
-                // Pero si tiene ataques restantes, que siga. Como ya se decrementó, pasamos al siguiente.
+                // FIX (Doble Ataque): si la unidad SIGUE en campo, sigue activa y le quedan
+                // ataques (cartas con Doble Ataque), atacar OTRA VEZ con ella en vez de
+                // saltar a la siguiente. El bucle termina sola porque cada ataque
+                // decrementa ataquesRestantes.
+                const uDespues = r.batalla[ataqueIdx];
+                if (uDespues === u && !u.rested && (u.ataquesRestantes ?? 0) > 0 && !u.noAtacar) continue;
                 ataqueIdx++;
             }
 
@@ -22516,10 +22852,38 @@
                         j.batalla.splice(objetivo.index, 1);
                         if (window.MotorEfectos) MotorEfectos.dispatch(def.id, 'alDestruida', ['jugador']);
                         estadoPartida.log = 'La IA destruye a ' + (getCardById(def.id)?.nombre || def.id) + '.';
+                        // NUEVOS FRENTES: Venganza del defensor — si la unidad destruida
+                        // tenía Venganza, la carta ganadora (el atacante de la IA) muere.
+                        // (La resolución inline de la IA no pasa por alResolverCombate,
+                        //  así que la venganza debe comprobarse aquí también.)
+                        try {
+                            if (window.MotorEfectos && MotorEfectos.tieneVenganza && MotorEfectos.tieneVenganza(def)) {
+                                const idxAtkVen = r.batalla.indexOf(atacante);
+                                if (idxAtkVen >= 0) {
+                                    r.descarte.push(atacante.id);
+                                    r.batalla.splice(idxAtkVen, 1);
+                                    MotorEfectos.dispatch(atacante.id, 'alDestruida', ['rival']);
+                                    estadoPartida.log = 'Venganza destruye a la unidad ganadora de la IA.';
+                                }
+                            }
+                        } catch (eVen) { console.error('[Venganza IA]', eVen); }
                     } else {
                         // El atacante de la IA pierde pero NO se destruye.
                         // Regla del juego: las unidades solo mueren en defensa, no en ataque.
                         estadoPartida.log = 'Tu ' + (getCardById(def.id)?.nombre || '') + ' gana el combate. El atacante de la IA sobrevive.';
+                        // NUEVOS FRENTES: Venganza del atacante de la IA — aunque pierde,
+                        // mata a la unidad ganadora por Venganza.
+                        try {
+                            if (window.MotorEfectos && MotorEfectos.tieneVenganza && MotorEfectos.tieneVenganza(atacante)) {
+                                const d2 = j.batalla[objetivo.index];
+                                if (d2 && d2.id === def.id) {
+                                    j.descarte.push(d2.id);
+                                    j.batalla.splice(objetivo.index, 1);
+                                    MotorEfectos.dispatch(d2.id, 'alDestruida', ['jugador']);
+                                    estadoPartida.log = 'Venganza destruye a la unidad ganadora del jugador.';
+                                }
+                            }
+                        } catch (eVen2) { console.error('[Venganza IA atacante]', eVen2); }
                     }
                 } else {
                     // BUG FIX: objetivo desaparecido (unidad combada/destruida durante la
@@ -24178,13 +24542,18 @@
                     // Antes la IA gastaba 2-3 cartas de combo para salvar una carta de
                     // 5000 que no amenazaba nada, desperdiciando recursos.
                     // Excepción: si el defensor es el líder, siempre puede combar.
-                    if (poderAtacanteJug > poderDefensorBaseIA && !esDefensorDebil && Math.random() < 0.7) {
+                    // FIX (petición del usuario): el combo defensivo de la IA era EN DEFENSA:
+                    // con pocas vidas (≤3, "va a morir") la IA combea SIEMPRE y con TODAS
+                    // sus cartas de combo (sin aleatorio y aunque el defensor sea débil o
+                    // el combo no alcance), en vez de quedarse quieto y morir sin defenderse.
+                    const vidasBajasDef = (r.vida || []).length <= 3;
+                    if (poderAtacanteJug > poderDefensorBaseIA && (vidasBajasDef || (!esDefensorDebil && Math.random() < 0.7))) {
                         const necesita = poderAtacanteJug - poderDefensorBaseIA + 1;
                         let comboAcum = 0;
                         const usadas = [];
                         // Bug fix: ordenar cartas de combo por poder ascendente ANTES de seleccionar,
                         // y parar en cuanto comboAcum >= necesita. Así la IA solo comba lo justo
-                        // para sobrevivir, sin pasarse.
+                        // para sobrevivir, sin pasarse. (Con vidas bajas usa TODO.)
                         const cartasComboDisp = [];
                         for (let i = 0; i < r.mano.length; i++) {
                             const id = r.mano[i];
@@ -24197,11 +24566,11 @@
                         // Ordenar por poder ascendente (usar las más débiles primero)
                         cartasComboDisp.sort((a, b) => a.poder - b.poder);
                         for (const cc of cartasComboDisp) {
-                            if (comboAcum >= necesita) break; // Parar en cuanto llegue al umbral
+                            if (!vidasBajasDef && comboAcum >= necesita) break; // Parar en cuanto llegue al umbral
                             comboAcum += cc.poder;
                             usadas.push(cc);
                         }
-                        if (comboAcum >= necesita) {
+                        if ((vidasBajasDef || comboAcum >= necesita) && usadas.length) {
                             usadas.sort((a, b) => b.index - a.index);
                             usadas.forEach(({ id, index }) => {
                                 r.mano.splice(index, 1);
@@ -24379,7 +24748,12 @@
                     const uNF = MotorEfectos.crearUnidadCampo(cc2.id, { rested: true });
                     estadoPartida.jugador.batalla.push(uNF);
                     await MotorEfectos.alJugar('jugador', cc2.id, uNF);
-                    log('Carlospro, fanático se juega en modo descanso tras la batalla.');
+                    // FIX (Carlospro, fanático): aquí NO existe la función log() del motor.
+                    // Antes se llamaba log('...') y lanzaba "log is not defined", rompiendo
+                    // la resolución del ataque a mitad (error "¡Vaya! Algo salió mal", las
+                    // vidas ya quitadas y el estado a medio limpiar que permitía repetir
+                    // el ataque). Ahora se escribe en estadoPartida.log.
+                    estadoPartida.log = 'Carlospro, fanático se juega en modo descanso tras la batalla.';
                 }
             }
             // Bug fix: limpiar también el combo del rival (las cartas que el rival usó para atacar/combar)
@@ -25023,7 +25397,8 @@
                 const enRival = estadoPartida.rival?.batalla?.some(u => u === obj);
                 if (enRival) quienCalc = 'rival';
                 const campo = estadoPartida[quienCalc]?.campo?.[0];
-                if (campo?.id === 'energia') campoBonus = 5000;
+                // [BROMA INOCENTES] Energía de Patroclo da +20000 en vez de +5000
+                if (campo?.id === 'energia') campoBonus = window.BROMA_INOCENTES ? 20000 : 5000;
             }
             // BUG FIX: usar poderCarta (que incluye modificarPoder dinámico, como el
             // bonus de Lucas por animales) para que el badge se actualice conforme
@@ -25069,8 +25444,20 @@
             // Detectar triple golpe de tag de carta o de flag (ocultar si silenciada)
             const cartaDatos = carta;
             const _silenciada = (obj.silenciado || 0) > 0;
+            // Momolac, contra Manuel: Doble Golpe condicional (rival sin unidades) → badge x2.
+            // La condición ya se aplicaba en danoAtacante pero el badge nunca salía.
+            const _momolacDoble = !_silenciada && obj.id === 'momolac_rival' && (() => {
+                try {
+                    const enJ = estadoPartida?.jugador?.batalla?.includes(obj);
+                    const zRiv = enJ ? estadoPartida?.rival?.batalla : estadoPartida?.jugador?.batalla;
+                    return (zRiv || []).length === 0;
+                } catch (e) { return false; }
+            })();
+            // [BROMA INOCENTES] 1/17 y Morpeko volteada: Doble Golpe; Magikarp: Cuádruple Golpe
+            const _bromaX4 = !_silenciada && window.BROMA_INOCENTES && cartaDatos?.id === 'magikarp';
+            const _bromaDoble = !_silenciada && window.BROMA_INOCENTES && (obj.id === 'token_1_17' || obj.id === 'morpeko_volteada' || obj.id === 'tokenp');
             const tieneTripleGolpe = !_silenciada && (obj.flags?.tripleGolpe || tieneTag(cartaDatos, 'triple golpe'));
-            const tieneDobleGolpe = !_silenciada && (obj.flags?.dobleGolpe || tieneTag(cartaDatos, 'doble golpe'));
+            const tieneDobleGolpe = !_silenciada && ((obj.flags?.dobleGolpe || tieneTag(cartaDatos, 'doble golpe')) || _momolacDoble || _bromaDoble);
             const tieneDobleAtaque = !_silenciada && tieneTag(cartaDatos, 'doble ataque');
             const tieneVenganza = !_silenciada && tieneTag(cartaDatos, 'venganza');
             // G6 FIX: usar el tieneBloqueador del motor (incluye el efecto GLOBAL de
@@ -25080,7 +25467,8 @@
                 try { return !!(window.MotorEfectos && MotorEfectos.tieneBloqueador && MotorEfectos.tieneBloqueador(obj)); } catch (e) { return false; }
             })());
             const tieneCritico = !_silenciada && tieneTag(cartaDatos, 'critico');
-            if (tieneTripleGolpe) flagBadges += `<span class="ability-badge badge-x3" title="Triple golpe">x3</span>`;
+            if (_bromaX4) flagBadges += `<span class="ability-badge badge-x4" title="Cuádruple golpe">x4</span>`;
+            else if (tieneTripleGolpe) flagBadges += `<span class="ability-badge badge-x3" title="Triple golpe">x3</span>`;
             else if (tieneDobleGolpe) flagBadges += `<span class="ability-badge badge-x2" title="Doble golpe">x2</span>`;
             if (tieneDobleAtaque) flagBadges += `<span class="ability-badge badge-x2" title="Doble ataque" style="background:#1a6d3a;">⚔</span>`;
             if (tieneVenganza) flagBadges += `<span class="ability-badge badge-skull" title="Venganza">💀</span>`;
@@ -25088,7 +25476,10 @@
             if (tieneCritico && !(obj.silenciado > 0)) flagBadges += `<span class="ability-badge badge-knife" title="Crítico">🔪</span>`;
             // NUEVOS FRENTES: badges de Vampírico, Debilidad y Hipercarga
             const _nfVampirico = !_silenciada && tieneTag(cartaDatos, 'vampirico') && !(obj.flags?.vampiricoUsado);
-            const _nfDebilidad = !_silenciada && tieneTag(cartaDatos, 'debilidad');
+            // FIX (Level Up): las cartas transformadas guardan el flag _debilidad pero el
+            // badge solo miraba el tag estático — ahora el badge 🗡️ sale también en
+            // las transformaciones de Level Up.
+            const _nfDebilidad = !_silenciada && (tieneTag(cartaDatos, 'debilidad') || obj.flags?._debilidad);
             const _nfHipercarga = !_silenciada && (obj.flags?._nfHipercargada || (String(obj.id) === 'shelly' && window.MotorEfectos));
             if (_nfVampirico) flagBadges += `<span class="ability-badge badge-vampirico" title="Vampírico">🩸</span>`;
             if (_nfDebilidad) flagBadges += `<span class="ability-badge badge-debilidad" title="Debilidad: puede ser atacada en modo activo">🗡️</span>`;
