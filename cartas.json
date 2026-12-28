@@ -5676,7 +5676,7 @@
     "img": "https://hugopima.github.io/gctcg-assets/imagenes/LN5.png",
     "imgEvo": "https://hugopima.github.io/gctcg-assets/imagenes/LN6.png",
     "poder": 10000,
-    "poderEvo": 15000,
+    "poderEvo": 10000,
     "lore": "Me gustaría hablar con el en persona y decirle unas cosas muy bonitas…",
     "habilidades": [
       {
@@ -5691,11 +5691,6 @@
       }
     ],
     "habilidadesEvo": [
-      {
-        "tag": "Permanente",
-        "css": "tag-perm",
-        "desc": "Durante tu turno, esta carta gana +5000 de poder"
-      },
       {
         "tag": "Automático",
         "css": "tag-auto",
@@ -6614,7 +6609,7 @@
         "desc": "DeeDee invoca una carta aleatoria de coste 3 o menos y la juega directamente"
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "netanyahu",
@@ -6638,7 +6633,7 @@
         "desc": "Cuando juegas esta carta, gana +10000 de poder hasta el final del turno"
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "caza_codigos",
@@ -6662,7 +6657,7 @@
         "desc": "Elige una unidad de coste 4 o menos y otórgale Doble Ataque. Luego roba 1 carta."
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "hooligans",
@@ -6686,7 +6681,7 @@
         "desc": "Siempre que el rival gane una vida mediante vampírico, gana +5000"
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "television",
@@ -6710,7 +6705,7 @@
         "desc": "Una vez por turno, descarta un equipable del rival"
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "manuel_aleman",
@@ -6734,7 +6729,7 @@
         "desc": "Al entrar en campo, gana +1500 de poder por cada unidad propia en juego."
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "cientificos",
@@ -6758,7 +6753,7 @@
         "desc": "Al entrar, elige una carta de Campo (que no sea Omori's Gang) o una Unidad de coste 2 o menos y mándala a la pila de descartes"
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   },
   {
     "id": "el_viejo",
@@ -6782,6 +6777,6 @@
         "desc": "Al entrar en campo, gana +2500 por cada unidad tipo “Humano” en campo."
       }
     ],
-    "expansion": "Nuevos Frentes"
+    "expansion": "Promo"
   }
 ]
